@@ -1,0 +1,205 @@
+// The economy model. Pure functions, no dependencies. Read MODEL.md for the rules in plain words.
+// Units: percent, percent of GDP, and years, unless a comment says otherwise.
+
+/** Numbers shared by every level. Never change one of these to make a single case fit. */
+export const SHARED = {
+  // Spending and jobs
+  rateEffect: 1.0, // 1 point on real borrowing costs lowers spending by 1%, in the long run
+  spendingSpeed: 1.0, // spending adjusts over about a year
+  jobsPerOutput: 0.5, // 1% less output costs half a point of unemployment
+  jobsSpeed: 2.0, // jobs follow output about 6 months later
+  // Inflation and trust
+  overheating: 0.4, // 1% too much spending adds 0.4 points to inflation
+  wageStickiness: 0.2, // in a slump that effect fades to a fifth as expected inflation nears zero
+  supplyTax: 0.5, // each point of supply shock also takes 0.5% off spending
+  expectationSpeed: 1.0, // expectations adjust over about a year
+  trustSpeed: 0.25, // trust is won or lost over about 4 years
+  trustTolerance: 1.0, // missing the target by 1 point pulls trust toward one half
+  // Central bank
+  rateSpeed: 2.0, // a central bank following a rule moves over about 6 months
+  rateFloor: 0.0,
+  // Houses and debt (part: debt)
+  houseRateEffect: 0.07, // 1 point on borrowing costs lowers the price buyers will pay by about 7%
+  trendChasing: 1.5, // how strongly buyers extrapolate recent price rises
+  houseSpeed: 0.5, // prices adjust over about 2 years
+  houseMemory: 1.0, // buyers judge the trend over about a year
+  borrowSpeed: 0.5, // households move to the debt their homes support over about 2 years
+  spentShare: 0.5, // half of new borrowing is spent
+  // Banks (part: banks)
+  lossRate: 0.12, // share of debt not covered by homes that goes bad each year
+  cushionShare: 0.07, // a healthy bank cushion is 7% of normal debt
+  rebuildSpeed: 0.5, // banks rebuild a lost cushion over about 2 years
+  strainCost: 8.0, // extra borrowing cost, in points, when the cushion is gone
+  creditReliance: 1.2, // how much bank trouble hurts spending, per 100% of GDP of normal debt
+  foresight: 0.06, // years of honest accounting lenders look ahead: they count this much of uncovered debt, times honesty, as already lost
+  // Panic (part: panic). Spreads like an infection: fear takes off when it spreads faster than it fades.
+  panicSpread: 12.0, // how fast fear passes on when banks look empty, per year
+  panicFade: 3.0, // fear fades over about 4 months
+  panicSeed: 0.01, // a few people always check first
+  panicCost: 6.0, // extra borrowing cost, in points, when everyone has fled
+  fireSale: 0.02, // share of loan value a full panic destroys each year through forced sales
+  // Public debt readout
+  growth: 2.0, // trend growth, only used for public debt
+  automaticBudget: 0.35, // 1% less output adds this much to the yearly deficit
+};
+export type Shared = typeof SHARED;
+
+/** What makes one economy different from another. */
+export const SETTINGS = {
+  neutralRate: 2.0, // real interest rate that neither speeds up nor slows down the economy
+  inflationTarget: 2.0,
+  normalUnemployment: 5.0,
+  normalDebt: 70.0, // private debt in normal times, % of GDP (part: debt)
+  honesty: 2.0, // how fast banks admit bad loans, per year: 2 is about six months, 0.2 is about five years (part: banks)
+  backstop: 0.0, // share of deposits and short-term funding that is guaranteed, 0 to 1 (part: panic)
+};
+export type Settings = typeof SETTINGS;
+
+/** The core always runs. Each part adds rules, and banks need debt, panic needs banks. */
+export const PARTS = { trust: false, debt: false, banks: false, panic: false };
+export type Parts = typeof PARTS;
+
+export interface Config { shared: Shared; settings: Settings; parts: Parts }
+
+export function configure(o: { settings?: Partial<Settings>; parts?: Partial<Parts>; shared?: Partial<Shared> } = {}): Config {
+  const c = { shared: merge(SHARED, o.shared, "shared"), settings: merge(SETTINGS, o.settings, "settings"), parts: merge(PARTS, o.parts, "parts") };
+  if (c.parts.banks && !c.parts.debt) throw new Error("The banks part needs the debt part");
+  if (c.parts.panic && !c.parts.banks) throw new Error("The panic part needs the banks part");
+  if (c.parts.debt && !(c.settings.normalDebt > 0)) throw new Error("The debt part needs normalDebt above 0");
+  if (c.settings.backstop < 0 || c.settings.backstop > 1) throw new Error("backstop must be between 0 and 1");
+  return c;
+}
+
+export function merge<T extends object>(base: T, over: Partial<T> | undefined, what: string): T {
+  for (const [k, v] of Object.entries(over ?? {})) {
+    if (!(k in base)) throw new Error(`Unknown ${what}: ${k}`);
+    if (typeof v !== typeof base[k as keyof T] || Number.isNaN(v)) throw new Error(`Bad value for ${what}: ${k}`);
+  }
+  return { ...base, ...over };
+}
+
+export interface State {
+  output: number; // spending above or below what the economy can produce, %
+  unemployment: number;
+  expectedInflation: number;
+  trust: number; // 0 to 1: how much people believe the inflation target
+  rate: number; // central bank interest rate
+  housePrice: number; // 1 = normal
+  houseTrend: number; // price growth buyers have got used to, per year (0.1 = 10%)
+  debt: number; // private debt, % of GDP
+  cushion: number; // bank capital, % of GDP
+  hiddenLosses: number; // bad loans banks have not admitted yet, % of GDP
+  fear: number; // 0 to 1: share of depositors and lenders who have fled
+  publicDebt: number; // % of GDP, a readout: nothing reacts to it
+}
+
+export function normalState(c: Config): State {
+  const s = c.settings;
+  return {
+    output: 0, unemployment: s.normalUnemployment, expectedInflation: s.inflationTarget, trust: 1,
+    rate: s.neutralRate + s.inflationTarget, housePrice: 1, houseTrend: 0,
+    debt: c.parts.debt ? s.normalDebt : 0, cushion: c.parts.banks ? healthyCushion(c) : 0, hiddenLosses: 0, fear: 0, publicDebt: 40,
+  };
+}
+const healthyCushion = (c: Config) => c.shared.cushionShare * c.settings.normalDebt;
+
+/** How a central bank reacts when nobody is steering it. */
+export interface RateRule {
+  onInflation: number; // points of rate per point of inflation above target. Below 1 is too timid to win.
+  onOutput: number;
+  bias: number; // constant added to the rate
+}
+export const STANDARD_RULE: RateRule = { onInflation: 1.5, onOutput: 0.5, bias: 0 };
+
+/** Everything that reaches the economy from outside during a step. */
+export const INPUTS = {
+  // Levers
+  spending: 0, // extra government spending, % of GDP
+  rescue: 0, // public money put into banks, % of GDP per year
+  guarantee: 0, // raises the backstop to at least this level
+  // Shocks
+  demand: 0, // extra private spending, % of GDP
+  supply: 0, // a cost shock such as oil, points of inflation
+  optimism: 0, // extra house price growth buyers expect, per year (0.1 = 10%)
+  scare: 0, // share of depositors frightened per year by news from outside
+};
+export type Inputs = typeof INPUTS;
+/** A number sets the rate directly. A rule lets the central bank steer itself. */
+export type Policy = number | RateRule;
+
+const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+
+/** Everything that follows from the state right now, including why spending and inflation are where they are. */
+export function readings(s: State, x: Inputs, c: Config) {
+  const { shared: k, settings: e, parts } = c;
+  // Inflation = what people expect + pressure from spending + cost shocks
+  const slope = s.output > 0 ? 1 : k.wageStickiness + (1 - k.wageStickiness) * clamp(s.expectedInflation / 2, 0, 1);
+  const inflationFrom = { expectations: s.expectedInflation, overheating: k.overheating * slope * s.output, supply: x.supply };
+  const inflation = inflationFrom.expectations + inflationFrom.overheating + inflationFrom.supply;
+  // Banks: weak banks make borrowing dearer. Weakness counts the losses people can already see coming, so hiding them works, for a while.
+  const borrowing = parts.debt ? k.borrowSpeed * (e.normalDebt * s.housePrice - s.debt) : 0;
+  const uncovered = parts.debt ? Math.max(0, s.debt - e.normalDebt * s.housePrice) : 0;
+  const healthy = healthyCushion(c);
+  const weakness = parts.banks ? clamp(1 - (s.cushion - k.foresight * e.honesty * uncovered) / healthy, 0, 1) : 0;
+  const backstop = Math.max(e.backstop, x.guarantee);
+  const strainCost = k.strainCost * weakness;
+  const panicCost = parts.panic ? k.panicCost * s.fear : 0;
+  const reliance = parts.debt ? (k.creditReliance * e.normalDebt) / 100 : 0;
+  const realRate = s.rate - s.expectedInflation;
+  const spendingFrom = {
+    interestRate: -k.rateEffect * (realRate - e.neutralRate),
+    bankStrain: -k.rateEffect * reliance * strainCost,
+    panic: -k.rateEffect * reliance * panicCost,
+    borrowing: k.spentShare * borrowing,
+    government: x.spending,
+    demand: x.demand,
+    supply: -k.supplyTax * x.supply,
+  };
+  const spendingTarget = Object.values(spendingFrom).reduce((a, b) => a + b, 0);
+  return { inflation, inflationFrom, realRate, borrowing, uncovered, weakness, backstop, strainCost, panicCost, borrowingRate: s.rate + strainCost + panicCost, spendingTarget, spendingFrom };
+}
+export type Readings = ReturnType<typeof readings>;
+
+export function ruleRate(rule: RateRule, s: State, inflation: number, c: Config): number {
+  const e = c.settings;
+  return e.neutralRate + e.inflationTarget + rule.onInflation * (inflation - e.inflationTarget) + rule.onOutput * s.output + rule.bias;
+}
+
+/** Moves the economy forward by dt years. Keep dt at 1/48 or smaller. */
+export function step(state: State, x: Inputs, policy: Policy, c: Config, dt: number): State {
+  const { shared: k, settings: e, parts } = c;
+  const s = typeof policy === "number" ? { ...state, rate: Math.max(k.rateFloor, policy) } : state;
+  const r = readings(s, x, c);
+  const n = { ...s };
+  n.output += dt * k.spendingSpeed * (r.spendingTarget - s.output);
+  n.unemployment += dt * k.jobsSpeed * (e.normalUnemployment - k.jobsPerOutput * s.output - s.unemployment);
+  n.expectedInflation += dt * k.expectationSpeed * (s.trust * e.inflationTarget + (1 - s.trust) * r.inflation - s.expectedInflation);
+  if (parts.trust) {
+    const deserved = 1 / (1 + ((r.inflation - e.inflationTarget) / k.trustTolerance) ** 2);
+    n.trust += dt * k.trustSpeed * (deserved - s.trust);
+  }
+  if (typeof policy !== "number") {
+    n.rate += dt * k.rateSpeed * (Math.max(k.rateFloor, ruleRate(policy, s, r.inflation, c)) - s.rate);
+  }
+  if (parts.debt) {
+    const costs = r.realRate + r.strainCost + r.panicCost - e.neutralRate;
+    const wanted = Math.exp(-k.houseRateEffect * costs + k.trendChasing * (s.houseTrend + x.optimism));
+    const rise = k.houseSpeed * (wanted - s.housePrice);
+    n.housePrice += dt * rise;
+    n.houseTrend += dt * k.houseMemory * (rise / s.housePrice - s.houseTrend);
+    const defaults = parts.banks ? k.lossRate * r.uncovered : 0;
+    n.debt += dt * (r.borrowing - defaults - (s.debt * (r.inflation - e.inflationTarget)) / 100);
+    if (parts.banks) {
+      const admitted = e.honesty * s.hiddenLosses;
+      const fireSale = parts.panic ? k.fireSale * s.fear * s.debt : 0;
+      n.hiddenLosses += dt * (defaults - admitted);
+      n.cushion = Math.max(0, s.cushion + dt * (k.rebuildSpeed * (healthyCushion(c) - s.cushion) - admitted - fireSale + x.rescue));
+    }
+    if (parts.panic) {
+      const catching = k.panicSpread * r.weakness * (1 - r.backstop) * (k.panicSeed + s.fear) + x.scare;
+      n.fear = clamp(s.fear + dt * (catching * (1 - s.fear) - k.panicFade * s.fear), 0, 1);
+    }
+  }
+  n.publicDebt += dt * (x.spending + x.rescue - k.automaticBudget * s.output + (s.publicDebt * (s.rate - r.inflation - k.growth)) / 100);
+  return n;
+}
