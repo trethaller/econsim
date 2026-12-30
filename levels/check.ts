@@ -68,6 +68,10 @@ const facts: Record<string, boolean> = {
   "seventies: jobless peaks at 7.4% with what was really done": near(top(compared("seventies", "history"), "unemployment"), 7.4),
   "surge: an early rise makes the surge only a little smaller": top(compared("surge/shortages", "early"), "inflation") > 0.8 * top(compared("surge/shortages", "late"), "inflation"),
   "surge: both peak near 8%, and jobless is lower in the second": (["surge/shortages", "surge/shoppers"].every((k) => Math.abs(top(compared(k, "late"), "inflation") - 8) < 0.5)) && at(compared("surge/shoppers", "late"), 2022.5, "unemployment") < at(compared("surge/shortages", "late"), 2022.5, "unemployment") - 0.5,
+  "floor: 0% helps, but not enough": top(played(round("floor").level, [[0, 3]]), "unemployment") > top(compared("floor", "rates"), "unemployment") + 0.3,
+  "floor: spending beats a tax cut, and adds less debt than it costs": top(played(round("floor").level, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: -3 }), "unemployment") > top(compared("floor", "spending"), "unemployment") + 0.1 && last(compared("floor", "spending"), "publicDebt") - last(compared("floor", "rates"), "publicDebt") < 0.7 * 3 * 3.75,
+  "bond-desk: a cut without trust lifts the price for a moment, then lowers it": at(compared("bond-desk/doubt", "cut"), 1.1, "bondPrice") > at(compared("bond-desk/doubt", "wait"), 1.1, "bondPrice") + 2 && last(compared("bond-desk/doubt", "cut"), "bondPrice") < last(compared("bond-desk/doubt", "wait"), "bondPrice") - 5,
+  "falling-prices: prices fall in both, a little more slowly in the second": at(compared("falling-prices/goods", "leave"), 4, "inflation") < at(compared("falling-prices/spending", "leave"), 4, "inflation") && at(compared("falling-prices/spending", "leave"), 4, "inflation") < -0.4,
 };
 for (const [f, ok] of Object.entries(facts)) expect(ok, `not true in the engine: ${f}`);
 export { facts, top, low, last, compared, round };

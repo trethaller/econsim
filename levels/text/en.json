@@ -337,5 +337,195 @@
     "who": {
       "rate": "Federal Reserve"
     }
+  },
+  "floor": {
+    "title": "The floor",
+    "situation": "A deep slump is coming. People and companies are about to cut their [[spending]] for years. The rate is only 3% to begin with, and it can’t go below zero: people would keep their money in cash instead. So you get two more tools. The government can spend more, and it can change taxes.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 6% the whole time, and finish with [[inflation]] below 3%.",
+        "predict": [
+          {
+            "question": "You cut the rate to 0% as soon as the slump starts, and do nothing else. Is that enough to keep unemployment below 6%?",
+            "options": [
+              "Yes, easily",
+              "No: it helps, but not enough",
+              "No: it changes nothing"
+            ],
+            "answer": 1,
+            "why": "Going from 3% to 0% helps, but the slump is bigger than that. This limit is called the [[zero-lower-bound]]."
+          },
+          {
+            "question": "In a slump the government collects less in taxes. Suppose it raises taxes to be careful with money. What happens to unemployment?",
+            "options": [
+              "It gets worse",
+              "It gets better",
+              "It stays the same"
+            ],
+            "answer": 0,
+            "why": "Higher taxes leave people with less to spend, just when spending is already too low."
+          }
+        ],
+        "won": "The rate had run out of room, and you used the government’s budget to do the rest. You also stopped once the slump was over.",
+        "lost": "If unemployment went too high, bring in government spending sooner and keep the rate at 0% during the slump. If inflation ended too high, you kept the help going after the recovery."
+      }
+    },
+    "why": "When everyone cuts back at once, somebody has to spend for sales to recover. At 0% the central bank can’t push any further, so the government can step in. This is called [[stimulus]]. In the model, 3% of extra public spending helps more than a tax cut of the same size, because people save part of a tax cut. It also adds less to the [[public-debt]] than it costs, because people who keep their jobs keep paying taxes.",
+    "leftOut": "[[public-debt|Public debt]] looks almost free here, because nobody in this model worries about being repaid. Some countries do run into that. How much each euro or dollar of public spending adds to the economy is one of the most argued questions in economics: estimates run from well under one to about two, and they tend to be higher when rates are stuck at zero. Real projects also take time to start. Some central banks have gone slightly below zero, to about -0.5%.",
+    "shocks": {
+      "slump": {
+        "name": "Worried households and companies",
+        "link": "They put money aside instead of spending it."
+      }
+    },
+    "news": {
+      "slump": "Shops are empty. Families and companies are putting off everything they can.",
+      "advice": "A newspaper writes: “Families are tightening their belts. The government should do the same and raise taxes.”",
+      "recovery": "Customers are coming back. The slump looks over."
+    },
+    "compare": {
+      "rates": "Rate to 0% only",
+      "spending": "Rate to 0% and public spending",
+      "tax-rise": "Rate to 0% and higher taxes"
+    },
+    "who": {
+      "rate": "Central bank",
+      "spending": "Parliament",
+      "taxes": "Parliament"
+    }
+  },
+  "bond-desk": {
+    "title": "The bond desk",
+    "situation": "You still set the rate, but now you look at it through the eyes of a bond trader. A [[bond]] is a loan that can be bought and sold. You own one that cost 100. It pays 4 every year for ten years and then gives the 100 back. Those payments never change, but its price does.",
+    "rounds": {
+      "calm": {
+        "name": "A trusted central bank",
+        "situation": "Nothing special is happening in this town. The rate is 4%.",
+        "goal": "Get the price of your bond above 105.",
+        "predict": [
+          {
+            "question": "The central bank raises its rate from 4% to 8%. What happens to the price of the bond you already own?",
+            "options": [
+              "It rises",
+              "It falls",
+              "It stays at 100"
+            ],
+            "answer": 1,
+            "why": "New bonds now pay more than yours. Nobody will give you 100 for the old one, so its price falls until it is as good a deal as a new one."
+          }
+        ],
+        "won": "You cut the rate. Your bond pays more than new ones do, so buyers offer more than 100 for it.",
+        "lost": "Move the rate the other way. A bond is worth more when new ones pay less than it does."
+      },
+      "doubt": {
+        "name": "A central bank nobody trusts",
+        "situation": "This is the town from “The promise”, where people doubt that [[inflation]] will stay low. A bad harvest is on its way.",
+        "goal": "Finish with your bond’s price above 95.",
+        "predict": [
+          {
+            "question": "In this town, you cut the rate to 1% and leave it there. After eight years, how does the bond’s price compare with leaving the rate at 4%?",
+            "options": [
+              "It is higher",
+              "It is lower",
+              "It is the same"
+            ],
+            "answer": 1,
+            "why": "The cut lifts the price for a moment. Then inflation climbs. Buyers want to be paid for that, because the money they get back will buy less."
+          }
+        ],
+        "won": "You raised the rate, and your bond lost value at first. Once people believed that inflation was beaten, the price came back.",
+        "lost": "The price may jump when you cut the rate, but it falls for years if inflation climbs. Beat the inflation first, and the price will follow."
+      }
+    },
+    "why": "A bond’s price and its [[yield]] always move in opposite directions. The payments are fixed, so paying less for them means earning more. The yield depends on two things here: the rates people expect over the next ten years, and the inflation they fear. That is why bond traders watch central banks so closely, and why a central bank that has lost trust can’t make long loans cheap just by cutting its rate. It works in real life too: in 2022, when rates rose fast, many “safe” government bonds lost more than 10% of their value.",
+    "leftOut": "In this model everybody is sure that the bond will be repaid. In real life, a doubtful borrower pays a higher yield. Central banks can also push yields down by buying bonds themselves, which is called [[quantitative-easing]].",
+    "shocks": {
+      "harvest": {
+        "name": "Harvest",
+        "link": "When it fails, food costs more and people have less left for the rest."
+      }
+    },
+    "news": {
+      "harvest": "The harvest has failed. Shopkeepers say that prices always go up here anyway.",
+      "better": "This year’s harvest is good. Food is no longer scarce."
+    },
+    "compare": {
+      "up": "Rate raised to 8%",
+      "down": "Rate cut to 1%",
+      "wait": "Rate left at 4%",
+      "cut": "Rate cut to 1%, in doubt",
+      "act": "Rate raised early, then lowered"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  },
+  "falling-prices": {
+    "title": "Two kinds of falling prices",
+    "situation": "In two towns, prices are about to start falling slowly. That is called [[deflation]], and it sounds like good news. In one town it is harmless and in the other it is a warning. You can cut the rate, and the government can spend more. Your job is to tell which town needs it.",
+    "rounds": {
+      "goods": {
+        "name": "The town of new machines",
+        "situation": "New machines are about to make many things cheaper to produce.",
+        "goal": "Keep [[unemployment]] below 6% and above 4% the whole time. Below 4%, shops can’t find people to hire.",
+        "predict": [
+          {
+            "question": "New machines make prices fall by almost 1% a year. If you do nothing, what happens to unemployment?",
+            "options": [
+              "It rises a lot",
+              "It hardly changes",
+              "It falls close to zero"
+            ],
+            "answer": 1,
+            "why": "Things cost less because they take less work and material to make. People can buy a little more with the same money, so sales hold up and so do jobs."
+          }
+        ],
+        "won": "You saw that this town was fine, and mostly left it alone.",
+        "lost": "This town didn’t need much help. If unemployment fell too low, there was more spending than people to do the work."
+      },
+      "spending": {
+        "name": "The town of worried savers",
+        "situation": "People here are about to spend a lot less, for a long time.",
+        "goal": "Keep [[unemployment]] below 6.5% the whole time.",
+        "predict": [
+          {
+            "question": "Prices fall here too, a little more slowly than in the first town. If you do nothing, what happens to unemployment?",
+            "options": [
+              "It rises a lot",
+              "It hardly changes",
+              "It falls"
+            ],
+            "answer": 0,
+            "why": "Here prices fall because shops can’t sell. They cut prices, and then they cut jobs."
+          }
+        ],
+        "won": "You saw that falling prices were a symptom here, and you brought spending back.",
+        "lost": "The rate was already low, so cutting it wasn’t enough. This town needed extra public spending as well, and soon."
+      }
+    },
+    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. History has both. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
+    "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
+    "shocks": {
+      "machines": {
+        "name": "New machines",
+        "link": "They make things cheaper to produce, so prices fall."
+      },
+      "savers": {
+        "name": "Worried families",
+        "link": "They save instead of spending, so shops sell less."
+      }
+    },
+    "news": {
+      "machines": "The workshops have new machines. They make the same goods with less work.",
+      "savers": "Families here are worried. They are putting money aside instead of spending it."
+    },
+    "compare": {
+      "leave": "Left alone",
+      "help": "Rate to 0% and public spending"
+    },
+    "who": {
+      "rate": "Central bank",
+      "spending": "Parliament"
+    }
   }
 }

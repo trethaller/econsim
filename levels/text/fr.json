@@ -337,5 +337,195 @@
     "who": {
       "rate": "Réserve fédérale"
     }
+  },
+  "floor": {
+    "title": "Le plancher",
+    "situation": "Une crise profonde arrive. Les gens et les entreprises vont réduire leurs [[spending]] pendant des années. Le taux n’est que de 3 % au départ, et il ne peut pas passer sous zéro : les gens préféreraient garder leur argent en billets. Vous recevez donc deux outils de plus. L’État peut dépenser davantage, et il peut changer les impôts.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie, et terminez avec une [[inflation]] sous 3 %.",
+        "predict": [
+          {
+            "question": "Vous baissez le taux à 0 % dès le début de la crise, sans rien faire d’autre. Est-ce assez pour garder le chômage sous 6 % ?",
+            "options": [
+              "Oui, largement",
+              "Non : cela aide, mais pas assez",
+              "Non : cela ne change rien"
+            ],
+            "answer": 1,
+            "why": "Passer de 3 % à 0 % aide, mais la crise est plus forte que cela. Cette limite s’appelle le [[zero-lower-bound]]."
+          },
+          {
+            "question": "Pendant une crise, l’État reçoit moins d’impôts. Imaginez qu’il les augmente par prudence. Que devient le chômage ?",
+            "options": [
+              "Il s’aggrave",
+              "Il s’améliore",
+              "Il ne change pas"
+            ],
+            "answer": 0,
+            "why": "Avec des impôts plus élevés, les gens ont moins à dépenser, juste quand les dépenses sont déjà trop faibles."
+          }
+        ],
+        "won": "Le taux ne pouvait plus baisser, et vous avez fait le reste avec le budget de l’État. Vous avez aussi arrêté une fois la crise passée.",
+        "lost": "Si le chômage est monté trop haut, lancez les dépenses publiques plus tôt et gardez le taux à 0 % pendant la crise. Si l’inflation a fini trop haut, vous avez continué l’aide après la reprise."
+      }
+    },
+    "why": "Quand tout le monde se restreint en même temps, il faut que quelqu’un dépense pour que les ventes repartent. À 0 %, la banque centrale ne peut pas pousser plus loin, donc l’État peut prendre le relais. C’est la [[stimulus]]. Dans le modèle, 3 % de dépenses publiques en plus aident davantage qu’une baisse d’impôts de même taille, car les gens en épargnent une partie. Elles ajoutent aussi moins à la [[public-debt]] que ce qu’elles coûtent, car ceux qui gardent leur emploi continuent de payer des impôts.",
+    "leftOut": "La [[public-debt]] semble presque gratuite ici, car personne, dans ce modèle, ne craint de ne pas être remboursé. Certains pays se heurtent bel et bien à ce problème. Ce que chaque euro de dépense publique rapporte à l’économie est l’une des questions les plus débattues entre économistes : les estimations vont de bien moins d’un euro à environ deux, et elles sont souvent plus hautes quand les taux sont bloqués à zéro. Les vrais projets mettent aussi du temps à démarrer. Certaines banques centrales sont allées un peu sous zéro, jusqu’à environ -0,5 %.",
+    "shocks": {
+      "slump": {
+        "name": "Ménages et entreprises inquiets",
+        "link": "Ils mettent de l’argent de côté au lieu de le dépenser."
+      }
+    },
+    "news": {
+      "slump": "Les magasins sont vides. Les familles et les entreprises repoussent tout ce qu’elles peuvent.",
+      "advice": "Un journal écrit : « Les familles se serrent la ceinture. L’État devrait faire pareil et augmenter les impôts. »",
+      "recovery": "Les clients reviennent. La crise semble passée."
+    },
+    "compare": {
+      "rates": "Taux à 0 % seulement",
+      "spending": "Taux à 0 % et dépenses publiques",
+      "tax-rise": "Taux à 0 % et impôts plus élevés"
+    },
+    "who": {
+      "rate": "Banque centrale",
+      "spending": "Parlement",
+      "taxes": "Parlement"
+    }
+  },
+  "bond-desk": {
+    "title": "Le marché des obligations",
+    "situation": "Vous fixez toujours le taux, mais vous le regardez maintenant avec les yeux d’un trader. Une [[bond]] est un prêt qui s’achète et se revend. Vous en avez une, payée 100. Elle verse 4 par an pendant dix ans, puis rend les 100. Ces versements ne changent jamais, mais son prix, si.",
+    "rounds": {
+      "calm": {
+        "name": "Une banque centrale crédible",
+        "situation": "Rien de spécial ne se passe dans cette ville. Le taux est de 4 %.",
+        "goal": "Faites monter le prix de votre obligation au-dessus de 105.",
+        "predict": [
+          {
+            "question": "La banque centrale fait passer son taux de 4 % à 8 %. Que devient le prix de l’obligation que vous avez déjà ?",
+            "options": [
+              "Il monte",
+              "Il baisse",
+              "Il reste à 100"
+            ],
+            "answer": 1,
+            "why": "Les nouvelles obligations rapportent maintenant plus que la vôtre. Personne ne vous donnera 100 pour l’ancienne, donc son prix baisse jusqu’à ce qu’elle soit une aussi bonne affaire qu’une nouvelle."
+          }
+        ],
+        "won": "Vous avez baissé le taux. Votre obligation rapporte plus que les nouvelles, donc les acheteurs en offrent plus de 100.",
+        "lost": "Changez le taux dans l’autre sens. Une obligation vaut plus quand les nouvelles rapportent moins qu’elle."
+      },
+      "doubt": {
+        "name": "Une banque centrale à qui personne ne se fie",
+        "situation": "C’est la ville de « La promesse », où les gens doutent que l’[[inflation]] reste basse. Une mauvaise récolte se prépare.",
+        "goal": "Terminez avec un prix de votre obligation au-dessus de 95.",
+        "predict": [
+          {
+            "question": "Dans cette ville, vous baissez le taux à 1 % et vous le laissez là. Après huit ans, que vaut l’obligation par rapport à un taux laissé à 4 % ?",
+            "options": [
+              "Elle vaut plus",
+              "Elle vaut moins",
+              "Elle vaut autant"
+            ],
+            "answer": 1,
+            "why": "La baisse fait monter le prix un moment. Puis l’inflation grimpe. Les acheteurs veulent être payés pour cela, car l’argent qu’on leur rendra permettra d’acheter moins de choses."
+          }
+        ],
+        "won": "Vous avez monté le taux, et votre obligation a d’abord perdu de la valeur. Une fois que les gens ont cru l’inflation vaincue, le prix est remonté.",
+        "lost": "Le prix peut bondir quand vous baissez le taux, mais il recule pendant des années si l’inflation grimpe. Faites d’abord baisser l’inflation, et le prix suivra."
+      }
+    },
+    "why": "Le prix d’une obligation et son [[yield]] vont toujours en sens inverse. Les versements sont fixes, donc les payer moins cher, c’est gagner plus. Ici, le rendement dépend de deux choses : les taux auxquels les gens s’attendent pour les dix prochaines années, et l’inflation qu’ils craignent. C’est pourquoi les traders suivent de si près les banques centrales, et pourquoi une banque centrale qui a perdu la confiance ne peut pas rendre les longs emprunts bon marché en baissant simplement son taux. Cela se voit aussi en vrai : en 2022, quand les taux ont vite monté, beaucoup d’obligations d’État réputées sûres ont perdu plus de 10 % de leur valeur.",
+    "leftOut": "Dans ce modèle, tout le monde est sûr que l’obligation sera remboursée. En vrai, un emprunteur dont on doute paie un rendement plus élevé. Les banques centrales peuvent aussi faire baisser les rendements en achetant elles-mêmes des obligations. C’est l’[[quantitative-easing]].",
+    "shocks": {
+      "harvest": {
+        "name": "Récolte",
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+      }
+    },
+    "news": {
+      "harvest": "La récolte est mauvaise. Les commerçants disent que, de toute façon, les prix montent toujours ici.",
+      "better": "Cette année, la récolte est bonne. La nourriture n’est plus rare."
+    },
+    "compare": {
+      "up": "Taux monté à 8 %",
+      "down": "Taux baissé à 1 %",
+      "wait": "Taux laissé à 4 %",
+      "cut": "Taux baissé à 1 %, sans la confiance",
+      "act": "Taux monté tôt, puis baissé"
+    },
+    "who": {
+      "rate": "Banque centrale"
+    }
+  },
+  "falling-prices": {
+    "title": "Deux façons de baisser pour les prix",
+    "situation": "Dans deux villes, les prix vont se mettre à baisser lentement. C’est la [[deflation]], et cela ressemble à une bonne nouvelle. Dans une ville, elle est sans danger, et dans l’autre, c’est un signal d’alarme. Vous pouvez baisser le taux, et l’État peut dépenser plus. À vous de voir quelle ville en a besoin.",
+    "rounds": {
+      "goods": {
+        "name": "La ville des nouvelles machines",
+        "situation": "De nouvelles machines vont rendre beaucoup de choses moins chères à produire.",
+        "goal": "Gardez le [[unemployment]] sous 6 % et au-dessus de 4 % tout au long de la partie. Sous 4 %, les commerces ne trouvent plus personne à embaucher.",
+        "predict": [
+          {
+            "question": "Grâce aux nouvelles machines, les prix baissent de presque 1 % par an. Si vous ne faites rien, que devient le chômage ?",
+            "options": [
+              "Il monte beaucoup",
+              "Il change à peine",
+              "Il tombe presque à zéro"
+            ],
+            "answer": 1,
+            "why": "Les choses coûtent moins cher car il faut moins de travail et de matériaux pour les faire. Avec le même argent, les gens achètent un peu plus, donc les ventes tiennent, et l’emploi aussi."
+          }
+        ],
+        "won": "Vous avez vu que cette ville allait bien, et vous l’avez presque laissée tranquille.",
+        "lost": "Cette ville n’avait pas besoin de beaucoup d’aide. Si le chômage est tombé trop bas, il y avait plus de dépenses que de bras pour y répondre."
+      },
+      "spending": {
+        "name": "La ville des épargnants inquiets",
+        "situation": "Ici, les gens vont dépenser beaucoup moins, et pour longtemps.",
+        "goal": "Gardez le [[unemployment]] sous 6,5 % tout au long de la partie.",
+        "predict": [
+          {
+            "question": "Ici aussi, les prix baissent, un peu plus lentement que dans la première ville. Si vous ne faites rien, que devient le chômage ?",
+            "options": [
+              "Il monte beaucoup",
+              "Il change à peine",
+              "Il baisse"
+            ],
+            "answer": 0,
+            "why": "Ici, les prix baissent parce que les commerces n’arrivent plus à vendre. Ils réduisent les prix, puis les emplois."
+          }
+        ],
+        "won": "Vous avez vu qu’ici la baisse des prix était un symptôme, et vous avez fait repartir les dépenses.",
+        "lost": "Le taux était déjà bas, donc le baisser ne suffisait pas. Cette ville avait aussi besoin de dépenses publiques, et vite."
+      }
+    },
+    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. L’histoire a connu les deux. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
+    "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
+    "shocks": {
+      "machines": {
+        "name": "Nouvelles machines",
+        "link": "Elles rendent les choses moins chères à produire, donc les prix baissent."
+      },
+      "savers": {
+        "name": "Familles inquiètes",
+        "link": "Elles épargnent au lieu de dépenser, donc les commerces vendent moins."
+      }
+    },
+    "news": {
+      "machines": "Les ateliers ont de nouvelles machines. Elles font les mêmes produits avec moins de travail.",
+      "savers": "Ici, les familles sont inquiètes. Elles mettent de l’argent de côté au lieu de le dépenser."
+    },
+    "compare": {
+      "leave": "Sans intervenir",
+      "help": "Taux à 0 % et dépenses publiques"
+    },
+    "who": {
+      "rate": "Banque centrale",
+      "spending": "Parlement"
+    }
   }
 }
