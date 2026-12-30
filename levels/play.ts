@@ -41,7 +41,7 @@ const goal = (metric: Metric, stat: Goal["stat"], from: number, to: number, limi
 
 // Act 1: the basics
 const slowTap = town("The slow tap", { parts: { inflation: false }, events: [{ from: 0.25, to: 3, demand: -4, note: "main employer cuts back" }] });
-const tooHot = town("Too hot", { years: 12, parts: { trust: true }, events: [{ from: 0.25, to: 99, demand: 3, note: "building boom" }] });
+const tooHot = town("Too hot", { years: 8, parts: { trust: true }, events: [{ from: 0.25, to: 99, demand: 3, note: "building boom" }] });
 const expecting = (e: number) => town(`Town expecting ${e}%`, { years: 4, start: { trust: 0, expectedInflation: e } });
 
 // Act 2: prices and trust
@@ -81,8 +81,8 @@ export const levels: PlayLevel[] = [
     goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
     compare: [{ id: "nothing", level: played(slowTap, [[0, 4]]) }, { id: "early", level: played(slowTap, [[0, 4], [0.75, 0], [3, 4]]) }] }] },
   { id: "too-hot", act: 1, rounds: [{ id: "main", level: tooHot, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation"],
-    shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }],
-    goals: [goal("inflation", "end", 12, 12, { below: 2.5 }), goal("unemployment", "max", 0, 12, { below: 6 })],
+    shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }, { id: "mayor", at: 3 }], speed: 4,
+    goals: [goal("inflation", "end", 8, 8, { below: 2.5 }), goal("unemployment", "max", 0, 8, { below: 6 })],
     compare: [{ id: "jobs", level: played(tooHot, [[0, 4], [1, 1]]) }, { id: "cool", level: played(tooHot, [[0, 4], [1, 7]]) }] }] },
   { id: "is-5-high", act: 1, rounds: [
     { id: "calm", level: expecting(2), playFrom: 0, rate: "hold", startRate: 5, levers: [], gauges: ["unemployment", "inflation", "expectedInflation", "realRate"], shocks: [], news: [], goals: [], compare: [] },

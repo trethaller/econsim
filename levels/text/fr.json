@@ -18,7 +18,8 @@
           }
         ],
         "won": "Vous avez agi alors que le chômage semblait encore presque normal, et vous avez remonté le taux une fois la ville remise.",
-        "lost": "Si le chômage est monté trop haut, agissez dès la nouvelle, et baissez davantage : une petite baisse ne suffit pas ici. S’il a fini trop bas, remontez le taux quand l’usine repart."
+        "lost": "Si le chômage est monté trop haut, agissez dès la nouvelle, et baissez davantage : une petite baisse ne suffit pas ici. S’il a fini trop bas, remontez le taux quand l’usine repart.",
+        "hint": "Baissez le taux à 0 % à l’annonce de la nouvelle, et remettez-le à 4 % quand l’usine repart."
       }
     },
     "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit mauvais, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
@@ -46,7 +47,7 @@
     "situation": "Un boom de la construction commence, et il va durer. Tout le monde embauche, et les gens dépensent plus que ce que la ville peut produire. Les prix bougent maintenant aussi, donc surveillez l’[[inflation]].",
     "rounds": {
       "main": {
-        "goal": "Empêchez l’[[inflation]] de s’emballer : terminez sous 2,5 % après 12 ans. Gardez le [[unemployment]] sous 6 % en chemin.",
+        "goal": "Empêchez l’[[inflation]] de s’emballer : terminez sous 2,5 % après 8 ans. Gardez le [[unemployment]] sous 6 % en chemin.",
         "predict": [
           {
             "question": "Imaginez que vous baissez le taux à 1 % pour créer encore plus d’emplois, et que vous le laissez là. Que fait l’inflation ?",
@@ -73,7 +74,8 @@
       }
     },
     "news": {
-      "boom": "Des grues se dressent dans toute la ville. Les constructeurs disent avoir du travail pour des années."
+      "boom": "Des grues se dressent dans toute la ville. Les constructeurs disent avoir du travail pour des années.",
+      "mayor": "Le maire appelle : « Les élections approchent. Baissez le taux et donnez-nous encore plus d’emplois ! » C’est vous qui décidez."
     },
     "compare": {
       "jobs": "Viser l’emploi, taux à 1 %",
@@ -156,7 +158,8 @@
           }
         ],
         "won": "Vous avez gardé votre calme. La récolte suivante a été bonne, l’inflation est redescendue toute seule, et peu de gens ont perdu leur emploi.",
-        "lost": "Si le chômage est monté trop haut, vous avez combattu la mauvaise récolte avec le taux. Cela ne fait pas pousser le blé : les gens achètent seulement moins de tout. Si l’inflation a fini trop haut, le taux était trop bas."
+        "lost": "Si le chômage est monté trop haut, vous avez combattu la mauvaise récolte avec le taux. Cela ne fait pas pousser le blé : les gens achètent seulement moins de tout. Si l’inflation a fini trop haut, le taux était trop bas.",
+        "hint": "Laissez le taux à 4 %, et regardez ce que l’inflation fait toute seule."
       }
     },
     "why": "Le taux change ce que les gens dépensent, pas la quantité de nourriture. Quand une hausse du taux agit enfin, environ un an plus tard, la récolte est déjà redevenue bonne. Le conseil habituel est donc de laisser passer un choc court, tant que les gens s’attendent à voir l’inflation redescendre. Attention : une inflation plus basse ne veut pas dire des prix plus bas. Dans ce modèle, les prix restent plus élevés qu’avant, ils montent seulement moins vite.",
@@ -198,7 +201,8 @@
           }
         ],
         "won": "Vous avez montré que vous étiez sérieux. L’inflation a baissé, et les gens ont peu à peu recommencé à vous faire confiance.",
-        "lost": "Si l’inflation a fini trop haut, vous avez trop attendu ou abandonné trop tôt. Si le chômage est monté trop haut, le taux était trop élevé ou l’est resté trop longtemps."
+        "lost": "Si l’inflation a fini trop haut, vous avez trop attendu ou abandonné trop tôt. Si le chômage est monté trop haut, le taux était trop élevé ou l’est resté trop longtemps.",
+        "hint": "Montez le taux à 8 % quand la récolte est mauvaise, et revenez à 4 % vers la fin de l’année 3."
       }
     },
     "why": "Avec la même récolte, attendre a marché dans une ville et échoué dans l’autre. La différence est dans la tête des gens : leurs [[expectations]]. S’ils croient que l’inflation reviendra à 2 %, ils agissent en conséquence, et elle y revient. Sans cette confiance, la banque centrale doit faire ses preuves avec un taux plus élevé, et certains le paient de leur emploi. La confiance revient lentement, après des années d’inflation basse. La garder coûte donc bien moins cher que la regagner.",
@@ -240,7 +244,8 @@
           }
         ],
         "won": "Vous avez mis fin à l’inflation des années 1970. Cela a coûté beaucoup d’emplois, et il a fallu des années pour que les gens y croient.",
-        "lost": "Si l’inflation était encore trop haute en 1990, le taux n’était pas assez au-dessus d’elle, ou vous l’avez baissé trop tôt. Si le chômage a dépassé 8 %, vous avez gardé un taux très élevé plus longtemps que nécessaire."
+        "lost": "Si l’inflation était encore trop haute en 1990, le taux n’était pas assez au-dessus d’elle, ou vous l’avez baissé trop tôt. Si le chômage a dépassé 8 %, vous avez gardé un taux très élevé plus longtemps que nécessaire.",
+        "hint": "Montez tout de suite le taux à 15 %. Redescendez à 8 % au milieu de 1982, puis à 5 % en 1985."
       }
     },
     "why": "Les chocs pétroliers ont déclenché les bonds des prix, mais ils n’expliquent pas tout. L’inflation était déjà élevée avant le premier, et elle l’est restée après chacun d’eux. Sans confiance, les gens s’attendaient à une forte inflation, donc le [[real-interest-rate]] restait bas même quand le taux semblait élevé. Paul Volcker, à la tête de la Réserve fédérale à partir de 1979, a porté le taux bien au-dessus de l’inflation et a tenu bon pendant une profonde [[recession]]. La plupart des économistes lui attribuent la fin de cette inflation. Ils débattent encore pour savoir si elle aurait pu coûter moins d’emplois.",
@@ -248,7 +253,7 @@
     "leftOut": "Les crises sont trop légères ici. Quand le modèle suit ce qui a vraiment été fait, le chômage culmine à 7,4 %, contre presque 11 %. Il laisse aussi de côté le contrôle des prix de 1971 à 1974, la fin du lien entre le dollar et l’or, et l’effet des taux américains élevés sur les autres pays, qui a été très dur en Amérique latine.",
     "shocks": {
       "overheating": {
-        "name": "Années de fortes dépenses",
+        "name": "Fortes dépenses",
         "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent."
       },
       "oil": {
@@ -290,7 +295,8 @@
           }
         ],
         "won": "Vous avez fait baisser l’inflation sans détruire beaucoup d’emplois.",
-        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt ou trop fort contre une flambée qui allait surtout passer. Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps."
+        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt ou trop fort contre une flambée qui allait surtout passer. Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps.",
+        "hint": "Montez le taux à 5 % au printemps 2022, et ramenez-le à 3 % au milieu de 2023."
       },
       "shoppers": {
         "name": "Les acheteurs",
@@ -309,7 +315,8 @@
           }
         ],
         "won": "Vous avez refroidi les dépenses, et l’inflation a baissé.",
-        "lost": "Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps. Si le chômage est monté trop haut, le taux était trop élevé."
+        "lost": "Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps. Si le chômage est monté trop haut, le taux était trop élevé.",
+        "hint": "Montez le taux à 5 % au printemps 2022, et ramenez-le à 3 % au milieu de 2023."
       }
     },
     "why": "L’inflation seule ne dit pas d’où elle vient. L’emploi aide à le savoir, car des dépenses en plus créent des emplois, et des pénuries non. La même hausse précoce à 5 % rate l’objectif dans la première histoire et l’atteint dans la seconde. Dans les deux cas, elle change à peine le pic. Les économistes débattent encore du poids de chaque cause. La plupart pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
@@ -368,14 +375,15 @@
           }
         ],
         "won": "Le taux ne pouvait plus baisser, et vous avez fait le reste avec le budget de l’État. Vous avez aussi arrêté une fois la crise passée.",
-        "lost": "Si le chômage est monté trop haut, lancez les dépenses publiques plus tôt et gardez le taux à 0 % pendant la crise. Si l’inflation a fini trop haut, vous avez continué l’aide après la reprise."
+        "lost": "Si le chômage est monté trop haut, lancez les dépenses publiques plus tôt et gardez le taux à 0 % pendant la crise. Si l’inflation a fini trop haut, vous avez continué l’aide après la reprise.",
+        "hint": "Au début de la crise, baissez le taux à 0 % et ajoutez 3 % de dépenses publiques. Annulez les deux quand elle est passée."
       }
     },
     "why": "Quand tout le monde se restreint en même temps, il faut que quelqu’un dépense pour que les ventes repartent. À 0 %, la banque centrale ne peut pas pousser plus loin, donc l’État peut prendre le relais. C’est la [[stimulus]]. Dans le modèle, 3 % de dépenses publiques en plus aident davantage qu’une baisse d’impôts de même taille, car les gens en épargnent une partie. Elles ajoutent aussi moins à la [[public-debt]] que ce qu’elles coûtent, car ceux qui gardent leur emploi continuent de payer des impôts.",
     "leftOut": "La [[public-debt]] semble presque gratuite ici, car personne, dans ce modèle, ne craint de ne pas être remboursé. Certains pays se heurtent bel et bien à ce problème. Ce que chaque euro de dépense publique rapporte à l’économie est l’une des questions les plus débattues entre économistes : les estimations vont de bien moins d’un euro à environ deux, et elles sont souvent plus hautes quand les taux sont bloqués à zéro. Les vrais projets mettent aussi du temps à démarrer. Certaines banques centrales sont allées un peu sous zéro, jusqu’à environ -0,5 %.",
     "shocks": {
       "slump": {
-        "name": "Ménages et entreprises inquiets",
+        "name": "Acheteurs inquiets",
         "link": "Ils mettent de l’argent de côté au lieu de le dépenser."
       }
     },
@@ -416,7 +424,8 @@
           }
         ],
         "won": "Vous avez baissé le taux. Votre obligation rapporte plus que les nouvelles, donc les acheteurs en offrent plus de 100.",
-        "lost": "Baissez le taux. Une obligation vaut plus quand les nouvelles rapportent moins qu’elle."
+        "lost": "Baissez le taux. Une obligation vaut plus quand les nouvelles rapportent moins qu’elle.",
+        "hint": "Essayez un taux de 1 %."
       },
       "doubt": {
         "name": "Sans la confiance",
@@ -435,7 +444,8 @@
           }
         ],
         "won": "Vous avez monté le taux, et votre obligation a d’abord perdu de la valeur. Une fois que les gens ont cru l’inflation vaincue, le prix est remonté.",
-        "lost": "Le prix peut bondir quand vous baissez le taux, mais il recule pendant des années si l’inflation grimpe. Faites d’abord baisser l’inflation, et le prix suivra."
+        "lost": "Le prix peut bondir quand vous baissez le taux, mais il recule pendant des années si l’inflation grimpe. Faites d’abord baisser l’inflation, et le prix suivra.",
+        "hint": "Montez le taux à 8 % quand la récolte est mauvaise, et revenez à 4 % vers la fin de l’année 3."
       }
     },
     "why": "Le prix d’une obligation et son [[yield]] vont toujours en sens inverse. Les versements sont fixes, donc les payer moins cher, c’est gagner plus. Ici, le rendement dépend de deux choses : les taux auxquels les gens s’attendent pour les dix prochaines années, et l’inflation qu’ils craignent. C’est pourquoi les traders suivent de si près les banques centrales, et pourquoi une banque centrale qui a perdu la confiance ne peut pas rendre les longs emprunts bon marché en baissant simplement son taux. Cela se voit aussi en vrai : en 2022, quand les taux ont vite monté, beaucoup d’obligations d’État réputées sûres ont perdu plus de 10 % de leur valeur.",
@@ -482,7 +492,8 @@
           }
         ],
         "won": "Vous avez vu que cette ville allait bien, et vous l’avez presque laissée tranquille.",
-        "lost": "Cette ville n’avait pas besoin de beaucoup d’aide. Si le chômage est tombé trop bas, il y avait plus de dépenses que de bras pour y répondre."
+        "lost": "Cette ville n’avait pas besoin de beaucoup d’aide. Si le chômage est tombé trop bas, il y avait plus de dépenses que de bras pour y répondre.",
+        "hint": "Ne changez rien, et regardez le chômage."
       },
       "spending": {
         "name": "Épargnants inquiets",
@@ -501,7 +512,8 @@
           }
         ],
         "won": "Vous avez vu qu’ici la baisse des prix était un symptôme, et vous avez fait repartir les dépenses.",
-        "lost": "Le taux était déjà bas, donc le baisser ne suffisait pas. Cette ville avait aussi besoin de dépenses publiques, et vite."
+        "lost": "Le taux était déjà bas, donc le baisser ne suffisait pas. Cette ville avait aussi besoin de dépenses publiques, et vite.",
+        "hint": "Quand les familles se mettent à épargner, baissez le taux à 0 % et ajoutez 5 % de dépenses publiques. Gardez les deux."
       }
     },
     "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. L’histoire a connu les deux. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
@@ -548,7 +560,8 @@
           }
         ],
         "won": "Vous avez empêché la crise d’être aussi profonde qu’elle aurait pu l’être, et les gens l’ont quand même sentie pendant des années.",
-        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années."
+        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années.",
+        "hint": "Ajoutez 3 % de dépenses publiques quand les acheteurs s’inquiètent, et gardez-les."
       }
     },
     "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix.",
@@ -592,7 +605,8 @@
           }
         ],
         "won": "Vous avez regonflé le coussin pendant qu’il était encore temps. Les banques ont pu prêter de nouveau, donc le taux bas a profité aux gens.",
-        "lost": "Regardez l’écart entre le taux de la banque centrale et le coût d’un emprunt. Il reste grand tant que le coussin n’est pas regonflé, et chaque année d’attente coûte des emplois."
+        "lost": "Regardez l’écart entre le taux de la banque centrale et le coût d’un emprunt. Il reste grand tant que le coussin n’est pas regonflé, et chaque année d’attente coûte des emplois.",
+        "hint": "Apportez des fonds propres aux banques dès le début, et laissez la banque centrale régler le taux."
       }
     },
     "why": "La banque centrale fixe un taux, mais les gens paient le [[loan-cost]]. En temps normal, les deux vont ensemble. Quand les banques ont trop perdu, elles n’osent plus prêter, et les baisses de la banque centrale restent bloquées là. Apporter des fonds propres aux banques, c’est-à-dire un [[bank-rescue]], est impopulaire, car elles ont contribué au problème. Le but est de protéger les commerces et les familles qui dépendent du crédit, et on peut quand même faire payer les propriétaires des banques.",
@@ -634,7 +648,8 @@
           }
         ],
         "won": "Les banques ont pu payer tous ceux qui le demandaient, donc il n’y avait plus de raison de faire la queue.",
-        "lost": "Ces banques n’avaient besoin que de liquidités, mais en quelques mois. Si vous attendez, les ventes précipitées transforment des banques saines en banques ruinées."
+        "lost": "Ces banques n’avaient besoin que de liquidités, mais en quelques mois. Si vous attendez, les ventes précipitées transforment des banques saines en banques ruinées.",
+        "hint": "Prêtez des liquidités d’urgence dès que la rumeur commence."
       },
       "broke": {
         "name": "Des banques ruinées",
@@ -652,7 +667,8 @@
           }
         ],
         "won": "Vous leur avez donné des liquidités pour survivre à la file d’attente, et des fonds propres pour se rétablir.",
-        "lost": "Ces banques avaient besoin des deux à la fois : des liquidités pour passer la file d’attente, et des fonds propres pour compenser ce qu’elles avaient perdu."
+        "lost": "Ces banques avaient besoin des deux à la fois : des liquidités pour passer la file d’attente, et des fonds propres pour compenser ce qu’elles avaient perdu.",
+        "hint": "Donnez à la fois des liquidités d’urgence et des fonds propres dès que la rumeur commence."
       }
     },
     "why": "C’est une [[bank-run]]. Chacun a raison de se presser si les autres se pressent, et c’est ce qui la rend dangereuse. La première question à se poser : la banque est-elle [[cash-or-broke]] ? Une banque saine n’a besoin que d’un prêt du [[lender-of-last-resort]]. Une banque ruinée a besoin d’argent neuf, ou doit fermer. En pleine panique, personne ne sait tout à fait laquelle est laquelle.",
@@ -695,7 +711,8 @@
           }
         ],
         "won": "Vous avez prêté aux banques saines quand personne d’autre ne le voulait. C’est le rôle du [[lender-of-last-resort]].",
-        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur."
+        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur.",
+        "hint": "Prêtez des liquidités d’urgence dès la faillite d’Overend Gurney, et n’arrêtez pas."
       }
     },
     "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
@@ -739,7 +756,8 @@
           }
         ],
         "won": "Vous avez fait mieux que l’histoire, avec l’avantage de savoir ce qui allait arriver.",
-        "lost": "Essayez d’aider les banques avant la panique plutôt qu’après, et soyez prêt à les garantir quand elle arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps."
+        "lost": "Essayez d’aider les banques avant la panique plutôt qu’après, et soyez prêt à les garantir quand elle arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
+        "hint": "Apportez des fonds propres aux banques en août 2007, et activez la garantie quand Lehman Brothers fait faillite."
       }
     },
     "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et l’emploi a chuté en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter après un an ou deux ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
@@ -790,7 +808,8 @@
           }
         ],
         "won": "Vous avez gardé les banques debout, et une mauvaise récession est restée une mauvaise récession.",
-        "lost": "Aucun outil ne suffit à lui seul ici. Les banques ont besoin d’une garantie et de fonds propres, et tôt, avant que leur coussin ait disparu."
+        "lost": "Aucun outil ne suffit à lui seul ici. Les banques ont besoin d’une garantie et de fonds propres, et tôt, avant que leur coussin ait disparu.",
+        "hint": "Activez la garantie et apportez des fonds propres aux banques à l’automne 1930, ou plus tôt."
       }
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
@@ -798,7 +817,7 @@
     "leftOut": "C’est le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
-        "name": "Le boom des années 1920",
+        "name": "Boom des années 20",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
       }
     },
@@ -856,7 +875,8 @@
           }
         ],
         "won": "Le début a été plus dur, puis le pays a grandi plus vite qu’avec des pertes cachées.",
-        "lost": "Reconnaître les pertes vide le coussin des banques. Si personne ne le regonfle vite, elles cessent de prêter et bien plus de gens perdent leur emploi."
+        "lost": "Reconnaître les pertes vide le coussin des banques. Si personne ne le regonfle vite, elles cessent de prêter et bien plus de gens perdent leur emploi.",
+        "hint": "Apportez des fonds propres aux banques dès la première année."
       }
     },
     "why": "Cacher les pertes étale la douleur sur de longues années. Les entreprises qui vivent de prêts qu’elles ne peuvent pas rembourser sont appelées des zombies : elles occupent des gens, mais privent aussi de bras et d’argent celles qui pourraient grandir. Reconnaître les pertes fait plus mal tout de suite, et ne marche que si quelqu’un reconstitue les [[bank-capital]] des banques. C’est un vrai choix entre des emplois maintenant et de la croissance plus tard, et non un piège avec une seule bonne réponse.",
@@ -864,7 +884,7 @@
     "leftOut": "Ce que les pertes cachées coûtent en croissance est une supposition de notre part, donc fiez-vous au sens et non à la taille. Dans ce modèle, le chômage est redescendu en 2002, alors qu’en réalité il était alors au plus haut. La longue et légère baisse des prix manque presque entièrement. Les économistes ne sont pas non plus d’accord sur la cause principale. Certains accusent les banques, d’autres une politique trop timide, et d’autres une population qui vieillissait et travaillait moins.",
     "shocks": {
       "optimism": {
-        "name": "Boom des terrains et des actions",
+        "name": "Boom immobilier",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
       }
     },

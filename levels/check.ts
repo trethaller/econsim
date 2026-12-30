@@ -21,7 +21,7 @@ const late = (l: Level, t: number, cash: number, rescue: number) => played(l, nu
 /** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
 const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
   "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [1, 0], [3, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
-  "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]])] },
+  "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]]), played(round("too-hot").level, [[0, 4], [1, 7], [3, 4]])] },
   "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]]), played(round("is-5-high/restless").level, [[0, 15]])] },
   "bad-harvest": { win: ["wait"], miss: ["fight", played(round("bad-harvest").level, [[0, 4], [1, 0]])] },
   promise: { win: ["act"], miss: ["wait", played(round("promise").level, [[0, 4], [1, 1]])] },
@@ -60,7 +60,7 @@ const top = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 2
 const at = (l: Level, year: number, metric: Metric) => run(l, { perYear: 24 }).find((p) => p.year >= year - 1e-6)![metric], near = (a: number, b: number) => Math.abs(a - b) < 0.06;
 const facts: Record<string, boolean> = {
   "slow-tap: jobless keeps rising for months after a cut when the news comes": at(compared("slow-tap", "early"), 1.25, "unemployment") > at(compared("slow-tap", "early"), 0.75, "unemployment") + 0.1,
-  "too-hot: extra jobs come with inflation that keeps climbing": last(compared("too-hot", "jobs"), "inflation") > 8,
+  "too-hot: extra jobs come with inflation that keeps climbing": last(compared("too-hot", "jobs"), "inflation") > 5.5 && last(compared("too-hot", "jobs"), "inflation") > at(compared("too-hot", "jobs"), 4, "inflation") + 1.5,
   "is-5-high: 5% cools the first town and heats the second": last(played(round("is-5-high/calm").level, [[0, 5]]), "unemployment") > 5.3 && last(compared("is-5-high/restless", "five"), "unemployment") < 4.5,
   "bad-harvest: both rise in the first year, then inflation falls by itself": top(compared("bad-harvest", "wait"), "unemployment") > 5.2 && last(compared("bad-harvest", "wait"), "inflation") < 2.3,
   "promise: waiting leaves inflation high and climbing": last(compared("promise", "wait"), "inflation") > at(compared("promise", "wait"), 3, "inflation") + 1,
