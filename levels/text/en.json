@@ -797,24 +797,24 @@
         "goal": "Keep [[unemployment]] below 8% until 1940. With what was really done, this model goes past 12%.",
         "predict": [
           {
-            "question": "In history, the government only stood behind the banks in 1933. Suppose it does so in autumn 1930, and adds capital. How high does unemployment go in this model?",
+            "question": "In history, the government only stood behind the banks in 1933. Suppose it does so in autumn 1930, puts new capital into them and spends more. How high does unemployment go in this model?",
             "options": [
               "About 12%, as in history",
               "About 10%",
               "About 7%"
             ],
             "answer": 2,
-            "why": "In 1930 most banks were still alive. Protecting them stops the chain of queues, cheap sales and lost loans before it gets going."
+            "why": "In 1930 most banks were still alive. Protecting them stops the chain of queues, cheap sales and lost loans before it gets going, and public spending keeps shops open meanwhile."
           }
         ],
-        "won": "You kept the banks standing, and a bad recession stayed a bad recession.",
-        "lost": "No single tool is enough here. The banks need a guarantee and new capital, and early, before their cushion is gone.",
-        "hint": "Turn on the guarantee and put new capital into the banks in autumn 1930, or sooner."
+        "won": "You kept the banks standing and shops selling, and a bad recession stayed a bad recession.",
+        "lost": "No single tool is enough here. The banks need a guarantee and new capital, and shops need public spending while everyone pays back debt. Timing counts too: new capital comes only once, for a year. Too early, the banks don’t need it yet and pay it out. Too late, they have already failed.",
+        "hint": "In autumn 1930, turn on the guarantee, put new capital into the banks and add 3% of public spending."
       }
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
     "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
-    "leftOut": "Switching on every tool at once wins here, because in this model rescues are free and nobody has to agree to them. In 1929 most of them didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "leftOut": "In this model rescues are free, and nobody has to agree to them. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
     "shocks": {
       "optimism": {
         "name": "Twenties boom",
@@ -827,7 +827,7 @@
     "compare": {
       "nothing": "No help at all",
       "history": "What was really done",
-      "help-1930": "Helping the banks in 1930"
+      "help-1930": "Banks and spending in 1930"
     },
     "who": {
       "rate": "Federal Reserve",

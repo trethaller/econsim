@@ -797,24 +797,24 @@
         "goal": "Gardez le [[unemployment]] sous 8 % jusqu’en 1940. Avec ce qui a vraiment été fait, ce modèle dépasse 12 %.",
         "predict": [
           {
-            "question": "Dans l’histoire, l’État n’a garanti les banques qu’en 1933. Imaginez qu’il le fasse dès l’automne 1930, en leur apportant des fonds propres. Jusqu’où monte le chômage dans ce modèle ?",
+            "question": "Dans l’histoire, l’État n’a garanti les banques qu’en 1933. Imaginez qu’il le fasse dès l’automne 1930, en leur apportant des fonds propres et en dépensant plus. Jusqu’où monte le chômage dans ce modèle ?",
             "options": [
               "Environ 12 %, comme dans l’histoire",
               "Environ 10 %",
               "Environ 7 %"
             ],
             "answer": 2,
-            "why": "En 1930, la plupart des banques étaient encore debout. Les protéger arrête l’enchaînement des files d’attente, des ventes à bas prix et des prêts perdus avant qu’il prenne de l’ampleur."
+            "why": "En 1930, la plupart des banques étaient encore debout. Les protéger arrête l’enchaînement des files d’attente, des ventes à bas prix et des prêts perdus avant qu’il prenne de l’ampleur, et les dépenses publiques font vivre les commerces pendant ce temps."
           }
         ],
-        "won": "Vous avez gardé les banques debout, et une mauvaise récession est restée une mauvaise récession.",
-        "lost": "Aucun outil ne suffit à lui seul ici. Les banques ont besoin d’une garantie et de fonds propres, et tôt, avant que leur coussin ait disparu.",
-        "hint": "Activez la garantie et apportez des fonds propres aux banques à l’automne 1930, ou plus tôt."
+        "won": "Vous avez gardé les banques debout et les commerces ouverts, et une mauvaise récession est restée une mauvaise récession.",
+        "lost": "Aucun outil ne suffit à lui seul ici. Les banques ont besoin d’une garantie et de fonds propres, et les commerces de dépenses publiques pendant que tout le monde rembourse ses dettes. Le moment compte aussi : les fonds propres n’arrivent qu’une fois, pendant un an. Trop tôt, les banques n’en ont pas encore besoin et les distribuent. Trop tard, elles ont déjà fait faillite.",
+        "hint": "À l’automne 1930, activez la garantie, apportez des fonds propres aux banques et ajoutez 3 % de dépenses publiques."
       }
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
     "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
-    "leftOut": "Activer tous les outils à la fois fait gagner ici, car dans ce modèle les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "leftOut": "Dans ce modèle, les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",
@@ -827,7 +827,7 @@
     "compare": {
       "nothing": "Aucune aide",
       "history": "Ce qui a vraiment été fait",
-      "help-1930": "Aider les banques en 1930"
+      "help-1930": "Banques et dépenses en 1930"
     },
     "who": {
       "rate": "Réserve fédérale",

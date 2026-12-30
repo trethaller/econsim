@@ -40,7 +40,8 @@ const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] 
   "london-1866": { win: ["history", played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 })], miss: ["nothing", "rate-only"] },
   "crisis-2008": { win: [played(crisis, null, { from: 2007, to: 2008, rescue: 2 }, { from: 2008.7, to: 2020, guarantee: 0.9 })],
     miss: ["nothing", "history", played(crisis, null, { from: 2008.7, to: 2020, guarantee: 0.9 }), played(crisis, [[1998, "auto"], [2008.7, 0]]), played(crisis, [[1998, "auto"], [2007, 0]]), played(crisis, [[1998, "auto"], [2007, 0], [2009, "auto"]])] },
-  depression: { win: ["help-1930"], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 })] },
+  depression: { win: ["help-1930"], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 }), played(dep, null, { from: 1929.75, to: 1940, guarantee: 0.9 }, { from: 1929.75, to: 1930.75, rescue: 2 }, { from: 1929.75, to: 1933.75, spending: 3 }, { from: 1929.75, to: 1931.75, emergencyCash: 0.8 }),
+    played(dep, null, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1931.75, rescue: 2 })] },
   "japan/admit": { win: ["refill"], miss: [japan] },
 };
 

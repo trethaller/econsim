@@ -156,11 +156,12 @@ export const levels: PlayLevel[] = [
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }, { id: "lehman", input: "scare", icon: "bank" }], news: [{ id: "peak", at: 2006.5 }, { id: "funds", at: 2007.6 }, { id: "lehman", at: 2008.7 }],
     goals: [goal("unemployment", "max", 2005, 2020, { below: 6.7 }), goal("inflation", "max", 2005, 2020, { below: 4 })],
     compare: [{ id: "nothing", level: crisis }, { id: "history", level: cases.crisis2008 }] }] },
-  { id: "depression", act: 4, rounds: [{ id: "main", level: depression, playFrom: 1929.75, rate: "auto", levers: ["rate", "spending", "emergencyCash", "rescue", "guarantee"], leverLimits: { spending: { value: 3, years: 4 }, emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 2, years: 2 }, guarantee: { value: 0.9 } },
+  // Capital lasts one year, as in 2008. With two years, switching everything on in the first month won without any thought.
+  { id: "depression", act: 4, rounds: [{ id: "main", level: depression, playFrom: 1929.75, rate: "auto", levers: ["rate", "spending", "emergencyCash", "rescue", "guarantee"], leverLimits: { spending: { value: 3, years: 4 }, emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 } },
     gauges: ["unemployment", "inflation", "borrowingRate", "cushion", "fear", "gdp"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "failures", at: 1930.8 }],
     goals: [goal("unemployment", "max", 1929.75, 1940, { below: 8 })],
-    compare: [{ id: "nothing", level: depression }, { id: "history", level: cases.depression1929 }, { id: "help-1930", level: played(depression, null, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1932.75, rescue: 2 }) }] }] },
+    compare: [{ id: "nothing", level: depression }, { id: "history", level: cases.depression1929 }, { id: "help-1930", level: played(depression, null, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1931.75, rescue: 2 }, { from: 1930.75, to: 1934.75, spending: 3 }) }] }] },
   { id: "japan", act: 4, rounds: [
     { id: "hide", level: japanHides, playFrom: 1990.5, rate: "auto", levers: [], gauges: ["unemployment", "inflation", "gdp", "cushion", "housePrice"], shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "burst", at: 1990.5 }, { id: "crisis", at: 1997.9 }], goals: [], compare: [] },
     { id: "admit", level: japanAdmits, playFrom: 1990.5, rate: "auto", levers: ["rate", "rescue", "spending"], leverLimits: { rescue: { value: 3, years: 2 }, spending: { value: 2, years: 4 } }, gauges: ["unemployment", "inflation", "gdp", "cushion", "housePrice"], shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "admit", at: 1990.5 }],
