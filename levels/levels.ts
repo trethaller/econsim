@@ -135,10 +135,21 @@ export const levels: Record<string, Make> = {
   },
   // Keep this running to at least 2016 and show inflation and house prices: an early rate cut mostly postpones the slump.
   // Build no lesson on the exact date of a cut. The outcome flips at a tipping point that depends on the size of the Lehman scare.
+  // Goal, agreed by Tom: do better than history. The target is the model's own peak when it does roughly what was really done.
+  // The player takes over in 2005. Before that the standard central bank runs, and nobody else helps unless the player does.
   "15 2008": () => {
-    const l = cases.crisis2008, none = without(l, "rescue", "spending", "guarantee");
-    return { level: { real_history: [l, auto], no_help: [none, auto], no_debt: [{ ...l, parts: { trust: true }, }, auto] },
-      checks: (r) => ({ order_houses_banks_jobs: peak(r.no_help, "housePrice") < span(r.no_help).find((p) => p.strainCost > 1)!?.year - 1998 && peak(r.no_help, "strainCost") <= peak(r.no_help, "unemployment") + 1, debt_is_the_cause: hi(r.no_debt, "unemployment") < 5.3, help_matters: hi(r.real_history, "unemployment") < hi(r.no_help, "unemployment") - 0.3 }) };
+    const l = cases.crisis2008, none = without(l, "rescue", "spending", "guarantee"), y = (year: number) => year - 1998;
+    const zero = (from: number, to: number): Strategy => (t) => (between(t, y(from), y(to)) ? { rate: 0 } : {});
+    return { level: { real_history: [l, auto], no_help: [none, auto], no_debt: [{ ...l, parts: { trust: true } }, auto],
+        banks_first: [none, (t) => ({ rescue: between(t, y(2007), y(2008)) ? 2 : 0, guarantee: t >= y(2008.7) ? 0.9 : 0 })],
+        guarantee_only: [none, (t) => ({ guarantee: t >= y(2008.7) ? 0.9 : 0 })],
+        zero_when_lehman_fails: [none, zero(2008.7, 2020)], zero_from_2007_to_2009: [none, zero(2007, 2009)], zero_from_2007_for_good: [none, zero(2007, 2020)] },
+      checks: (r) => { const target = hi(r.real_history, "unemployment"), u = (k: string) => hi(r[k], "unemployment"); return {
+        order_houses_banks_jobs: peak(r.no_help, "housePrice") < y(span(r.no_help).find((p) => p.strainCost > 1)!?.year) && peak(r.no_help, "strainCost") <= peak(r.no_help, "unemployment") + 1,
+        debt_is_the_cause: u("no_debt") < 5.3, help_matters: target < u("no_help") - 0.3,
+        goal_can_be_met: u("banks_first") < target, rate_cuts_at_lehman_miss_it: u("zero_when_lehman_fails") > target, guarantee_alone_misses_it: u("guarantee_only") > target,
+        early_cut_only_postpones: u("zero_from_2007_to_2009") > target && hi(r.zero_from_2007_to_2009, "unemployment", 0, y(2010)) < target,
+        zero_for_good_costs_inflation: hi(r.zero_from_2007_for_good, "inflation", y(2012)) > hi(r.real_history, "inflation") + 0.5 }; } };
   },
   // The level must tell players that the model leaves out most of the fall in prices.
   "16 1929": () => {
