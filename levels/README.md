@@ -9,3 +9,12 @@ Levels change starting points, settings, events and which parts are on. They nev
 
 FAIL lines are known gaps, not broken code.
 The design is in https://claude.ai/artifact/2nFxnu3J4Yo1ducxxYBXi8
+
+## What the game loads
+
+- `play.ts` the data: rounds, levers, goals, news and comparison runs.
+- `text/en.json`, `text/fr.json` the words, by the ids in `play.ts`. They use the lexicon's `[[concept]]` links.
+- `check.ts` run `node check.ts --all` after any change. It tests that each goal can be met, that tempting mistakes miss it, that the claims in the text are true in the engine, and that both languages are complete.
+
+`levels.ts` came first and stays as the test of the lessons themselves, with `--shake`. The game doesn't load it.
+Keep a level's `situation` to 3 short sentences. Everything else belongs in `why`, `real` and `leftOut`, which are shown at the end.

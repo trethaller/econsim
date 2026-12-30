@@ -1,7 +1,7 @@
 {
   "slow-tap": {
     "title": "Le robinet lent",
-    "situation": "Vous dirigez la [[central-bank]] d’une ville. Sa plus grande usine va bientôt verser moins de salaires, donc toute la ville aura moins à dépenser. Votre seul outil est le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens et les entreprises dépensent plus.",
+    "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Tout est calme, jusqu’au jour où la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 5,9 % tout au long de la partie, soit environ la moitié des dégâts si vous ne faites rien. Terminez au-dessus de 4,5 %, sinon les commerces ne trouvent plus personne à embaucher.",
@@ -17,12 +17,12 @@
             "why": "Une baisse des taux met environ un an à changer les dépenses, et les entreprises attendent encore environ six mois avant d’embaucher ou de licencier. Pendant un temps, le chômage dépend encore de ce qui s’est passé avant votre baisse."
           }
         ],
-        "won": "Vous avez agi alors que le chômage semblait encore normal, et vous avez remonté le taux une fois la ville remise.",
+        "won": "Vous avez agi alors que le chômage semblait encore presque normal, et vous avez remonté le taux une fois la ville remise.",
         "lost": "Regardez quand vous avez changé le taux, et quand le chômage a réagi. S’il est monté trop haut, agissez plus tôt. S’il a fini trop bas, remontez le taux plus tôt."
       }
     },
     "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit mauvais, le pire est déjà en route. C’est pourquoi les banques centrales agissent d’après des prévisions, en acceptant de se tromper parfois. Regardez aussi la [[gdp-growth]] : elle peut être forte alors que beaucoup de gens sont encore sans emploi, car la croissance est une vitesse, tandis que le chômage dépend du retard que la ville a pris.",
-    "leftOut": "Le jeu vous a dit quand l’usine allait ralentir et quand elle allait repartir. Les vraies banques centrales doivent le deviner. Les prix sont désactivés ici, donc garder le taux à 0 % semble presque gratuit. Le niveau suivant montre ce que cela coûte.",
+    "leftOut": "Les vraies banques centrales l’apprennent tard elles aussi, et elles doivent en plus deviner combien de temps cela va durer. Les prix sont désactivés ici, donc garder le taux à 0 % semble presque gratuit. Le niveau suivant montre ce que cela coûte.",
     "shocks": {
       "employer": {
         "name": "Principal employeur",
@@ -30,7 +30,7 @@
       }
     },
     "news": {
-      "cutback": "L’usine a perdu un gros client. Elle réduit les heures et les salaires.",
+      "cutback": "L’usine a perdu un gros client au printemps. Depuis, elle verse moins de salaires, et les commerces commencent à le sentir.",
       "recovery": "L’usine a de nouvelles commandes. Les salaires reviennent à la normale."
     },
     "compare": {
@@ -43,7 +43,7 @@
   },
   "too-hot": {
     "title": "La surchauffe",
-    "situation": "Un boom de la construction a commencé, et il n’est pas près de s’arrêter. Tout le monde embauche, et les gens dépensent plus que ce que la ville peut produire. Les prix font maintenant partie du jeu, donc vous surveillez aussi l’[[inflation]].",
+    "situation": "Un boom de la construction commence, et il va durer. Tout le monde embauche, et les gens dépensent plus que ce que la ville peut produire. Les prix bougent maintenant aussi, donc surveillez l’[[inflation]].",
     "rounds": {
       "main": {
         "goal": "Ramenez l’inflation sous 2,5 % à la fin de l’année 12, en gardant le [[unemployment]] sous 6 % en chemin.",
@@ -84,7 +84,7 @@
   },
   "is-5-high": {
     "title": "5 %, est-ce beaucoup ?",
-    "situation": "Deux villes sont identiques, sauf sur un point. À Eaucalme, les gens s’attendent à ce que les prix montent de 2 % par an. À Montefièvre, ils s’attendent à 8 %, parce que c’est ce qu’ils vivent depuis un moment. Les deux banques centrales ont un taux de 5 %.",
+    "situation": "Deux villes ont toutes les deux un taux de 5 %. À Eaucalme, les gens s’attendent à ce que les prix montent de 2 % par an. À Montefièvre, ils s’attendent à 8 %.",
     "rounds": {
       "calm": {
         "name": "Eaucalme",
@@ -137,7 +137,7 @@
   },
   "bad-harvest": {
     "title": "La mauvaise récolte",
-    "situation": "Votre ville a des prix stables depuis des années, et les gens vous font confiance pour que cela dure. Puis la récolte est mauvaise. La nourriture devient rare, et tout ce qui en dépend coûte plus cher. C’est un [[supply-shock]] : il ne vient pas de gens qui dépensent trop.",
+    "situation": "Ici, les prix sont stables depuis des années, et les gens vous font confiance pour que cela dure. Puis une récolte est mauvaise et la nourriture devient rare. C’est un [[supply-shock]] : personne ne dépense trop.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie, et terminez avec une [[inflation]] sous 3 %.",
@@ -179,7 +179,7 @@
   },
   "promise": {
     "title": "La promesse",
-    "situation": "La même ville et la même mauvaise récolte, à une différence près. Ici, la [[central-bank]] a déjà laissé les prix s’emballer. Les gens ne croient plus qu’elle gardera une [[inflation]] basse : sa [[credibility]] a presque disparu.",
+    "situation": "La même mauvaise récolte se prépare, à une différence près. Cette [[central-bank]] a déjà laissé les prix s’emballer. Les gens ne croient plus qu’elle gardera une [[inflation]] basse.",
     "rounds": {
       "main": {
         "goal": "Terminez avec une inflation sous 3 %, en gardant le [[unemployment]] sous 6,5 % en chemin.",
@@ -221,7 +221,7 @@
   },
   "seventies": {
     "title": "Les années 1970",
-    "situation": "États-Unis, de 1965 à 1990. Pendant quatorze ans, vous observez : des années de fortes dépenses, puis deux bonds du prix du pétrole. Chaque fois, la Réserve fédérale monte son taux trop tard et trop peu, et les gens perdent confiance en elle. En octobre 1979, c’est vous qui fixez le taux.",
+    "situation": "États-Unis, 1965. Regardez passer quatorze ans, pendant que les prix montent de plus en plus vite et que les gens perdent confiance dans la banque centrale. En octobre 1979, le taux est à vous.",
     "rounds": {
       "main": {
         "goal": "Ramenez l’[[inflation]] sous 4 % en 1990, en gardant le [[unemployment]] sous 8 % en chemin.",
@@ -270,7 +270,7 @@
   },
   "surge": {
     "title": "La flambée de 2021",
-    "situation": "États-Unis, 2021. Les prix bondissent après la pandémie. Les usines et les ports ne suivent plus, et les ménages ont de l’épargne et des chèques de l’État à dépenser. Est-ce un [[supply-shock]], trop de [[spending]], ou les deux ? Vous allez jouer ces années deux fois, chaque histoire étant tour à tour la cause principale.",
+    "situation": "États-Unis, 2021. Les prix bondissent après la pandémie : est-ce un [[supply-shock]], trop de [[spending]], ou les deux ? Jouez ces années deux fois, chaque histoire étant tour à tour la cause principale.",
     "rounds": {
       "shortages": {
         "name": "Première histoire : les pénuries",
@@ -340,7 +340,7 @@
   },
   "floor": {
     "title": "Le plancher",
-    "situation": "Une crise profonde arrive. Les gens et les entreprises vont réduire leurs [[spending]] pendant des années. Le taux n’est que de 3 % au départ, et il ne peut pas passer sous zéro : les gens préféreraient garder leur argent en billets. Vous recevez donc deux outils de plus. L’État peut dépenser davantage, et il peut changer les impôts.",
+    "situation": "Une crise profonde arrive, et les gens vont dépenser moins pendant des années. Le taux n’est que de 3 %, et il ne peut pas passer sous zéro. Vous recevez donc aussi les dépenses publiques et les impôts.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie, et terminez avec une [[inflation]] sous 3 %.",
@@ -380,7 +380,7 @@
     },
     "news": {
       "slump": "Les magasins sont vides. Les familles et les entreprises repoussent tout ce qu’elles peuvent.",
-      "advice": "Un journal écrit : « Les familles se serrent la ceinture. L’État devrait faire pareil et augmenter les impôts. »",
+      "advice": "Un journal écrit : «  Les familles se serrent la ceinture. L’État devrait faire pareil et augmenter les impôts.  »",
       "recovery": "Les clients reviennent. La crise semble passée."
     },
     "compare": {
@@ -396,7 +396,7 @@
   },
   "bond-desk": {
     "title": "Le marché des obligations",
-    "situation": "Vous fixez toujours le taux, mais vous le regardez maintenant avec les yeux d’un trader. Une [[bond]] est un prêt qui s’achète et se revend. Vous en avez une, payée 100. Elle verse 4 par an pendant dix ans, puis rend les 100. Ces versements ne changent jamais, mais son prix, si.",
+    "situation": "Vous avez une [[bond]], un prêt qui s’achète et se revend, payée 100. Elle verse 4 par an pendant dix ans, puis rend les 100. Les versements ne changent jamais, mais son prix, si.",
     "rounds": {
       "calm": {
         "name": "Une banque centrale crédible",
@@ -419,7 +419,7 @@
       },
       "doubt": {
         "name": "Une banque centrale à qui personne ne se fie",
-        "situation": "C’est la ville de « La promesse », où les gens doutent que l’[[inflation]] reste basse. Une mauvaise récolte se prépare.",
+        "situation": "C’est la ville de «  La promesse  », où les gens doutent que l’[[inflation]] reste basse. Une mauvaise récolte se prépare.",
         "goal": "Terminez avec un prix de votre obligation au-dessus de 95.",
         "predict": [
           {
@@ -462,7 +462,7 @@
   },
   "falling-prices": {
     "title": "Deux façons de baisser pour les prix",
-    "situation": "Dans deux villes, les prix vont se mettre à baisser lentement. C’est la [[deflation]], et cela ressemble à une bonne nouvelle. Dans une ville, elle est sans danger, et dans l’autre, c’est un signal d’alarme. Vous pouvez baisser le taux, et l’État peut dépenser plus. À vous de voir quelle ville en a besoin.",
+    "situation": "Dans deux villes, les prix vont baisser lentement. C’est la [[deflation]]. Elle est sans danger dans une ville et c’est un signal d’alarme dans l’autre : laquelle a besoin de votre aide ?",
     "rounds": {
       "goods": {
         "name": "La ville des nouvelles machines",
@@ -526,6 +526,364 @@
     "who": {
       "rate": "Banque centrale",
       "spending": "Parlement"
+    }
+  },
+  "borrowed-houses": {
+    "title": "Des maisons à crédit",
+    "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 8 % pendant les douze années. Presque tout ce qui tourne mal commence avec le boom.",
+        "predict": [
+          {
+            "question": "Pendant le boom, le prix des logements monte d’environ la moitié. Que fait l’inflation ?",
+            "options": [
+              "Elle dépasse 6 %",
+              "Elle reste autour de 3 %",
+              "Elle passe sous zéro"
+            ],
+            "answer": 1,
+            "why": "L’inflation mesure ce que les gens achètent tous les jours. Le prix d’achat des logements n’y entre presque pas, donc un boom immobilier peut grossir alors que l’inflation semble presque normale."
+          }
+        ],
+        "won": "Vous avez empêché la crise d’être aussi profonde qu’elle aurait pu l’être, et les gens l’ont quand même sentie pendant des années.",
+        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années."
+      }
+    },
+    "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix.",
+    "leftOut": "Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
+    "shocks": {
+      "optimism": {
+        "name": "Fièvre immobilière",
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+      }
+    },
+    "news": {
+      "boom": "Tout le monde connaît quelqu’un qui a gagné de l’argent avec une maison. Les banques vantent des prêts plus gros.",
+      "end": "Les logements mettent plus de temps à se vendre. Les acheteurs s’inquiètent."
+    },
+    "compare": {
+      "leave": "Laisser faire la banque centrale",
+      "low-debt": "Même boom, peu de dettes",
+      "spending": "Dépenses publiques après le boom"
+    },
+    "who": {
+      "rate": "Banque centrale",
+      "spending": "Parlement"
+    }
+  },
+  "cushion": {
+    "title": "Le coussin",
+    "situation": "Le boom est fini et des familles ne peuvent plus rembourser. Les banques paient ces pertes avec leur propre argent, leurs [[bank-capital]], et il s’épuise. Vous fixez le taux et, une fois dans la partie, vous pouvez apporter de l’argent neuf aux banques.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 8,3 % à partir de maintenant.",
+        "predict": [
+          {
+            "question": "Vous baissez le taux de la banque centrale jusqu’à 0 %. Que devient le taux que les familles et les entreprises paient sur leurs emprunts ?",
+            "options": [
+              "Il tombe lui aussi presque à 0 %",
+              "Il baisse un moment, puis il remonte",
+              "Il ne bouge pas du tout"
+            ],
+            "answer": 1,
+            "why": "Les banques ajoutent quelque chose au taux de la banque centrale. Quand leur coussin s’amincit, elles prêtent moins et ajoutent davantage, ce qui annule vite presque toute votre baisse."
+          }
+        ],
+        "won": "Vous avez regonflé le coussin pendant qu’il était encore temps. Les banques ont pu prêter de nouveau, donc le taux bas a profité aux gens.",
+        "lost": "Regardez l’écart entre le taux de la banque centrale et le coût d’un emprunt. Il reste grand tant que le coussin n’est pas regonflé, et chaque année d’attente coûte des emplois."
+      }
+    },
+    "why": "La banque centrale fixe un taux, mais les gens paient le [[loan-cost]]. En temps normal, les deux vont ensemble. Quand les banques ont trop perdu, elles n’osent plus prêter, et les baisses de la banque centrale restent bloquées là. Apporter des fonds propres aux banques, c’est-à-dire un [[bank-rescue]], est impopulaire, car elles ont contribué au problème. Le but est de protéger les commerces et les familles qui dépendent du crédit, et on peut quand même faire payer les propriétaires des banques.",
+    "leftOut": "Dans ce modèle, l’argent public marche toujours, et personne ne demande qui doit payer. En vrai, sauver les banques peut leur apprendre que quelqu’un les sauvera toujours. C’est l’[[moral-hazard]]. Il est aussi difficile de connaître les pertes sur le moment : ici, vous lisez l’état du coussin sur un cadran.",
+    "shocks": {
+      "optimism": {
+        "name": "Fièvre immobilière",
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+      }
+    },
+    "news": {
+      "losses": "Le prix des logements baisse. Les banques annoncent des pertes sur les prêts immobiliers, et commencent à en refuser de nouveaux."
+    },
+    "compare": {
+      "rates": "Baisser le taux seulement",
+      "refill": "Regonfler les banques"
+    },
+    "who": {
+      "rate": "Banque centrale",
+      "rescue": "Trésor public"
+    }
+  },
+  "queue": {
+    "title": "La file d’attente",
+    "situation": "Une banque prête presque tout votre argent et ne garde que peu de billets. Et si tout le monde voulait le sien le même jour ? Vous pouvez prêter des liquidités aux banques pendant deux ans, ou leur apporter de nouveaux fonds propres.",
+    "rounds": {
+      "sound": {
+        "name": "Des banques saines",
+        "situation": "Les banques de cette ville vont bien et n’ont rien perdu. Puis une fausse rumeur se répand.",
+        "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie.",
+        "predict": [
+          {
+            "question": "La rumeur est fausse, et les banques vont bien. Si personne n’aide, que se passe-t-il ?",
+            "options": [
+              "Les gens se calment et il ne se passe rien",
+              "Les banques ont quand même de vrais ennuis",
+              "Quelques petites banques ferment, sans toucher l’emploi"
+            ],
+            "answer": 1,
+            "why": "Aucune banque ne peut payer tout le monde à la fois. Pour trouver de l’argent, elle doit vendre ce qu’elle possède, vite et pas cher, et ces pertes sont bien réelles. Une fausse rumeur peut donc devenir vraie."
+          }
+        ],
+        "won": "Les banques ont pu payer tous ceux qui le demandaient, donc il n’y avait plus de raison de faire la queue.",
+        "lost": "Ces banques n’avaient besoin que de liquidités, mais en quelques mois. Si vous attendez, les ventes précipitées transforment des banques saines en banques ruinées."
+      },
+      "broke": {
+        "name": "Des banques ruinées",
+        "situation": "Les banques de cette ville ont déjà perdu presque tous leurs fonds propres. La même rumeur se répand, et cette fois elle dit vrai.",
+        "goal": "Gardez le [[unemployment]] sous 7 % tout au long de la partie.",
+        "predict": [
+          {
+            "question": "Vous prêtez à ces banques toutes les liquidités qu’il leur faut pendant deux ans. Est-ce assez ?",
+            "options": [
+              "Oui, comme dans la première ville",
+              "Non, les ennuis reviennent à la fin des prêts"
+            ],
+            "answer": 1,
+            "why": "Un prêt doit être remboursé, donc il ne compense pas une perte. Quand il prend fin, les banques sont toujours fragiles, et les gens le savent."
+          }
+        ],
+        "won": "Vous leur avez donné des liquidités pour survivre à la file d’attente, et des fonds propres pour se rétablir.",
+        "lost": "Ces banques avaient besoin des deux à la fois : des liquidités pour passer la file d’attente, et des fonds propres pour compenser ce qu’elles avaient perdu."
+      }
+    },
+    "why": "C’est une [[bank-run]]. Chacun a raison de se presser si les autres se pressent, et c’est ce qui la rend dangereuse. La première question à se poser : la banque est-elle [[cash-or-broke]] ? Une banque saine n’a besoin que d’un prêt du [[lender-of-last-resort]]. Une banque ruinée a besoin d’argent neuf, ou doit fermer. En pleine panique, personne ne sait tout à fait laquelle est laquelle.",
+    "leftOut": "Une [[deposit-guarantee]] évite la plupart des files d’attente avant qu’elles se forment, et presque tous les pays riches en ont une. Ce niveau s’en passe pour montrer ce qui arrive sans elle. L’aide n’est pas gratuite non plus : des banques qui comptent dessus peuvent prendre plus de risques.",
+    "shocks": {
+      "rumour": {
+        "name": "Rumeur",
+        "link": "Les épargnants craignent pour leur argent et courent le retirer."
+      }
+    },
+    "news": {
+      "rumour": "«  Tu as entendu, pour la banque ?  » À midi, la file d’attente fait le tour du pâté de maisons."
+    },
+    "compare": {
+      "nothing": "Aucune aide",
+      "cash": "Liquidités seulement",
+      "both": "Liquidités et fonds propres"
+    },
+    "who": {
+      "rate": "Banque centrale",
+      "emergencyCash": "Banque centrale",
+      "rescue": "Trésor public"
+    }
+  },
+  "london-1866": {
+    "title": "Londres, 1866",
+    "situation": "Vous êtes la Banque d’Angleterre, et Londres est le centre mondial de l’argent. Personne ne garantit l’argent déposé dans les banques. Vous fixez le taux, et vous pouvez prêter des liquidités aux banques.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 7 % jusqu’en 1871.",
+        "predict": [
+          {
+            "question": "Une grande maison fait faillite, et tout le monde veut des billets. Vous montez le taux à 10 % pour attirer l’argent à Londres, mais vous ne prêtez rien aux banques. Cela arrête-t-il la panique ?",
+            "options": [
+              "Oui, le taux élevé fait revenir l’argent",
+              "Non, la panique continue"
+            ],
+            "answer": 1,
+            "why": "Les banques ont besoin de billets aujourd’hui. Un taux élevé tout seul rend les emprunts chers pour tout le monde, et la file d’attente est toujours devant la porte."
+          }
+        ],
+        "won": "Vous avez prêté aux banques saines quand personne d’autre ne le voulait. C’est le rôle du [[lender-of-last-resort]].",
+        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur."
+      }
+    },
+    "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
+    "real": "Dans la réalité, Overend Gurney a fermé le 10 mai 1866, et le lendemain a été surnommé le Vendredi noir. La Banque a gardé son taux à 10 % pendant environ trois mois. La panique a pris fin, puis l’économie a ralenti.",
+    "leftOut": "Le Royaume-Uni vivait sous l’[[gold-standard]], et le taux de 10 % servait en partie à garder l’or à Londres. Cela manque ici. Le modèle traite aussi toutes les banques comme une seule, donc il montre la faillite comme une peur soudaine. Ses chiffres du chômage sont approximatifs, car il en existe très peu pour ces années. Dans le modèle, prêter à un taux normal marche même mieux qu’à 10 %. Les économistes débattent encore du bon niveau.",
+    "shocks": {
+      "overend": {
+        "name": "Overend Gurney",
+        "link": "Sa faillite fait craindre pour toutes les autres banques."
+      }
+    },
+    "news": {
+      "overend": "10 mai 1866. Overend Gurney a fermé ses portes. La foule remplit Lombard Street, et tout le monde veut des billets."
+    },
+    "compare": {
+      "nothing": "Aucune aide",
+      "history": "Prêter à 10 %, comme à l’époque",
+      "rate-only": "Taux à 10 % sans prêter"
+    },
+    "who": {
+      "rate": "Banque d’Angleterre",
+      "emergencyCash": "Banque d’Angleterre"
+    }
+  },
+  "crisis-2008": {
+    "title": "2008",
+    "situation": "États-Unis, 1998. Regardez grandir le boom immobilier, puis prenez les commandes en 2005. La banque centrale règle le taux toute seule tant que vous n’y touchez pas, mais personne d’autre n’aide si vous ne le faites pas.",
+    "rounds": {
+      "main": {
+        "goal": "Faites mieux que l’histoire : gardez le [[unemployment]] sous 6,7 %, le pic de ce modèle quand il suit à peu près ce qui a vraiment été fait. Gardez aussi l’[[inflation]] sous 4 %.",
+        "predict": [
+          {
+            "question": "Imaginez que vous n’utilisez que le taux, et que vous le baissez à 0 % quand la banque Lehman Brothers fait faillite en septembre 2008. Jusqu’où monte le chômage, par rapport à aucune aide du tout ?",
+            "options": [
+              "Bien moins haut",
+              "Presque aussi haut",
+              "Encore plus haut"
+            ],
+            "answer": 1,
+            "why": "À ce moment-là, la banque centrale a déjà beaucoup baissé son taux, et les banques ont tant perdu qu’elles répercutent peu ce qui reste."
+          }
+        ],
+        "won": "Vous avez fait mieux que l’histoire, avec l’avantage de savoir ce qui allait arriver.",
+        "lost": "Essayez d’aider les banques avant la panique plutôt qu’après, et soyez prêt à les garantir quand elle arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps."
+      }
+    },
+    "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et l’emploi a chuté en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
+    "real": "Dans la réalité, le chômage a culminé à 10 % en octobre 2009. Le prix des logements a baissé d’environ 30 % entre 2006 et 2009. La Réserve fédérale a baissé son taux de 5,25 % en septembre 2007 à presque 0 % en décembre 2008. L’État a apporté des fonds propres aux banques à partir d’octobre 2008, a garanti une grande partie de leurs emprunts, et a voté de grands plans de dépenses et de baisses d’impôts.",
+    "leftOut": "La crise est trop légère : quand le modèle suit l’histoire, il culmine à 6,7 %, alors que le vrai pic a atteint 10 %. Vos décisions semblent aussi plus faciles qu’elles ne l’étaient. En 2007, peu de gens voyaient la gravité de la situation, et le Congrès n’aurait guère payé pour des banques qui semblaient aller bien. Ici, les sauvetages ne coûtent rien de plus, mais ils peuvent encourager de nouveaux risques : c’est l’[[moral-hazard]]. Beaucoup de gens sont encore en colère que l’on ait sauvé des banques alors que des familles perdaient leur maison.",
+    "shocks": {
+      "optimism": {
+        "name": "Boom immobilier",
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+      },
+      "lehman": {
+        "name": "Lehman Brothers",
+        "link": "Sa faillite fait craindre pour toutes les autres banques."
+      }
+    },
+    "news": {
+      "handover": "Janvier 2005. Les logements n’ont jamais été aussi chers, et les banques prêtent à presque tout le monde. À vous les commandes.",
+      "peak": "Été 2006. Après des années de hausse, les prix des logements ne montent plus.",
+      "funds": "Août 2007. Une banque française a gelé trois fonds, car personne ne sait ce que valent les prêts immobiliers américains.",
+      "lehman": "15 septembre 2008. Lehman Brothers a fait faillite. Les banques ne se prêtent plus entre elles."
+    },
+    "compare": {
+      "nothing": "Aucune aide de plus",
+      "history": "Ce qui a vraiment été fait"
+    },
+    "who": {
+      "rate": "Réserve fédérale",
+      "spending": "Congrès",
+      "rescue": "Trésor américain",
+      "guarantee": "FDIC, l’assureur des dépôts, et Trésor américain"
+    }
+  },
+  "depression": {
+    "title": "1929",
+    "situation": "États-Unis, 1922. Après un long boom, la Bourse s’effondre, et vous prenez les commandes à l’automne 1929. Vous avez tous les outils des niveaux précédents, y compris certains qui n’existaient pas encore.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 8 % jusqu’en 1940. Avec ce qui a vraiment été fait, ce modèle dépasse 12 %.",
+        "predict": [
+          {
+            "question": "Dans l’histoire, l’État n’a garanti les banques qu’en 1933. Imaginez qu’il le fasse dès l’automne 1930, en leur apportant des fonds propres. Jusqu’où monte le chômage dans ce modèle ?",
+            "options": [
+              "Environ 12 %, comme dans l’histoire",
+              "Environ 10 %",
+              "Environ 7 %"
+            ],
+            "answer": 2,
+            "why": "En 1930, la plupart des banques étaient encore debout. Les protéger arrête l’enchaînement des files d’attente, des ventes à bas prix et des prêts perdus avant qu’il prenne de l’ampleur."
+          }
+        ],
+        "won": "Vous avez gardé les banques debout, et une mauvaise récession est restée une mauvaise récession.",
+        "lost": "Les dépenses publiques ou les liquidités seules ne suffisent pas ici. Les banques ont besoin d’une garantie et de fonds propres, et tôt, avant que leur coussin ait disparu."
+      }
+    },
+    "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : «  C’est nous qui l’avons causée.  » Il a promis de ne pas recommencer.",
+    "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
+    "leftOut": "C’est le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "shocks": {
+      "optimism": {
+        "name": "Le boom des années 1920",
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+      }
+    },
+    "news": {
+      "crash": "Octobre 1929. La Bourse s’est effondrée. Les journaux disent que le pire est passé.",
+      "failures": "Automne 1930. Des centaines de banques ont fait faillite dans les États agricoles, et des files d’attente se forment dans les villes."
+    },
+    "compare": {
+      "nothing": "Aucune aide",
+      "history": "Ce qui a vraiment été fait",
+      "help-1930": "Aider les banques en 1930"
+    },
+    "who": {
+      "rate": "Réserve fédérale",
+      "spending": "Congrès",
+      "emergencyCash": "Réserve fédérale",
+      "rescue": "Trésor américain (à partir de 1932 en réalité)",
+      "guarantee": "Assureur des dépôts (à partir de 1933 en réalité)"
+    }
+  },
+  "japan": {
+    "title": "La décennie perdue du Japon",
+    "situation": "Japon, 1984. Les prix des terrains et des actions s’envolent, puis s’effondrent, et beaucoup de prêts ne seront jamais remboursés. Les banques peuvent reconnaître leurs pertes ou les cacher : vous verrez les deux.",
+    "rounds": {
+      "hide": {
+        "name": "Cacher les pertes",
+        "situation": "C’est à peu près ce qui s’est passé. Les banques continuent de prêter à des entreprises incapables de rembourser, en espérant que les prix remontent.",
+        "goal": "Observez ce qui se passe quand les pertes sont cachées.",
+        "predict": [
+          {
+            "question": "Les banques cachent leurs pertes. Les premières années, que devient le chômage, par rapport à des pertes reconnues tout de suite ?",
+            "options": [
+              "Il est plus bas",
+              "Il est plus haut",
+              "Il est le même"
+            ],
+            "answer": 0,
+            "why": "Personne n’est encore obligé de fermer. Les entreprises en difficulté gardent leurs prêts et leurs salariés, donc au début, cacher semble être le choix le plus humain."
+          }
+        ]
+      },
+      "admit": {
+        "name": "Reconnaître les pertes",
+        "situation": "Cette fois, les banques reconnaissent leurs pertes en six mois environ. Vous pouvez les renforcer avec de l’argent public, baisser le taux et dépenser plus.",
+        "goal": "Gardez le [[unemployment]] sous 7,5 %.",
+        "predict": [
+          {
+            "question": "Vous obligez les banques à reconnaître leurs pertes, et vous les renforcez. En 2008, où en est la production, par rapport à des pertes cachées ?",
+            "options": [
+              "Elle est plus basse",
+              "Elle est à peu près la même",
+              "Elle est plus haute"
+            ],
+            "answer": 2,
+            "why": "Les prêts ne vont plus à des entreprises sans avenir, mais à de nouvelles. Il faut des années pour que cela se voie."
+          }
+        ],
+        "won": "Le début a été plus dur, puis le pays a grandi plus vite qu’avec des pertes cachées.",
+        "lost": "Reconnaître les pertes vide le coussin des banques. Si personne ne le regonfle vite, elles cessent de prêter et bien plus de gens perdent leur emploi."
+      }
+    },
+    "why": "Cacher les pertes étale la douleur sur de longues années. Les entreprises qui vivent de prêts qu’elles ne peuvent pas rembourser sont appelées des zombies : elles occupent des gens, mais privent aussi de bras et d’argent celles qui pourraient grandir. Reconnaître les pertes fait plus mal tout de suite, et ne marche que si quelqu’un reconstitue les [[bank-capital]] des banques. C’est un vrai choix entre des emplois maintenant et de la croissance plus tard, et non un piège avec une seule bonne réponse.",
+    "real": "Dans la réalité, le chômage japonais a monté lentement, d’environ 2 % en 1990 à plus de 5 % en 2002. Plusieurs banques et maisons de courtage ont fait faillite en novembre 1997, et les grands sauvetages publics des banques sont venus ensuite. Les prix à la consommation ont légèrement baissé pendant des années à partir de la fin des années 1990.",
+    "leftOut": "Ce que les pertes cachées coûtent en croissance est une supposition de notre part, donc fiez-vous au sens et non à la taille. Dans ce modèle, le chômage est redescendu en 2002, alors qu’en réalité il était alors au plus haut. La longue et légère baisse des prix manque presque entièrement. Les économistes ne sont pas non plus d’accord sur la cause principale. Certains accusent les banques, d’autres une politique trop timide, et d’autres une population qui vieillissait et travaillait moins.",
+    "shocks": {
+      "optimism": {
+        "name": "Boom des terrains et des actions",
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+      }
+    },
+    "news": {
+      "burst": "1990. Les actions s’effondrent, et les terrains vont suivre. Les banques disent que tout va bien.",
+      "crisis": "Novembre 1997. Une grande banque et une grande maison de courtage ont fait faillite en un mois. Les banques en cachaient plus que tout le monde ne le pensait.",
+      "admit": "1990. Les actions s’effondrent. Cette fois, des inspecteurs obligent les banques à montrer leurs comptes."
+    },
+    "compare": {
+      "history": "Cacher les pertes",
+      "refill": "Les reconnaître et renforcer les banques"
+    },
+    "who": {
+      "rate": "Banque du Japon",
+      "rescue": "Gouvernement japonais",
+      "spending": "Parlement japonais"
     }
   }
 }

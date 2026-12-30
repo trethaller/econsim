@@ -20,7 +20,7 @@ const late = (l: Level, t: number, cash: number, rescue: number) => played(l, nu
 
 /** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
 const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
-  "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [0.4, 0], [3.5, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
+  "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [1, 0], [3, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
   "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]])] },
   "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]])] },
   "bad-harvest": { win: ["wait"], miss: ["fight", played(round("bad-harvest").level, [[0, 4], [1, 0]])] },
@@ -59,7 +59,7 @@ for (const l of levels) for (const r of l.rounds) {
 const top = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "max", from, to: 1e9 }), low = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "min", from, to: 1e9 }), last = (l: Level, metric: Metric) => run(l).at(-1)![metric];
 const at = (l: Level, year: number, metric: Metric) => run(l, { perYear: 24 }).find((p) => p.year >= year - 1e-6)![metric], near = (a: number, b: number) => Math.abs(a - b) < 0.06;
 const facts: Record<string, boolean> = {
-  "slow-tap: jobless still rises half a year after a cut at year 1": (() => { const r = run(played(slow, [[0, 4], [1, 0]]), { perYear: 24 }), u = (t: number) => r[Math.round(t * 24)].unemployment; return u(1.25) > u(1); })(),
+  "slow-tap: jobless keeps rising for months after a cut when the news comes": at(compared("slow-tap", "early"), 1.25, "unemployment") > at(compared("slow-tap", "early"), 0.75, "unemployment") + 0.1,
   "too-hot: extra jobs come with inflation that keeps climbing": last(compared("too-hot", "jobs"), "inflation") > 8,
   "is-5-high: 5% cools the first town and heats the second": last(played(round("is-5-high/calm").level, [[0, 5]]), "unemployment") > 5.3 && last(compared("is-5-high/restless", "five"), "unemployment") < 4.5,
   "bad-harvest: both rise in the first year, then inflation falls by itself": top(compared("bad-harvest", "wait"), "unemployment") > 5.2 && last(compared("bad-harvest", "wait"), "inflation") < 2.3,
@@ -72,6 +72,13 @@ const facts: Record<string, boolean> = {
   "floor: spending beats a tax cut, and adds less debt than it costs": top(played(round("floor").level, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: -3 }), "unemployment") > top(compared("floor", "spending"), "unemployment") + 0.1 && last(compared("floor", "spending"), "publicDebt") - last(compared("floor", "rates"), "publicDebt") < 0.7 * 3 * 3.75,
   "bond-desk: a cut without trust lifts the price for a moment, then lowers it": at(compared("bond-desk/doubt", "cut"), 1.1, "bondPrice") > at(compared("bond-desk/doubt", "wait"), 1.1, "bondPrice") + 2 && last(compared("bond-desk/doubt", "cut"), "bondPrice") < last(compared("bond-desk/doubt", "wait"), "bondPrice") - 5,
   "falling-prices: prices fall in both, a little more slowly in the second": at(compared("falling-prices/goods", "leave"), 4, "inflation") < at(compared("falling-prices/spending", "leave"), 4, "inflation") && at(compared("falling-prices/spending", "leave"), 4, "inflation") < -0.4,
+  "borrowed-houses: house prices rise by about half while inflation stays near 3%": Math.abs(top(compared("borrowed-houses", "leave"), "housePrice") - 1.5) < 0.1 && Math.abs(top(compared("borrowed-houses", "leave"), "inflation") - 3) < 0.4,
+  "borrowed-houses: with little debt, house prices fall as much and jobs suffer far less": low(compared("borrowed-houses", "low-debt"), "housePrice", 6) < 0.75 && top(compared("borrowed-houses", "low-debt"), "unemployment") < 6.5,
+  "cushion: after a cut to 0%, the cost of a loan dips and climbs back": (() => { const l = played(round("cushion").level, [[0, "auto"], [6.5, 0]]); return at(l, 7, "borrowingRate") < at(l, 6.5, "borrowingRate") - 1 && at(l, 9, "borrowingRate") > at(l, 6.5, "borrowingRate"); })(),
+  "london-1866: 10% without lending does no better than nothing, and lending at a normal rate beats 10%": top(compared("london-1866", "rate-only"), "unemployment") >= top(compared("london-1866", "nothing"), "unemployment") && top(played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 }), "unemployment") < top(compared("london-1866", "history"), "unemployment"),
+  "crisis-2008: 6.7% with what was really done, and 0% at Lehman peaks almost as high as no help": near(top(compared("crisis-2008", "history"), "unemployment", 2005), 6.7) && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") > top(crisis, "unemployment") - 0.3 && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") < top(crisis, "unemployment"),
+  "depression: past 12% with what was really done, about 7% with help in 1930": top(compared("depression", "history"), "unemployment") > 12 && Math.abs(top(compared("depression", "help-1930"), "unemployment") - 7) < 0.4,
+  "japan: hiding loses fewer jobs at first and ends poorer": top(compared("japan/admit", "history"), "unemployment", 1991) < top(compared("japan/admit", "refill"), "unemployment", 1991) - 1 && last(compared("japan/admit", "refill"), "gdp") > last(compared("japan/admit", "history"), "gdp") + 2,
 };
 for (const [f, ok] of Object.entries(facts)) expect(ok, `not true in the engine: ${f}`);
 export { facts, top, low, last, compared, round };
@@ -88,6 +95,7 @@ for (const [i, t] of texts.entries()) for (const l of levels) {
   const same = (what: string, have: object | undefined, want: string[]) => expect([...Object.keys(have ?? {})].sort().join() === [...new Set(want)].sort().join(), `${where}: ${what} has ${Object.keys(have ?? {})}, needs ${[...new Set(want)]}`);
   same("rounds", x.rounds, l.rounds.map((r) => r.id)); same("shocks", x.shocks, l.rounds.flatMap((r) => r.shocks.map((s) => s.id))); same("news", x.news, l.rounds.flatMap((r) => r.news.map((n) => n.id)));
   same("compare", x.compare, l.rounds.flatMap((r) => r.compare.map((c) => c.id))); same("who", x.who, l.rounds.flatMap((r) => r.levers));
+  expect(x.situation.split(/[.?!](?:\s|$)/).filter(Boolean).length <= 3, `${where}: situation is longer than 3 sentences`);
   for (const r of l.rounds) {
     const y = x.rounds?.[r.id] ?? {};
     expect(!!y.goal?.trim(), `${where}/${r.id}: no goal`);

@@ -1,7 +1,7 @@
 {
   "slow-tap": {
     "title": "The slow tap",
-    "situation": "You run the [[central-bank]] of a town. Its biggest factory is about to pay out less in wages, so the whole town will have less to spend. Your one tool is the [[interest-rate]]. A lower rate makes borrowing cheaper, so people and companies spend more.",
+    "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. All is calm, until the biggest factory gets into trouble.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 5.9% the whole time, about half the damage of doing nothing. Finish above 4.5%, or shops can no longer find people to hire.",
@@ -17,12 +17,12 @@
             "why": "Lower rates take about a year to change spending, and companies wait about six months more before they hire or fire. For a while, unemployment still follows what happened before your cut."
           }
         ],
-        "won": "You acted while unemployment still looked fine, and you put the rate back once the town had recovered.",
+        "won": "You acted while unemployment still looked almost normal, and you put the rate back once the town had recovered.",
         "lost": "Look at when you moved the rate, and when unemployment answered. If it went too high, move earlier. If it ended too low, put the rate back sooner."
       }
     },
     "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait for unemployment to look bad, the worst is already on its way. That is why central banks act on forecasts and accept that they will sometimes be wrong. Look at [[gdp-growth]] too: it can be strong while many people are still out of work, because growth is a speed and unemployment depends on how far the town has fallen.",
-    "leftOut": "You were told when the factory would cut back and when it would recover. Real central banks have to guess. Prices are switched off here, so keeping the rate at 0% looks almost free. The next level shows what it costs.",
+    "leftOut": "Real central banks find out late too, and they also have to guess how long the trouble will last. Prices are switched off here, so keeping the rate at 0% looks almost free. The next level shows what it costs.",
     "shocks": {
       "employer": {
         "name": "Main employer",
@@ -30,7 +30,7 @@
       }
     },
     "news": {
-      "cutback": "The factory has lost a big customer. It is cutting hours and wages.",
+      "cutback": "The factory lost a big customer in the spring. It has been paying less in wages ever since, and shops are starting to notice.",
       "recovery": "The factory has new orders. Wages are back to normal."
     },
     "compare": {
@@ -43,7 +43,7 @@
   },
   "too-hot": {
     "title": "Too hot",
-    "situation": "A building boom has started and it is not going to stop soon. Everyone is hiring, and people spend more than the town can produce. Prices are now part of the game, so you also watch [[inflation]].",
+    "situation": "A building boom is starting, and it will last. Everyone is hiring, and people spend more than the town can produce. Prices now move too, so watch [[inflation]].",
     "rounds": {
       "main": {
         "goal": "Bring inflation below 2.5% by the end of year 12, and keep [[unemployment]] below 6% along the way.",
@@ -84,7 +84,7 @@
   },
   "is-5-high": {
     "title": "Is 5% high?",
-    "situation": "Two towns are alike in every way but one. In Calmwater, people expect prices to rise by 2% a year. In Restless, they expect 8%, because that is what they have been living with. Both central banks charge 5%.",
+    "situation": "Two towns both have a rate of 5%. In Calmwater, people expect prices to rise by 2% a year. In Restless, they expect 8%.",
     "rounds": {
       "calm": {
         "name": "Calmwater",
@@ -137,7 +137,7 @@
   },
   "bad-harvest": {
     "title": "The bad harvest",
-    "situation": "Your town has had steady prices for years, and people trust you to keep it that way. Then the harvest fails. Food becomes scarce, and everything made or moved with it costs more. This is a [[supply-shock]]: it doesn’t come from people spending too much.",
+    "situation": "Prices here have been steady for years, and people trust you to keep them that way. Then a harvest fails and food becomes scarce. This is a [[supply-shock]]: nobody is spending too much.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 6% the whole time, and finish with [[inflation]] below 3%.",
@@ -179,7 +179,7 @@
   },
   "promise": {
     "title": "The promise",
-    "situation": "The same town and the same bad harvest, with one difference. The [[central-bank]] here has let prices run away before. People no longer believe that it will keep [[inflation]] low, so its [[credibility]] is almost gone.",
+    "situation": "The same bad harvest is coming, with one difference. This [[central-bank]] has let prices run away before. People no longer believe that it will keep [[inflation]] low.",
     "rounds": {
       "main": {
         "goal": "Finish with inflation below 3%, and keep [[unemployment]] below 6.5% along the way.",
@@ -221,7 +221,7 @@
   },
   "seventies": {
     "title": "The 1970s",
-    "situation": "United States, 1965 to 1990. For fourteen years you watch: years of high spending, then two jumps in oil prices. Each time, the Federal Reserve raises its rate late and by too little, and people lose faith in it. In October 1979 you take over the rate.",
+    "situation": "United States, 1965. Watch fourteen years go by, as prices rise faster and people stop trusting the central bank. In October 1979, the rate is yours.",
     "rounds": {
       "main": {
         "goal": "Bring [[inflation]] below 4% by 1990, and keep [[unemployment]] below 8% on the way.",
@@ -270,7 +270,7 @@
   },
   "surge": {
     "title": "The 2021 surge",
-    "situation": "United States, 2021. Prices jump after the pandemic. Factories and ports can’t keep up, and households have savings and government cheques to spend. Is it a [[supply-shock]], too much [[spending]], or both? You will play the same years twice, once with each story as the main cause.",
+    "situation": "United States, 2021. Prices jump after the pandemic: is it a [[supply-shock]], too much [[spending]], or both? Play the same years twice, once with each story as the main cause.",
     "rounds": {
       "shortages": {
         "name": "First story: shortages",
@@ -340,7 +340,7 @@
   },
   "floor": {
     "title": "The floor",
-    "situation": "A deep slump is coming. People and companies are about to cut their [[spending]] for years. The rate is only 3% to begin with, and it can’t go below zero: people would keep their money in cash instead. So you get two more tools. The government can spend more, and it can change taxes.",
+    "situation": "A deep slump is coming, and people will spend less for years. The rate is only 3%, and it can’t go below zero. So you also get public spending and taxes.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 6% the whole time, and finish with [[inflation]] below 3%.",
@@ -396,7 +396,7 @@
   },
   "bond-desk": {
     "title": "The bond desk",
-    "situation": "You still set the rate, but now you look at it through the eyes of a bond trader. A [[bond]] is a loan that can be bought and sold. You own one that cost 100. It pays 4 every year for ten years and then gives the 100 back. Those payments never change, but its price does.",
+    "situation": "You own a [[bond]], a loan that can be bought and sold, and you paid 100 for it. It pays 4 a year for ten years, then gives the 100 back. The payments never change, but its price does.",
     "rounds": {
       "calm": {
         "name": "A trusted central bank",
@@ -462,7 +462,7 @@
   },
   "falling-prices": {
     "title": "Two kinds of falling prices",
-    "situation": "In two towns, prices are about to start falling slowly. That is called [[deflation]], and it sounds like good news. In one town it is harmless and in the other it is a warning. You can cut the rate, and the government can spend more. Your job is to tell which town needs it.",
+    "situation": "In two towns, prices are about to fall slowly. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
     "rounds": {
       "goods": {
         "name": "The town of new machines",
@@ -526,6 +526,364 @@
     "who": {
       "rate": "Central bank",
       "spending": "Parliament"
+    }
+  },
+  "borrowed-houses": {
+    "title": "Borrowed houses",
+    "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 8% for all twelve years. Nearly everything that goes wrong starts with the boom.",
+        "predict": [
+          {
+            "question": "During the boom, house prices rise by about half. What does inflation do?",
+            "options": [
+              "It rises above 6%",
+              "It stays around 3%",
+              "It falls below zero"
+            ],
+            "answer": 1,
+            "why": "Inflation counts what people buy every day. The price of buying a house is mostly left out of it, so a housing boom can grow while inflation looks almost normal."
+          }
+        ],
+        "won": "You kept the slump from getting as deep as it could have, and people still felt it for years.",
+        "lost": "Watch what happens after house prices turn. The rate soon reaches zero while families are still paying back debt, so public spending has to help, and for several years."
+      }
+    },
+    "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and that pushes prices up again. When prices fall, the same loop runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices.",
+    "leftOut": "Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
+    "shocks": {
+      "optimism": {
+        "name": "House fever",
+        "link": "People expect prices to keep rising, so they borrow and buy."
+      }
+    },
+    "news": {
+      "boom": "Everyone knows someone who made money on a house. Banks are advertising bigger loans.",
+      "end": "Houses are staying on the market for longer. Buyers are getting nervous."
+    },
+    "compare": {
+      "leave": "Leaving it to the central bank",
+      "low-debt": "Same boom, little debt",
+      "spending": "Public spending after the boom"
+    },
+    "who": {
+      "rate": "Central bank",
+      "spending": "Parliament"
+    }
+  },
+  "cushion": {
+    "title": "The cushion",
+    "situation": "The boom is over and families can’t repay their loans. Banks pay for those losses with their own money, their [[bank-capital]], and it is running out. You set the rate, and once in the game you can put new money into the banks.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 8.3% from now on.",
+        "predict": [
+          {
+            "question": "You cut the central bank’s rate all the way to 0%. What happens to the rate that families and companies pay on their loans?",
+            "options": [
+              "It falls to almost 0% too",
+              "It falls for a moment, then climbs back up",
+              "It stays exactly where it was"
+            ],
+            "answer": 1,
+            "why": "Banks add something on top of the central bank’s rate. As their cushion gets thinner, they lend less and add more, and that soon cancels most of your cut."
+          }
+        ],
+        "won": "You refilled the cushion while there was still time. Banks could lend again, so the low rate reached people.",
+        "lost": "Look at the gap between the central bank’s rate and the cost of a loan. It stays wide until the cushion is refilled, and every year of waiting costs jobs."
+      }
+    },
+    "why": "The central bank sets one rate, but people pay the [[loan-cost]]. In normal times the two move together. When banks have lost too much, they don’t dare to lend, and the central bank’s cuts get stuck there. Putting capital into banks, a [[bank-rescue]], is unpopular because banks helped cause the trouble. The aim is to protect the shops and families who depend on loans, and the bank owners can still be made to pay.",
+    "leftOut": "In this model the public money always works, and nobody asks who should pay. In real life, saving banks can teach them that somebody will always save them. That is called [[moral-hazard]]. How much was lost is also hard to know at the time: here you can read the cushion on a gauge.",
+    "shocks": {
+      "optimism": {
+        "name": "House fever",
+        "link": "People expect prices to keep rising, so they borrow and buy."
+      }
+    },
+    "news": {
+      "losses": "House prices are falling. Banks report losses on home loans, and they have started to refuse new ones."
+    },
+    "compare": {
+      "rates": "Cutting the rate only",
+      "refill": "Refilling the banks"
+    },
+    "who": {
+      "rate": "Central bank",
+      "rescue": "Treasury"
+    }
+  },
+  "queue": {
+    "title": "The queue",
+    "situation": "A bank lends out most of your money and keeps only a little cash. What if everybody wants theirs on the same day? You can lend the banks cash for two years, or give them new money of their own.",
+    "rounds": {
+      "sound": {
+        "name": "Sound banks",
+        "situation": "The banks in this town are healthy and have lost nothing. Then a false rumour starts.",
+        "goal": "Keep [[unemployment]] below 6% the whole time.",
+        "predict": [
+          {
+            "question": "The rumour is false, and the banks are healthy. If nobody helps, what happens?",
+            "options": [
+              "People calm down and nothing happens",
+              "The banks get into real trouble anyway",
+              "A few small banks close, and jobs are safe"
+            ],
+            "answer": 1,
+            "why": "No bank can pay everyone at once. To find cash it has to sell what it owns in a hurry and cheaply, and those losses are real. So a false rumour can come true."
+          }
+        ],
+        "won": "The banks could pay everyone who asked, so there was no longer any reason to queue.",
+        "lost": "These banks only needed cash, and they needed it within months. If you wait, selling in a hurry turns healthy banks into broken ones."
+      },
+      "broke": {
+        "name": "Broke banks",
+        "situation": "The banks in this town have already lost almost all of their own money. The same rumour starts, and this time it is right.",
+        "goal": "Keep [[unemployment]] below 7% the whole time.",
+        "predict": [
+          {
+            "question": "You lend these banks all the cash they need for two years. Is that enough?",
+            "options": [
+              "Yes, just like in the first town",
+              "No, the trouble comes back when the loans end"
+            ],
+            "answer": 1,
+            "why": "A loan has to be paid back, so it doesn’t make up for a loss. When it ends, the banks are still weak, and people know it."
+          }
+        ],
+        "won": "You gave them cash to survive the queue, and capital to be healthy again.",
+        "lost": "These banks needed both things at once: cash to get through the queue, and new capital to make up for what they had lost."
+      }
+    },
+    "why": "This is a [[bank-run]]. Each person is right to hurry if the others hurry, and that is what makes it dangerous. The question to ask first is [[cash-or-broke|short of cash, or broke]]? A sound bank only needs a loan from a [[lender-of-last-resort]]. A broke one needs new money, or has to be closed. In the middle of a panic, nobody can be quite sure which is which.",
+    "leftOut": "A [[deposit-guarantee]] can stop most queues before they form, which is why nearly every rich country has one. This level leaves it out so you can see what happens without it. Help isn’t free either: banks that expect it may take more risks.",
+    "shocks": {
+      "rumour": {
+        "name": "Rumour",
+        "link": "Savers fear for their money and rush to take it out."
+      }
+    },
+    "news": {
+      "rumour": "“Have you heard about the bank?” By noon there is a queue around the corner."
+    },
+    "compare": {
+      "nothing": "No help",
+      "cash": "Cash only",
+      "both": "Cash and capital"
+    },
+    "who": {
+      "rate": "Central bank",
+      "emergencyCash": "Central bank",
+      "rescue": "Treasury"
+    }
+  },
+  "london-1866": {
+    "title": "London, 1866",
+    "situation": "You are the Bank of England, and London is the money centre of the world. Nobody guarantees the money people have in banks. You set the rate, and you can lend cash to banks.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 7% until 1871.",
+        "predict": [
+          {
+            "question": "A big firm fails, and everyone wants cash. You raise the rate to 10% to attract money to London, but you lend nothing to the banks. Does that stop the panic?",
+            "options": [
+              "Yes, the high rate brings the money back",
+              "No, the panic goes on"
+            ],
+            "answer": 1,
+            "why": "The banks need cash today. A high rate alone makes borrowing dear for everyone, and still leaves the queue at the door."
+          }
+        ],
+        "won": "You lent to sound banks when nobody else would. That is what a [[lender-of-last-resort]] does.",
+        "lost": "The panic only stops when banks can get cash. Lend soon after the failure, and keep lending while people are still afraid."
+      }
+    },
+    "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. The high rate is there so that only those who really need the cash ask for it.",
+    "real": "In reality, Overend Gurney closed on 10 May 1866, and the next day was called Black Friday. The Bank kept its rate at 10% for about three months. The panic ended, and a slump followed.",
+    "leftOut": "Britain was on the [[gold-standard]], and part of the reason for the 10% rate was to keep gold in London. That is missing here. The model also treats all the banks as one, so it shows the failure as a sudden scare. Its job losses are rough, because very few figures exist for those years. In the model, lending at a normal rate works even better than at 10%. Economists still argue about how high the rate should be.",
+    "shocks": {
+      "overend": {
+        "name": "Overend Gurney",
+        "link": "Its failure makes people fear for every other bank."
+      }
+    },
+    "news": {
+      "overend": "10 May 1866. Overend Gurney has closed its doors. Crowds are filling Lombard Street, and everyone wants cash."
+    },
+    "compare": {
+      "nothing": "No help",
+      "history": "Lending at 10%, as was done",
+      "rate-only": "10% rate without lending"
+    },
+    "who": {
+      "rate": "Bank of England",
+      "emergencyCash": "Bank of England"
+    }
+  },
+  "crisis-2008": {
+    "title": "2008",
+    "situation": "United States, 1998. Watch the housing boom grow, then take over in 2005. The central bank sets the rate by itself until you touch it, but nobody else helps unless you do.",
+    "rounds": {
+      "main": {
+        "goal": "Do better than history: keep [[unemployment]] below 6.7%, the peak in this model when it does roughly what was really done. Keep [[inflation]] below 4% as well.",
+        "predict": [
+          {
+            "question": "Suppose you only use the rate, and cut it to 0% when the bank Lehman Brothers fails in September 2008. How high does unemployment go, compared with no extra help at all?",
+            "options": [
+              "Much less high",
+              "Almost as high",
+              "Even higher"
+            ],
+            "answer": 1,
+            "why": "By then the central bank has already cut a lot, and the banks have lost so much that they pass on little of the rest."
+          }
+        ],
+        "won": "You did better than history, with the advantage of knowing what was coming.",
+        "lost": "Try to help the banks before the panic rather than after it, and be ready to stand behind them when it comes. If inflation went too high, the rate was too low for too long."
+      }
+    },
+    "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
+    "real": "In reality, unemployment peaked at 10% in October 2009. House prices fell by about 30% from 2006 to 2009. The Federal Reserve cut its rate from 5.25% in September 2007 to almost 0% in December 2008. The government put capital into banks from October 2008, stood behind much of their borrowing, and passed large spending and tax packages.",
+    "leftOut": "The slump is too mild: when the model follows history it peaks at 6.7%, and the real one reached 10%. Your actions also look easier than they were. In 2007 few people saw how bad it would be, and Congress would hardly have paid for banks that still looked fine. Rescues cost nothing extra here, but they can encourage new risks, which is called [[moral-hazard]]. Many people are still angry that banks were saved while families lost their homes.",
+    "shocks": {
+      "optimism": {
+        "name": "Housing boom",
+        "link": "People expect prices to keep rising, so they borrow and buy."
+      },
+      "lehman": {
+        "name": "Lehman Brothers",
+        "link": "Its failure makes lenders fear for every other bank."
+      }
+    },
+    "news": {
+      "handover": "January 2005. Houses have never been so expensive, and banks are lending to almost anyone. The controls are yours.",
+      "peak": "Summer 2006. After years of rises, house prices have stopped climbing.",
+      "funds": "August 2007. A French bank has frozen three funds, because nobody can say what American home loans are worth.",
+      "lehman": "15 September 2008. Lehman Brothers has failed. Banks have stopped lending to each other."
+    },
+    "compare": {
+      "nothing": "No extra help",
+      "history": "What was really done"
+    },
+    "who": {
+      "rate": "Federal Reserve",
+      "spending": "Congress",
+      "rescue": "Treasury",
+      "guarantee": "FDIC, the deposit insurer, and the Treasury"
+    }
+  },
+  "depression": {
+    "title": "1929",
+    "situation": "United States, 1922. After a long boom, share prices crash, and you take over in autumn 1929. You have every tool from the earlier levels, including some that didn’t exist yet.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 8% until 1940. With what was really done, this model goes past 12%.",
+        "predict": [
+          {
+            "question": "In history, the government only stood behind the banks in 1933. Suppose it does so in autumn 1930, and adds capital. How high does unemployment go in this model?",
+            "options": [
+              "About 12%, as in history",
+              "About 10%",
+              "About 7%"
+            ],
+            "answer": 2,
+            "why": "In 1930 most banks were still alive. Protecting them stops the chain of queues, cheap sales and lost loans before it gets going."
+          }
+        ],
+        "won": "You kept the banks standing, and a bad recession stayed a bad recession.",
+        "lost": "Public spending or cash alone is not enough here. The banks need a guarantee and capital, and early, before their cushion is gone."
+      }
+    },
+    "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
+    "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
+    "leftOut": "This is the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "shocks": {
+      "optimism": {
+        "name": "The twenties boom",
+        "link": "People expect prices to keep rising, so they borrow and buy."
+      }
+    },
+    "news": {
+      "crash": "October 1929. Share prices have crashed. Newspapers say that the worst is over.",
+      "failures": "Autumn 1930. Hundreds of banks have failed in farming states, and queues are forming in the cities."
+    },
+    "compare": {
+      "nothing": "No help at all",
+      "history": "What was really done",
+      "help-1930": "Helping the banks in 1930"
+    },
+    "who": {
+      "rate": "Federal Reserve",
+      "spending": "Congress",
+      "emergencyCash": "Federal Reserve",
+      "rescue": "Treasury (from 1932 in reality)",
+      "guarantee": "Deposit insurer (from 1933 in reality)"
+    }
+  },
+  "japan": {
+    "title": "Japan’s lost decade",
+    "situation": "Japan, 1984. Land and share prices soar, then crash, and many loans will never be repaid. Banks can admit their losses or hide them: you will see both.",
+    "rounds": {
+      "hide": {
+        "name": "Hiding the losses",
+        "situation": "This is close to what happened. Banks keep lending to companies that can’t pay them back, and hope that prices recover.",
+        "goal": "Watch what happens when losses are hidden.",
+        "predict": [
+          {
+            "question": "Banks hide their losses. In the first few years, what happens to unemployment, compared with admitting them at once?",
+            "options": [
+              "It is lower",
+              "It is higher",
+              "It is the same"
+            ],
+            "answer": 0,
+            "why": "Nobody has to close yet. Failing companies keep their loans and their workers, so at first hiding looks like the kinder choice."
+          }
+        ]
+      },
+      "admit": {
+        "name": "Admitting the losses",
+        "situation": "Now the banks admit their losses within about six months. You can refill them with public money, cut the rate and spend more.",
+        "goal": "Keep [[unemployment]] below 7.5%.",
+        "predict": [
+          {
+            "question": "You make the banks admit their losses, and refill them. By 2008, how does production compare with hiding the losses?",
+            "options": [
+              "It is lower",
+              "It is about the same",
+              "It is higher"
+            ],
+            "answer": 2,
+            "why": "Loans stop going to companies with no future, and go to new ones instead. That takes years to show."
+          }
+        ],
+        "won": "It hurt more at first, and then the country grew faster than it did with the losses hidden.",
+        "lost": "Admitting losses empties the banks’ cushion. If nobody refills it soon, they stop lending and many more people lose their jobs."
+      }
+    },
+    "why": "Hiding losses spreads the pain over many years. Companies that live on loans they can’t repay are called zombies: they keep people busy, but also keep workers and money away from companies that could grow. Admitting the losses hurts more at once, and only works if someone refills the banks’ [[bank-capital]]. This is a real choice between jobs now and growth later, and not a trick with one right answer.",
+    "real": "In reality, Japan’s unemployment rose slowly, from about 2% in 1990 to above 5% in 2002. Several banks and brokers failed in November 1997, and large public rescues of the banks came after that. Consumer prices fell slightly for years from the late 1990s.",
+    "leftOut": "How much growth hidden losses cost is our guess, so trust the direction and not the size. In this model unemployment falls back by 2002, and in reality it was then at its highest. The long, mild fall in prices is mostly missing. Economists also disagree about the main cause. Some point to the banks, others to timid policy, and others to a population that was getting older and working less.",
+    "shocks": {
+      "optimism": {
+        "name": "Land and share boom",
+        "link": "People expect prices to keep rising, so they borrow and buy."
+      }
+    },
+    "news": {
+      "burst": "1990. Share prices are collapsing, and land will follow. The banks say that all is well.",
+      "crisis": "November 1997. A large bank and a big broker have failed within a month. The banks had hidden more than anyone thought.",
+      "admit": "1990. Share prices are collapsing. This time, inspectors make the banks show their books."
+    },
+    "compare": {
+      "history": "Hiding the losses",
+      "refill": "Admitting them and refilling the banks"
+    },
+    "who": {
+      "rate": "Bank of Japan",
+      "rescue": "Government of Japan",
+      "spending": "Japanese parliament"
     }
   }
 }
