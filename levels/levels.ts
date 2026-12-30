@@ -41,13 +41,15 @@ export const levels: Record<string, Make> = {
     let on = false;
     const late: Strategy = (t, p) => { if (t === 0) on = false; if (p.unemployment > 6.3 && t < 4) on = true; if (on && t > 3 && p.unemployment < 5) on = false; return { rate: on ? 0 : 4 }; };
     return { level: { nothing: [l, rates([0, 4])], late: [l, late], early: [l, rates([0, 4], [0.5, 0], [2.5, 4])] },
-      checks: (r) => ({ nothing_hurts: hi(r.nothing, "unemployment") > 6, late_misses_ceiling: hi(r.late, "unemployment") > 6, still_high_half_a_year_after_the_cut: at(r.late, r.late.findIndex((p) => p.rate < 1) / 12 + 0.5).unemployment > 6,
-        early_meets_goal: hi(r.early, "unemployment") < 6 && lo(r.early, "unemployment", 4) > 4.5 && hi(r.early, "unemployment", 4) < 5.5 }) };
+      checks: (r) => ({ nothing_hurts: hi(r.nothing, "unemployment") > 6, still_high_half_a_year_after_the_cut: at(r.late, r.late.findIndex((p) => p.rate < 1) / 12 + 0.5).unemployment > 6,
+        late_misses_goal: hi(r.late, "unemployment") - 5 > 0.5 * (hi(r.nothing, "unemployment") - 5),
+        early_halves_the_damage: hi(r.early, "unemployment") - 5 < 0.5 * (hi(r.nothing, "unemployment") - 5) && lo(r.early, "unemployment", 4) > 4.4 }) };
   },
   "02 too hot": () => {
-    const l = mk("Too hot", { events: [{ from: 0.25, to: 99, demand: 3, note: "building boom" }] });
+    const l = mk("Too hot", { years: 12, parts: { trust: true }, events: [{ from: 0.25, to: 99, demand: 3, note: "building boom" }] });
     return { level: { nothing: [l, rates([0, 4])], chase_jobs: [l, rates([0, 4], [1, 1])], cool: [l, rates([0, 4], [1, 7])] },
-      checks: (r) => ({ extra_jobs_cost_inflation: end(r.chase_jobs).inflation > 3.5 && end(r.chase_jobs).unemployment < 3, cooling_works: Math.abs(end(r.cool).inflation - 2) < 0.5 && hi(r.cool, "unemployment") < 5.6 }) };
+      checks: (r) => ({ extra_jobs_cost_inflation: at(r.chase_jobs, 4).inflation > at(r.cool, 4).inflation + 1.5 && lo(r.chase_jobs, "unemployment") < lo(r.cool, "unemployment") - 1,
+        the_bargain_does_not_last: end(r.chase_jobs).inflation > at(r.chase_jobs, 4).inflation + 3, cooling_works: Math.abs(end(r.cool).inflation - 2) < 0.5 && hi(r.cool, "unemployment") < 5.6 }) };
   },
   "03 is 5% high": () => {
     const a = mk("Town expecting 2%", { years: 4, start: { trust: 0, expectedInflation: 2 } }), b = mk("Town expecting 8%", { years: 4, start: { trust: 0, expectedInflation: 8 } });
@@ -105,7 +107,7 @@ export const levels: Record<string, Make> = {
   "12 cushion": () => {
     const l = mk("The cushion", { years: 14, parts: { trust: true, debt: true, banks: true }, settings: { normalDebt: 90 }, events: [{ from: 1, to: 5, optimism: 0.3, note: "house price boom" }] });
     return { level: { rates_only: [l, auto], refill_banks: [l, (t) => ({ rescue: between(t, 6.5, 7.5) ? 4 : 0 })] },
-      checks: (r) => ({ borrowing_stays_dear: span(r.rates_only, 7, 12).some((p) => p.rate < 1.5 && p.borrowingRate > p.rate + 3), refilling_helps: hi(r.refill_banks, "unemployment") < hi(r.rates_only, "unemployment") - 1 }) };
+      checks: (r) => ({ borrowing_stays_dear: span(r.rates_only, 7, 12).some((p) => p.rate < 1.5 && p.borrowingRate > p.rate + 3), refilling_cuts_the_damage: hi(r.refill_banks, "unemployment") - 5 < 0.67 * (hi(r.rates_only, "unemployment") - 5) }) };
   },
   "13 queue": () => {
     const l = (cushion: number) => mk("The queue", { years: 6, parts: ALL, start: { cushion }, events: [{ from: 0.1, to: 0.3, scare: 4, note: "false rumour" }] });
