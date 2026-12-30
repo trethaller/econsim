@@ -1,10 +1,10 @@
 {
   "slow-tap": {
-    "title": "The slow tap",
+    "title": "The factory",
     "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. All is calm, until the biggest factory gets into trouble.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 6% the whole time. If you do nothing, it gets close to 7%. Finish above 4.5%, or shops can no longer find people to hire.",
+        "goal": "Keep [[unemployment]] below 6% the whole time. If you do nothing, it gets close to 7%. But don’t push it too low either: if it ends below 4.5%, shops can’t find workers.",
         "predict": [
           {
             "question": "Suppose you wait until unemployment is clearly rising, then cut the rate to 0%. What happens over the next few months?",
@@ -18,10 +18,10 @@
           }
         ],
         "won": "You acted while unemployment still looked almost normal, and you put the rate back once the town had recovered.",
-        "lost": "Look at when you moved the rate, and when unemployment answered. If it went too high, move earlier. If it ended too low, put the rate back sooner."
+        "lost": "If unemployment went too high, act as soon as the news comes, and cut further: a small cut isn’t enough here. If it ended too low, put the rate back up when the factory recovers."
       }
     },
-    "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait for unemployment to look bad, the worst is already on its way. That is why central banks act on forecasts and accept that they will sometimes be wrong. Look at [[gdp-growth]] too: it can be strong while many people are still out of work, because growth is a speed and unemployment depends on how far the town has fallen.",
+    "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait until unemployment looks bad, the worst is already on its way. So central banks act on forecasts, and are sometimes wrong. Look at [[gdp-growth]] too: growth is a speed. It can be high while many people are still out of work.",
     "leftOut": "Real central banks find out late too, and they also have to guess how long the trouble will last. Prices are switched off here, so keeping the rate at 0% looks almost free. The next level shows what it costs.",
     "shocks": {
       "employer": {
@@ -221,7 +221,7 @@
   },
   "seventies": {
     "title": "The 1970s",
-    "situation": "United States, 1965. Watch fourteen years go by, as prices rise faster and people stop trusting the central bank. In October 1979, the rate is yours.",
+    "situation": "United States, October 1979. Prices have been rising faster and faster for fourteen years, and people have stopped trusting the central bank. The rate is now yours.",
     "rounds": {
       "main": {
         "goal": "Bring [[inflation]] below 4% by 1990, and keep [[unemployment]] below 8% on the way.",
@@ -257,7 +257,6 @@
     "news": {
       "oil-1": "October 1973. Arab oil producers cut supplies. Within months, oil costs four times as much.",
       "oil-2": "1979. A revolution in Iran disrupts oil supplies, and prices jump again.",
-      "handover": "October 1979. The rate is yours. Inflation is above 10%, and few people think the central bank will do much about it.",
       "oil-calm": "Summer 1980. Oil prices are levelling off."
     },
     "compare": {
@@ -273,8 +272,8 @@
     "situation": "United States, 2021. Prices jump after the pandemic: is it a [[supply-shock]], too much [[spending]], or both? Play the same years twice, once with each story as the main cause.",
     "rounds": {
       "shortages": {
-        "name": "First story: shortages",
-        "situation": "In this version, most of the push comes from missing parts, blocked ports and expensive energy.",
+        "name": "Shortages",
+        "situation": "In the first story, most of the push comes from missing parts, blocked ports and expensive energy.",
         "goal": "Keep [[inflation]] below 3% from 2025 on, and [[unemployment]] below 4.8% the whole time.",
         "predict": [
           {
@@ -292,8 +291,8 @@
         "lost": "If unemployment went too high, you acted too early or too hard for a surge that was mostly going to pass. If inflation stayed above 3%, the rate stayed too low for too long."
       },
       "shoppers": {
-        "name": "Second story: shoppers",
-        "situation": "In this version, much more of the push comes from people buying. Shortages are still there.",
+        "name": "Shoppers",
+        "situation": "In the second story, much more of the push comes from people buying. Shortages are still there.",
         "goal": "The same goal: inflation below 3% from 2025 on, and unemployment below 4.8% the whole time.",
         "predict": [
           {
@@ -399,7 +398,7 @@
     "situation": "You own a [[bond]], a loan that can be bought and sold, and you paid 100 for it. It pays 4 a year for ten years, then gives the 100 back. The payments never change, but its price does.",
     "rounds": {
       "calm": {
-        "name": "A trusted central bank",
+        "name": "With trust",
         "situation": "Nothing special is happening in this town. The rate is 4%.",
         "goal": "Get the price of your bond above 104.",
         "predict": [
@@ -415,10 +414,10 @@
           }
         ],
         "won": "You cut the rate. Your bond pays more than new ones do, so buyers offer more than 100 for it.",
-        "lost": "Move the rate the other way. A bond is worth more when new ones pay less than it does."
+        "lost": "Cut the rate. A bond is worth more when new ones pay less than it does."
       },
       "doubt": {
-        "name": "A central bank nobody trusts",
+        "name": "Without trust",
         "situation": "This is the town from “The promise”, where people doubt that [[inflation]] will stay low. A bad harvest is on its way.",
         "goal": "Finish with your bond’s price above 95.",
         "predict": [
@@ -461,11 +460,11 @@
     }
   },
   "falling-prices": {
-    "title": "Two kinds of falling prices",
+    "title": "Falling prices",
     "situation": "In two towns, prices are about to fall slowly. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
     "rounds": {
       "goods": {
-        "name": "The town of new machines",
+        "name": "New machines",
         "situation": "New machines are about to make many things cheaper to produce.",
         "goal": "Keep [[unemployment]] below 6% and above 4% the whole time. Below 4%, shops can’t find people to hire.",
         "predict": [
@@ -484,7 +483,7 @@
         "lost": "This town didn’t need much help. If unemployment fell too low, there was more spending than people to do the work."
       },
       "spending": {
-        "name": "The town of worried savers",
+        "name": "Worried savers",
         "situation": "People here are about to spend a lot less, for a long time.",
         "goal": "Keep [[unemployment]] below 6.5% the whole time.",
         "predict": [
@@ -602,9 +601,7 @@
         "link": "People expect prices to keep rising, so they borrow and buy."
       }
     },
-    "news": {
-      "losses": "House prices are falling. Banks report losses on home loans, and they have started to refuse new ones."
-    },
+    "news": {},
     "compare": {
       "rates": "Cutting the rate only",
       "refill": "Refilling the banks"
@@ -723,7 +720,7 @@
   },
   "crisis-2008": {
     "title": "2008",
-    "situation": "United States, 1998. Watch the housing boom grow, then take over in 2005. The central bank sets the rate by itself until you touch it, but nobody else helps unless you do.",
+    "situation": "United States, January 2005. House prices have soared, and banks lend to almost anyone. The central bank sets the rate by itself until you touch it, but nobody else helps unless you do.",
     "rounds": {
       "main": {
         "goal": "Do better than history: keep [[unemployment]] below 6.7%, the peak in this model when it does roughly what was really done. Keep [[inflation]] below 4% as well.",
@@ -757,7 +754,6 @@
       }
     },
     "news": {
-      "handover": "January 2005. Houses have never been so expensive, and banks are lending to almost anyone. The controls are yours.",
       "peak": "Summer 2006. After years of rises, house prices have stopped climbing.",
       "funds": "August 2007. A French bank has frozen three funds, because nobody can say what American home loans are worth.",
       "lehman": "15 September 2008. Lehman Brothers has failed. Banks have stopped lending to each other."
@@ -775,7 +771,7 @@
   },
   "depression": {
     "title": "1929",
-    "situation": "United States, 1922. After a long boom, share prices crash, and you take over in autumn 1929. You have every tool from the earlier levels, including some that didn’t exist yet.",
+    "situation": "United States, October 1929. After a long boom, share prices have just crashed, and newspapers say that the worst is over. You have every tool from the earlier levels, including some that didn’t exist yet.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 8% until 1940. With what was really done, this model goes past 12%.",
@@ -792,7 +788,7 @@
           }
         ],
         "won": "You kept the banks standing, and a bad recession stayed a bad recession.",
-        "lost": "Public spending or cash alone is not enough here. The banks need a guarantee and capital, and early, before their cushion is gone."
+        "lost": "No single tool is enough here. The banks need a guarantee and new capital, and early, before their cushion is gone."
       }
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
@@ -805,7 +801,6 @@
       }
     },
     "news": {
-      "crash": "October 1929. Share prices have crashed. Newspapers say that the worst is over.",
       "failures": "Autumn 1930. Hundreds of banks have failed in farming states, and queues are forming in the cities."
     },
     "compare": {
@@ -822,8 +817,8 @@
     }
   },
   "japan": {
-    "title": "Japan’s lost decade",
-    "situation": "Japan, 1984. Land and share prices soar, then crash, and many loans will never be repaid. Banks can admit their losses or hide them: you will see both.",
+    "title": "Japan, 1990",
+    "situation": "Japan, 1990. Land and share prices soared for years and now they are crashing, so many loans will never be repaid. Banks can admit their losses or hide them: you will see both.",
     "rounds": {
       "hide": {
         "name": "Hiding the losses",

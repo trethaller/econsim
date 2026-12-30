@@ -100,7 +100,7 @@ export const levels: PlayLevel[] = [
     compare: [{ id: "wait", level: played(promise, [[0, 4]]) }, { id: "act", level: played(promise, [[0, 4], [0.6, 8], [2.6, 5], [4, 4]]) }] }] },
   { id: "seventies", act: 2, rounds: [{ id: "main", level: timid1970s, playFrom: 1979.75, rate: "auto", levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation", "trust"],
     shocks: [{ id: "overheating", input: "demand", icon: "spending" }, { id: "oil", input: "supply", icon: "oil" }],
-    news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "handover", at: 1979.75 }, { id: "oil-calm", at: 1980.5 }],
+    news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "oil-calm", at: 1980.5 }],
     goals: [goal("inflation", "end", 1990, 1990, { below: 4 }), goal("unemployment", "max", 1979.75, 1990, { below: 8 })],
     compare: [{ id: "timid", level: timid1970s }, { id: "history", level: cases.inflation1979 }] }] },
   { id: "surge", act: 2, rounds: (["shortages", "shoppers"] as const).map((id): Round => {
@@ -135,7 +135,7 @@ export const levels: PlayLevel[] = [
     compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }] }] },
   // The player arrives once the banks are losing money. A deep rate cut a year earlier would also have worked, so the text must not say that rates never help.
   { id: "cushion", act: 4, rounds: [{ id: "main", level: houses(90, 14), playFrom: 6.5, rate: "auto", levers: ["rate", "rescue"], leverLimits: { rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "rate", "borrowingRate", "cushion", "housePrice"],
-    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "losses", at: 6.5 }],
+    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [],
     goals: [goal("unemployment", "max", 6.5, 14, { below: 8.3 })],
     compare: [{ id: "rates", level: houses(90, 14) }, { id: "refill", level: played(houses(90, 14), null, { from: 6.5, to: 7.5, rescue: 4 }) }] }] },
   { id: "queue", act: 4, rounds: ([["sound", soundBanks, 6], ["broke", brokeBanks, 7]] as const).map(([id, l, limit]): Round => (
@@ -152,12 +152,12 @@ export const levels: PlayLevel[] = [
   // Build no lesson on the exact date of a rate cut: the outcome flips at a tipping point that depends on the size of the Lehman scare.
   { id: "crisis-2008", act: 4, rounds: [{ id: "main", level: crisis, playFrom: 2005, rate: "auto", levers: ["rate", "rescue", "guarantee", "spending"], leverLimits: { rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 }, spending: { value: 2, years: 2 } },
     gauges: ["unemployment", "inflation", "borrowingRate", "housePrice", "debt", "cushion", "fear"],
-    shocks: [{ id: "optimism", input: "optimism", icon: "house" }, { id: "lehman", input: "scare", icon: "bank" }], news: [{ id: "handover", at: 2005 }, { id: "peak", at: 2006.5 }, { id: "funds", at: 2007.6 }, { id: "lehman", at: 2008.7 }],
+    shocks: [{ id: "optimism", input: "optimism", icon: "house" }, { id: "lehman", input: "scare", icon: "bank" }], news: [{ id: "peak", at: 2006.5 }, { id: "funds", at: 2007.6 }, { id: "lehman", at: 2008.7 }],
     goals: [goal("unemployment", "max", 2005, 2020, { below: 6.7 }), goal("inflation", "max", 2005, 2020, { below: 4 })],
     compare: [{ id: "nothing", level: crisis }, { id: "history", level: cases.crisis2008 }] }] },
   { id: "depression", act: 4, rounds: [{ id: "main", level: depression, playFrom: 1929.75, rate: "auto", levers: ["rate", "spending", "emergencyCash", "rescue", "guarantee"], leverLimits: { spending: { value: 3, years: 4 }, emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 2, years: 2 }, guarantee: { value: 0.9 } },
     gauges: ["unemployment", "inflation", "borrowingRate", "cushion", "fear", "gdp"],
-    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "crash", at: 1929.75 }, { id: "failures", at: 1930.8 }],
+    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "failures", at: 1930.8 }],
     goals: [goal("unemployment", "max", 1929.75, 1940, { below: 8 })],
     compare: [{ id: "nothing", level: depression }, { id: "history", level: cases.depression1929 }, { id: "help-1930", level: played(depression, null, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1932.75, rescue: 2 }) }] }] },
   { id: "japan", act: 4, rounds: [
