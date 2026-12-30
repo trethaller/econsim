@@ -62,5 +62,5 @@
   .loop { padding: 7px 12px 7px 9px; border-radius: 99px; background: var(--panel); color: var(--dim); font-weight: 700; z-index: 1; } .loop.hot { background: var(--ink); color: var(--key-ink); }
   .loop i { width: 14px; height: 14px; border: 2.5px solid; border-right-color: transparent; border-radius: 50%; animation: turn linear infinite; }
   @keyframes turn { to { transform: rotate(1turn); } }
-  .signs { position: absolute; bottom: 14px; pointer-events: none; } .signs :global(ul) { grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 22px; }
+  .signs { position: absolute; bottom: 14px; pointer-events: none; } .signs :global(ul) { grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 26px; white-space: nowrap; }
 </style>
