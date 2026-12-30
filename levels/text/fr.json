@@ -134,5 +134,208 @@
     "who": {
       "rate": "Banque centrale"
     }
+  },
+  "bad-harvest": {
+    "title": "La mauvaise récolte",
+    "situation": "Votre ville a des prix stables depuis des années, et les gens vous font confiance pour que cela dure. Puis la récolte est mauvaise. La nourriture devient rare, et tout ce qui en dépend coûte plus cher. C’est un [[supply-shock]] : il ne vient pas de gens qui dépensent trop.",
+    "rounds": {
+      "main": {
+        "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie, et terminez avec une [[inflation]] sous 3 %.",
+        "predict": [
+          {
+            "question": "La récolte est mauvaise et vous ne touchez pas au taux. Que se passe-t-il la première année ?",
+            "options": [
+              "L’inflation monte et le chômage baisse",
+              "L’inflation et le chômage montent tous les deux",
+              "L’inflation monte et le chômage ne bouge pas"
+            ],
+            "answer": 1,
+            "why": "La nourriture prend une plus grande part des revenus, donc les gens achètent moins de tout le reste, et des commerces et des ateliers suppriment des emplois. Pendant le boom de la construction, les prix et l’emploi montaient ensemble. Ici, non, et c’est ce qui permet de distinguer les deux cas."
+          }
+        ],
+        "won": "Vous avez gardé votre calme. La récolte suivante a été bonne, l’inflation est redescendue toute seule, et peu de gens ont perdu leur emploi.",
+        "lost": "Si le chômage est monté trop haut, vous avez combattu la mauvaise récolte avec le taux. Cela ne fait pas pousser le blé : les gens achètent seulement moins de tout. Si l’inflation a fini trop haut, le taux était trop bas."
+      }
+    },
+    "why": "Le taux change ce que les gens dépensent, pas la quantité de nourriture. Quand une hausse du taux agit enfin, environ un an plus tard, la récolte est déjà redevenue bonne. Le conseil habituel est donc de laisser passer un choc court, tant que les gens s’attendent à voir l’inflation redescendre. Attention : une inflation plus basse ne veut pas dire des prix plus bas. Dans ce modèle, les prix restent plus élevés qu’avant, ils montent seulement moins vite.",
+    "leftOut": "Vous saviez que ce choc durerait un an. Les vraies banques centrales ne le savent pas, et un choc qui dure peut finir par pousser les salaires à la hausse. Dans la réalité, les prix de la nourriture baissent souvent après une bonne récolte, mais pas la plupart des autres prix.",
+    "shocks": {
+      "harvest": {
+        "name": "Récolte",
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+      }
+    },
+    "news": {
+      "harvest": "La récolte est mauvaise. Le pain et la nourriture des animaux deviennent chers.",
+      "better": "Cette année, la récolte est bonne. La nourriture n’est plus rare."
+    },
+    "compare": {
+      "wait": "Attendre",
+      "fight": "Combattre avec un taux de 8 %"
+    },
+    "who": {
+      "rate": "Banque centrale"
+    }
+  },
+  "promise": {
+    "title": "La promesse",
+    "situation": "La même ville et la même mauvaise récolte, à une différence près. Ici, la [[central-bank]] a déjà laissé les prix s’emballer. Les gens ne croient plus qu’elle gardera une [[inflation]] basse : sa [[credibility]] a presque disparu.",
+    "rounds": {
+      "main": {
+        "goal": "Terminez avec une inflation sous 3 %, en gardant le [[unemployment]] sous 6,5 % en chemin.",
+        "predict": [
+          {
+            "question": "Vous ne touchez pas au taux, comme au niveau précédent. La récolte suivante est bonne. Que fait l’inflation les années d’après ?",
+            "options": [
+              "Elle revient à 2 %, comme avant",
+              "Elle cesse de monter et reste un peu élevée",
+              "Elle reste élevée et monte lentement"
+            ],
+            "answer": 2,
+            "why": "Les gens s’attendent à ce que l’inflation dure, car personne en qui ils ont confiance ne dit le contraire. Ils demandent donc de plus fortes augmentations et fixent des prix plus élevés, ce qui entretient l’inflation bien après la mauvaise récolte."
+          }
+        ],
+        "won": "Vous avez montré que vous étiez sérieux. L’inflation a baissé, et les gens ont peu à peu recommencé à vous faire confiance.",
+        "lost": "Si l’inflation a fini trop haut, vous avez trop attendu ou abandonné trop tôt. Si le chômage est monté trop haut, le taux était trop élevé ou l’est resté trop longtemps."
+      }
+    },
+    "why": "Avec la même récolte, attendre a marché dans une ville et échoué dans l’autre. La différence est dans la tête des gens : leurs [[expectations]]. S’ils croient que l’inflation reviendra à 2 %, ils agissent en conséquence, et elle y revient. Sans cette confiance, la banque centrale doit faire ses preuves avec un taux plus élevé, et certains le paient de leur emploi. La confiance revient lentement, après des années d’inflation basse. La garder coûte donc bien moins cher que la regagner.",
+    "leftOut": "Ici, la confiance est un simple chiffre. Personne ne sait la mesurer ainsi, et les économistes ne sont pas d’accord sur son importance. Certains pensent que les gens s’attendent surtout à ce qu’ils ont vu l’année d’avant, quoi que dise la banque centrale.",
+    "shocks": {
+      "harvest": {
+        "name": "Récolte",
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+      }
+    },
+    "news": {
+      "harvest": "La récolte est mauvaise. Les commerçants disent que, de toute façon, les prix montent toujours ici.",
+      "better": "Cette année, la récolte est bonne. La nourriture n’est plus rare."
+    },
+    "compare": {
+      "wait": "Attendre",
+      "act": "Monter tôt à 8 %"
+    },
+    "who": {
+      "rate": "Banque centrale"
+    }
+  },
+  "seventies": {
+    "title": "Les années 1970",
+    "situation": "États-Unis, de 1965 à 1990. Pendant quatorze ans, vous observez : des années de fortes dépenses, puis deux bonds du prix du pétrole. Chaque fois, la Réserve fédérale monte son taux trop tard et trop peu, et les gens perdent confiance en elle. En octobre 1979, c’est vous qui fixez le taux.",
+    "rounds": {
+      "main": {
+        "goal": "Ramenez l’[[inflation]] sous 4 % en 1990, en gardant le [[unemployment]] sous 8 % en chemin.",
+        "predict": [
+          {
+            "question": "Imaginez que la banque centrale continue comme avant : elle monte le taux quand l’inflation monte, mais moins que l’inflation. À combien est l’inflation en 1990 ?",
+            "options": [
+              "Environ 2 %",
+              "Environ 5 %",
+              "Toujours plus de 10 %"
+            ],
+            "answer": 2,
+            "why": "Si le taux monte moins que l’inflation, emprunter devient en réalité moins cher. Cela pousse les dépenses au lieu de les freiner, donc l’inflation ne redescend jamais vraiment."
+          }
+        ],
+        "won": "Vous avez mis fin à l’inflation des années 1970. Cela a coûté beaucoup d’emplois, et il a fallu des années pour que les gens y croient.",
+        "lost": "Si l’inflation était encore trop haute en 1990, le taux n’était pas assez au-dessus d’elle, ou vous l’avez baissé trop tôt. Si le chômage a dépassé 8 %, vous avez gardé un taux très élevé plus longtemps que nécessaire."
+      }
+    },
+    "why": "Les chocs pétroliers ont déclenché les bonds des prix, mais ils n’expliquent pas tout. L’inflation était déjà élevée avant le premier, et elle l’est restée après chacun d’eux. Sans confiance, les gens s’attendaient à une forte inflation, donc le [[real-interest-rate]] restait bas même quand le taux semblait élevé. Paul Volcker, à la tête de la Réserve fédérale à partir de 1979, a porté le taux bien au-dessus de l’inflation et a tenu bon pendant une profonde [[recession]]. La plupart des économistes lui attribuent la fin de cette inflation. Ils débattent encore pour savoir si elle aurait pu coûter moins d’emplois.",
+    "real": "Dans la réalité, l’inflation américaine a approché 15 % en 1980 et est passée sous 4 % en 1983. Le chômage a atteint 9 % en 1975 et presque 11 % fin 1982. Le taux de la banque centrale a approché 20 %.",
+    "leftOut": "Les crises sont trop légères ici. Quand le modèle suit ce qui a vraiment été fait, le chômage culmine à 7,4 %, contre presque 11 %. Il laisse aussi de côté le contrôle des prix de 1971 à 1974, la fin du lien entre le dollar et l’or, et l’effet des taux américains élevés sur les autres pays, qui a été très dur en Amérique latine.",
+    "shocks": {
+      "overheating": {
+        "name": "Années de fortes dépenses",
+        "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent."
+      },
+      "oil": {
+        "name": "Pétrole",
+        "link": "Quand il coûte plus cher, presque tout ce qui en dépend aussi."
+      }
+    },
+    "news": {
+      "oil-1": "Octobre 1973. Des pays arabes producteurs réduisent leurs livraisons de pétrole. En quelques mois, son prix est multiplié par quatre.",
+      "oil-2": "1979. Une révolution en Iran perturbe les livraisons de pétrole, et les prix bondissent de nouveau.",
+      "handover": "Octobre 1979. Le taux est entre vos mains. L’inflation dépasse 10 %, et peu de gens pensent que la banque centrale y changera grand-chose.",
+      "oil-calm": "Été 1980. Le prix du pétrole se stabilise."
+    },
+    "compare": {
+      "timid": "Continuer comme avant",
+      "history": "Ce qui a vraiment été fait"
+    },
+    "who": {
+      "rate": "Réserve fédérale"
+    }
+  },
+  "surge": {
+    "title": "La flambée de 2021",
+    "situation": "États-Unis, 2021. Les prix bondissent après la pandémie. Les usines et les ports ne suivent plus, et les ménages ont de l’épargne et des chèques de l’État à dépenser. Est-ce un [[supply-shock]], trop de [[spending]], ou les deux ? Vous allez jouer ces années deux fois, chaque histoire étant tour à tour la cause principale.",
+    "rounds": {
+      "shortages": {
+        "name": "Première histoire : les pénuries",
+        "situation": "Dans cette version, la hausse vient surtout de pièces manquantes, de ports bloqués et d’une énergie chère.",
+        "goal": "Gardez l’[[inflation]] sous 3 % à partir de 2025, et le [[unemployment]] sous 4,6 % tout au long de la partie.",
+        "predict": [
+          {
+            "question": "Imaginez que vous montez le taux à 5 % au printemps 2021, un an avant la vraie banque centrale. Que devient la flambée ?",
+            "options": [
+              "Elle n’a pas lieu",
+              "Elle est un peu moins forte",
+              "Elle est deux fois moins forte"
+            ],
+            "answer": 1,
+            "why": "Le taux met environ un an à changer les dépenses, et il ne décharge pas les bateaux. L’essentiel de la flambée est déjà passé quand il agit."
+          }
+        ],
+        "won": "Vous avez fait baisser l’inflation sans détruire beaucoup d’emplois.",
+        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt ou trop fort contre une flambée qui allait surtout passer. Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps."
+      },
+      "shoppers": {
+        "name": "Seconde histoire : les acheteurs",
+        "situation": "Dans cette version, la hausse vient bien plus des achats des gens. Les pénuries sont toujours là.",
+        "goal": "Le même objectif : une inflation sous 3 % à partir de 2025, et un chômage sous 4,6 % tout au long de la partie.",
+        "predict": [
+          {
+            "question": "En 2022, quel chiffre vous montre que l’histoire est différente ?",
+            "options": [
+              "L’inflation est bien plus forte que dans la première histoire",
+              "Le chômage est plus bas que dans la première histoire",
+              "Aucun : les deux se ressemblent"
+            ],
+            "answer": 1,
+            "why": "Les deux histoires donnent une inflation d’environ 8 %. Mais quand les gens achètent beaucoup, les entreprises embauchent tous ceux qu’elles trouvent, donc le chômage baisse davantage."
+          }
+        ],
+        "won": "Vous avez refroidi les dépenses, et l’inflation a baissé.",
+        "lost": "Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps. Si le chômage est monté trop haut, le taux était trop élevé."
+      }
+    },
+    "why": "L’inflation seule ne dit pas d’où elle vient. L’emploi aide à le savoir, car des dépenses en plus créent des emplois, et des pénuries non. La même hausse précoce à 5 % rate l’objectif dans la première histoire et l’atteint dans la seconde. Dans les deux cas, elle change à peine le pic. Les économistes débattent encore du poids de chaque cause. La plupart pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
+    "real": "Dans la réalité, l’inflation américaine a culminé à 9,1 % en juin 2022. La Réserve fédérale a fait passer son taux de presque 0 % en mars 2022 à plus de 5 % à l’été 2023. L’inflation était alors revenue vers 3 %, et le chômage est resté sous 4 %.",
+    "leftOut": "Le jeu commence comme si l’emploi s’était déjà remis de la pandémie, alors qu’environ 6 % des travailleurs étaient encore au chômage début 2021. Séparer les causes en deux histoires nettes est une simplification de notre part : personne ne peut observer le vrai mélange. Beaucoup de pays ont connu la même flambée avec bien moins de dépenses publiques, ce qui est l’un des arguments en faveur des pénuries.",
+    "shocks": {
+      "reopening": {
+        "name": "Réouverture",
+        "link": "Les gens dépensent d’un coup leur épargne et les chèques de l’État."
+      },
+      "shortages": {
+        "name": "Pénuries",
+        "link": "Les pièces manquantes et l’énergie chère renchérissent presque tout."
+      }
+    },
+    "news": {
+      "reopening": "Début 2021. Les vaccins arrivent, et le Congrès envoie des chèques aux ménages.",
+      "shortages": "Printemps 2021. Les constructeurs automobiles manquent de puces, et les bateaux font la queue devant les ports.",
+      "war": "Début 2022. La Russie a envahi l’Ukraine. Les prix de l’énergie et de la nourriture bondissent.",
+      "easing": "Automne 2022. Les ports se vident, et l’essence coûte moins cher."
+    },
+    "compare": {
+      "early": "Monter à 5 % au printemps 2021",
+      "late": "Monter à 5 % au printemps 2022"
+    },
+    "who": {
+      "rate": "Réserve fédérale"
+    }
   }
 }

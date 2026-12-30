@@ -134,5 +134,208 @@
     "who": {
       "rate": "Central bank"
     }
+  },
+  "bad-harvest": {
+    "title": "The bad harvest",
+    "situation": "Your town has had steady prices for years, and people trust you to keep it that way. Then the harvest fails. Food becomes scarce, and everything made or moved with it costs more. This is a [[supply-shock]]: it doesn’t come from people spending too much.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 6% the whole time, and finish with [[inflation]] below 3%.",
+        "predict": [
+          {
+            "question": "The harvest fails and you leave the rate alone. What happens in the first year?",
+            "options": [
+              "Inflation rises and unemployment falls",
+              "Inflation and unemployment both rise",
+              "Inflation rises and unemployment doesn’t move"
+            ],
+            "answer": 1,
+            "why": "Food takes a bigger share of what people earn, so they buy less of everything else, and some shops and workshops cut jobs. In the building boom, prices and jobs rose together. Here they don’t, and that is how you can tell the two apart."
+          }
+        ],
+        "won": "You kept your nerve. The harvest recovered, inflation came down by itself, and few people lost their jobs.",
+        "lost": "If unemployment went too high, you fought the harvest with the rate. That can’t grow food. It only makes people buy less of everything. If inflation ended too high, the rate was too low."
+      }
+    },
+    "why": "The rate changes how much people spend, not how much food there is. By the time a higher rate works, about a year later, the harvest has already recovered. So the usual advice is to let a short shock pass, as long as people still expect inflation to come back down. Note that lower inflation doesn’t mean lower prices. In this model prices stay higher than before, and only stop rising so fast.",
+    "leftOut": "You knew this shock would last a year. Real central banks don’t, and a shock that lasts can start pushing wages up. In real life food prices often do fall back after a good harvest, while most other prices don’t.",
+    "shocks": {
+      "harvest": {
+        "name": "Harvest",
+        "link": "When it fails, food costs more and people have less left for the rest."
+      }
+    },
+    "news": {
+      "harvest": "The harvest has failed. Bread and animal feed are getting expensive.",
+      "better": "This year’s harvest is good. Food is no longer scarce."
+    },
+    "compare": {
+      "wait": "Waiting",
+      "fight": "Fighting it with a rate of 8%"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  },
+  "promise": {
+    "title": "The promise",
+    "situation": "The same town and the same bad harvest, with one difference. The [[central-bank]] here has let prices run away before. People no longer believe that it will keep [[inflation]] low, so its [[credibility]] is almost gone.",
+    "rounds": {
+      "main": {
+        "goal": "Finish with inflation below 3%, and keep [[unemployment]] below 6.5% along the way.",
+        "predict": [
+          {
+            "question": "You leave the rate alone, as in the last level. The next harvest is good. What does inflation do in the years after?",
+            "options": [
+              "It returns to 2%, as before",
+              "It stops rising and stays a little high",
+              "It stays high and slowly climbs"
+            ],
+            "answer": 2,
+            "why": "People expect inflation to last, because nobody they trust says otherwise. So they ask for bigger raises and set higher prices, and that keeps inflation going long after the harvest is forgotten."
+          }
+        ],
+        "won": "You showed that you meant it. Inflation came down, and people slowly started to trust you again.",
+        "lost": "If inflation ended too high, you waited or gave up too soon. If unemployment went too high, the rate was too high or stayed up too long."
+      }
+    },
+    "why": "With the same harvest, waiting worked in one town and failed in the other. The difference is in people’s heads: their [[expectations]]. If they trust that inflation will come back to 2%, they act that way, and it does. Without that trust, the central bank has to prove it with a higher rate, and some people pay with their jobs. Trust comes back slowly, after years of low inflation, so it is much cheaper to keep than to win back.",
+    "leftOut": "Trust is a single number here. Nobody can measure it that way, and economists disagree on how much it matters. Some think people mostly expect what they saw last year, whatever the central bank says.",
+    "shocks": {
+      "harvest": {
+        "name": "Harvest",
+        "link": "When it fails, food costs more and people have less left for the rest."
+      }
+    },
+    "news": {
+      "harvest": "The harvest has failed. Shopkeepers say that prices always go up here anyway.",
+      "better": "This year’s harvest is good. Food is no longer scarce."
+    },
+    "compare": {
+      "wait": "Waiting",
+      "act": "Raising to 8% early"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  },
+  "seventies": {
+    "title": "The 1970s",
+    "situation": "United States, 1965 to 1990. For fourteen years you watch: years of high spending, then two jumps in oil prices. Each time, the Federal Reserve raises its rate late and by too little, and people lose faith in it. In October 1979 you take over the rate.",
+    "rounds": {
+      "main": {
+        "goal": "Bring [[inflation]] below 4% by 1990, and keep [[unemployment]] below 8% on the way.",
+        "predict": [
+          {
+            "question": "Suppose the central bank goes on as before: it raises the rate when inflation rises, but by less than inflation. What is inflation in 1990?",
+            "options": [
+              "About 2%",
+              "About 5%",
+              "Still above 10%"
+            ],
+            "answer": 2,
+            "why": "If the rate rises by less than inflation, borrowing gets cheaper in real terms. That adds to spending instead of slowing it, so inflation never really comes down."
+          }
+        ],
+        "won": "You broke the inflation of the 1970s. It cost many jobs, and it took years for people to believe that it was over.",
+        "lost": "If inflation was still too high in 1990, the rate wasn’t far enough above it, or you cut too soon. If unemployment went above 8%, you kept the rate very high for longer than needed."
+      }
+    },
+    "why": "The oil shocks started the jumps in prices, but they were not the whole story. Inflation was already high before the first one, and it stayed high after each. With trust gone, people expected high inflation, so the [[real-interest-rate]] stayed low even when the rate looked high. Paul Volcker, who ran the Federal Reserve from 1979, pushed the rate far above inflation and held on through a deep [[recession]]. Most economists credit him with ending the inflation. They still argue about whether it could have been done with fewer jobs lost.",
+    "real": "In reality, US inflation peaked near 15% in 1980 and was below 4% by 1983. Unemployment reached 9% in 1975 and almost 11% at the end of 1982. The central bank’s rate went close to 20%.",
+    "leftOut": "The slumps are too mild here. The model’s unemployment peaks at 7.4% when it follows what was really done, against almost 11%. It also leaves out the price controls of 1971 to 1974, the end of the link between the dollar and gold, and the effect of high US rates on other countries, which was severe in Latin America.",
+    "shocks": {
+      "overheating": {
+        "name": "Years of high spending",
+        "link": "The country tries to buy more than it can produce, so prices rise."
+      },
+      "oil": {
+        "name": "Oil",
+        "link": "When it costs more, so does almost everything made or moved with it."
+      }
+    },
+    "news": {
+      "oil-1": "October 1973. Arab oil producers cut supplies. Within months, oil costs four times as much.",
+      "oil-2": "1979. A revolution in Iran disrupts oil supplies, and prices jump again.",
+      "handover": "October 1979. The rate is yours. Inflation is above 10%, and few people think the central bank will do much about it.",
+      "oil-calm": "Summer 1980. Oil prices are levelling off."
+    },
+    "compare": {
+      "timid": "Going on as before",
+      "history": "What was really done"
+    },
+    "who": {
+      "rate": "Federal Reserve"
+    }
+  },
+  "surge": {
+    "title": "The 2021 surge",
+    "situation": "United States, 2021. Prices jump after the pandemic. Factories and ports can’t keep up, and households have savings and government cheques to spend. Is it a [[supply-shock]], too much [[spending]], or both? You will play the same years twice, once with each story as the main cause.",
+    "rounds": {
+      "shortages": {
+        "name": "First story: shortages",
+        "situation": "In this version, most of the push comes from missing parts, blocked ports and expensive energy.",
+        "goal": "Keep [[inflation]] below 3% from 2025 on, and [[unemployment]] below 4.6% the whole time.",
+        "predict": [
+          {
+            "question": "Suppose you raise the rate to 5% in spring 2021, a year before the real central bank began. What happens to the surge?",
+            "options": [
+              "It never happens",
+              "It is a little smaller",
+              "It is cut in half"
+            ],
+            "answer": 1,
+            "why": "The rate takes about a year to change spending, and it can’t unload ships. Most of the surge has come and gone before it works."
+          }
+        ],
+        "won": "You brought inflation down without costing many jobs.",
+        "lost": "If unemployment went too high, you acted too early or too hard for a surge that was mostly going to pass. If inflation stayed above 3%, the rate stayed too low for too long."
+      },
+      "shoppers": {
+        "name": "Second story: shoppers",
+        "situation": "In this version, much more of the push comes from people buying. Shortages are still there.",
+        "goal": "The same goal: inflation below 3% from 2025 on, and unemployment below 4.6% the whole time.",
+        "predict": [
+          {
+            "question": "In 2022, which figure tells you that this is a different story?",
+            "options": [
+              "Inflation is much higher than in the first story",
+              "Unemployment is lower than in the first story",
+              "Neither: both look the same"
+            ],
+            "answer": 1,
+            "why": "Both stories give inflation of about 8%. But when people are buying a lot, companies hire everyone they can find, so unemployment falls further."
+          }
+        ],
+        "won": "You cooled the spending, and inflation came down.",
+        "lost": "If inflation stayed above 3%, the rate stayed too low for too long. If unemployment went too high, the rate was too high."
+      }
+    },
+    "why": "Inflation alone doesn’t tell you its cause. Jobs help, because extra spending creates them and shortages don’t. The same early rise to 5% misses the goal in the first story and meets it in the second. In both, it hardly changes the peak. Economists still argue about how much each cause mattered. Most think that both did, with shortages and energy weighing more at first and the hot job market more later on.",
+    "real": "In reality, US inflation peaked at 9.1% in June 2022. The Federal Reserve raised its rate from near 0% in March 2022 to above 5% in the summer of 2023. Inflation was back to about 3% by then, and unemployment stayed below 4%.",
+    "leftOut": "The game starts as if jobs had already recovered from the pandemic, when about 6% of workers were still unemployed in early 2021. Splitting the causes into two clean stories is our simplification: nobody can observe the true mix. Many countries had the same surge with much less government spending, which is one of the arguments for shortages.",
+    "shocks": {
+      "reopening": {
+        "name": "Reopening",
+        "link": "People spend their savings and government cheques all at once."
+      },
+      "shortages": {
+        "name": "Shortages",
+        "link": "Missing parts and expensive energy make most things cost more."
+      }
+    },
+    "news": {
+      "reopening": "Early 2021. Vaccines are arriving, and Congress is sending out cheques.",
+      "shortages": "Spring 2021. Car makers have run out of chips, and ships are queuing outside ports.",
+      "war": "Early 2022. Russia has invaded Ukraine. Energy and food prices jump.",
+      "easing": "Autumn 2022. Ports are clearing, and petrol is getting cheaper."
+    },
+    "compare": {
+      "early": "Raising to 5% in spring 2021",
+      "late": "Raising to 5% in spring 2022"
+    },
+    "who": {
+      "rate": "Federal Reserve"
+    }
   }
 }

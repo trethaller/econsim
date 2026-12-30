@@ -57,10 +57,17 @@ for (const l of levels) for (const r of l.rounds) {
 
 /** The engine must agree with what the predictions and explanations say. */
 const top = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "max", from, to: 1e9 }), low = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "min", from, to: 1e9 }), last = (l: Level, metric: Metric) => run(l).at(-1)![metric];
+const at = (l: Level, year: number, metric: Metric) => run(l, { perYear: 24 }).find((p) => p.year >= year - 1e-6)![metric], near = (a: number, b: number) => Math.abs(a - b) < 0.06;
 const facts: Record<string, boolean> = {
   "slow-tap: jobless still rises half a year after a cut at year 1": (() => { const r = run(played(slow, [[0, 4], [1, 0]]), { perYear: 24 }), u = (t: number) => r[Math.round(t * 24)].unemployment; return u(1.25) > u(1); })(),
   "too-hot: extra jobs come with inflation that keeps climbing": last(compared("too-hot", "jobs"), "inflation") > 8,
   "is-5-high: 5% cools the first town and heats the second": last(played(round("is-5-high/calm").level, [[0, 5]]), "unemployment") > 5.3 && last(compared("is-5-high/restless", "five"), "unemployment") < 4.5,
+  "bad-harvest: both rise in the first year, then inflation falls by itself": top(compared("bad-harvest", "wait"), "unemployment") > 5.2 && last(compared("bad-harvest", "wait"), "inflation") < 2.3,
+  "promise: waiting leaves inflation high and climbing": last(compared("promise", "wait"), "inflation") > at(compared("promise", "wait"), 3, "inflation") + 1,
+  "seventies: going on as before leaves inflation above 10% in 1990": last(compared("seventies", "timid"), "inflation") > 10,
+  "seventies: jobless peaks at 7.4% with what was really done": near(top(compared("seventies", "history"), "unemployment"), 7.4),
+  "surge: an early rise makes the surge only a little smaller": top(compared("surge/shortages", "early"), "inflation") > 0.8 * top(compared("surge/shortages", "late"), "inflation"),
+  "surge: both peak near 8%, and jobless is lower in the second": (["surge/shortages", "surge/shoppers"].every((k) => Math.abs(top(compared(k, "late"), "inflation") - 8) < 0.5)) && at(compared("surge/shoppers", "late"), 2022.5, "unemployment") < at(compared("surge/shortages", "late"), 2022.5, "unemployment") - 0.5,
 };
 for (const [f, ok] of Object.entries(facts)) expect(ok, `not true in the engine: ${f}`);
 export { facts, top, low, last, compared, round };

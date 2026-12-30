@@ -99,7 +99,7 @@ export const levels: PlayLevel[] = [
     compare: [{ id: "wait", level: played(promise, [[0, 4]]) }, { id: "act", level: played(promise, [[0, 4], [0.6, 8], [2.6, 5], [4, 4]]) }] }] },
   { id: "seventies", act: 2, rounds: [{ id: "main", level: timid1970s, playFrom: 1979.75, rate: "auto", levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation", "trust"],
     shocks: [{ id: "overheating", input: "demand", icon: "spending" }, { id: "oil", input: "supply", icon: "oil" }],
-    news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "handover", at: 1979.75 }, { id: "iran-ends", at: 1980.5 }],
+    news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "handover", at: 1979.75 }, { id: "oil-calm", at: 1980.5 }],
     goals: [goal("inflation", "end", 1990, 1990, { below: 4 }), goal("unemployment", "max", 1979.75, 1990, { below: 8 })],
     compare: [{ id: "timid", level: timid1970s }, { id: "history", level: cases.inflation1979 }] }] },
   { id: "surge", act: 2, rounds: (["shortages", "shoppers"] as const).map((id): Round => {
@@ -111,7 +111,7 @@ export const levels: PlayLevel[] = [
   }) },
 
   { id: "floor", act: 3, rounds: [{ id: "main", level: floor, playFrom: 0, rate: "hold", startRate: 3, levers: ["rate", "spending", "taxes"], leverLimits: { spending: { value: 3 }, taxes: { value: 3, min: -3 } },
-    gauges: ["unemployment", "inflation", "deficit", "publicDebt"], shocks: [{ id: "slump", input: "demand", icon: "spending" }], news: [{ id: "slump", at: 0.25 }, { id: "deficit", at: 1.5 }, { id: "recovery", at: 4.5 }],
+    gauges: ["unemployment", "inflation", "deficit", "publicDebt"], shocks: [{ id: "slump", input: "demand", icon: "spending" }], news: [{ id: "slump", at: 0.25 }, { id: "advice", at: 1.5 }, { id: "recovery", at: 4.5 }],
     goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("inflation", "end", 8, 8, { below: 3 })],
     compare: [{ id: "rates", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]]) }, { id: "spending", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, spending: 3 }) }, { id: "tax-rise", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: 2 }) }] }] },
   { id: "bond-desk", act: 3, rounds: [
