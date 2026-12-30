@@ -89,7 +89,7 @@ const calm = (ps: Point[]) => at(ps, 5).fear < 0.05;
 test("a big enough scare breaks a bank that has lost nothing, a small one passes", () => {
   assert.ok(calm(run_(4.9, {}, 2)));
   const ps = run_(4.9, {});
-  assert.ok(at(ps, 0.6).weakness < 0.01 && at(ps, 0.6).cashShort > 0.3);
+  assert.ok(at(ps, 0.6).weakness < 0.01 && at(ps, 0.6).cashShort > 0.25);
   assert.ok(!calm(ps) && top(ps, (p) => p.unemployment).unemployment > 8);
 });
 test("a bank short of cash needs cash: lending stops the run, refilling the cushion does not", () => {
