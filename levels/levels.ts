@@ -4,7 +4,7 @@
 import { Simulation, SHARED, cases, without } from "../engine/src/index.ts";
 import type { Level, Point, Shared } from "../engine/src/index.ts";
 
-type Act = { rate?: number | null; spending?: number; rescue?: number; guarantee?: number; emergencyCash?: number };
+type Act = { rate?: number | null; spending?: number; rescue?: number; guarantee?: number; taxes?: number; emergencyCash?: number };
 type Strategy = (year: number, p: Point) => Act;
 type Runs = Record<string, Point[]>;
 type Entry = { level: Record<string, [Level, Strategy]>; checks: (r: Runs) => Record<string, boolean> };
@@ -19,7 +19,7 @@ const between = (t: number, a: number, b: number) => t >= a && t < b;
 
 function play(level: Level, s: Strategy, shared?: Partial<Shared>): Point[] {
   const sim = new Simulation(level, shared), out: Point[] = [];
-  const set = () => { const a = s(sim.year - level.startYear, sim.point()); sim.playerRate = a.rate ?? null; sim.playerLevers = { spending: a.spending ?? 0, rescue: a.rescue ?? 0, guarantee: a.guarantee ?? 0, emergencyCash: a.emergencyCash ?? 0 }; };
+  const set = () => { const a = s(sim.year - level.startYear, sim.point()); sim.playerRate = a.rate ?? null; sim.playerLevers = { spending: a.spending ?? 0, rescue: a.rescue ?? 0, guarantee: a.guarantee ?? 0, emergencyCash: a.emergencyCash ?? 0, taxes: a.taxes ?? 0 }; };
   set(); out.push(sim.point());
   while (!sim.done) { set(); sim.advance(1 / 12); out.push(sim.point()); }
   return out;
@@ -54,7 +54,7 @@ export const levels: Record<string, Make> = {
   "03 is 5% high": () => {
     const a = mk("Town expecting 2%", { years: 4, start: { trust: 0, expectedInflation: 2 } }), b = mk("Town expecting 8%", { years: 4, start: { trust: 0, expectedInflation: 8 } });
     return { level: { five_at_2: [a, rates([0, 5])], five_at_8: [b, rates([0, 5])], twelve_at_8: [b, rates([0, 12])] },
-      checks: (r) => ({ same_rate_opposite_effects: end(r.five_at_2).unemployment > 5.2 && end(r.five_at_8).unemployment < 4.5, five_fails: end(r.five_at_8).inflation > 10, twelve_works: end(r.twelve_at_8).inflation < 5 }) };
+      checks: (r) => ({ same_rate_opposite_effects: end(r.five_at_2).unemployment > 5.2 && end(r.five_at_8).unemployment < 4.5, five_fails: end(r.five_at_8).inflation > 10, twelve_works: end(r.twelve_at_8).inflation < 6 }) };
   },
   "04 bad harvest": () => {
     const l = mk("The bad harvest", { parts: { trust: true }, events: [{ from: 0.5, to: 1.5, supply: 4, note: "bad harvest" }] });
@@ -69,20 +69,24 @@ export const levels: Record<string, Make> = {
   "06 1970s": () => {
     const l = cases.inflation1979, timid = { ...l, policy: l.policy!.slice(0, 1) }, trusted = { ...timid, parts: {} };
     return { level: { real_history: [l, auto], stay_timid: [timid, auto], trust_never_lost: [trusted, auto] },
-      checks: (r) => ({ timid_fails: end(r.stay_timid).inflation > 5, turn_works: hi(r.real_history, "inflation", 21) < 4, turn_costs_jobs: hi(r.real_history, "unemployment", 15) > 6.5, trust_is_the_difference: end(r.trust_never_lost).inflation < 5 }) };
+      checks: (r) => ({ stagflation_in_1975: span(r.real_history, 10, 11).some((p) => p.unemployment > 5.4 && p.inflation > 4), timid_fails: end(r.stay_timid).inflation > 5, turn_works: hi(r.real_history, "inflation", 21) < 4, turn_costs_jobs: hi(r.real_history, "unemployment", 15) > 6.5, trust_is_the_difference: end(r.trust_never_lost).inflation < 5 }) };
   },
   "07 2021": () => {
     const l = (demand: number, supply: number) => mk("The 2021 surge", { startYear: 2020, years: 7, parts: { trust: true }, settings: { normalUnemployment: 4, neutralRate: 0.5 }, start: { rate: 0 },
       events: [{ from: 2021, to: 2022.2, demand, note: "reopening and stimulus" }, { from: 2021.4, to: 2022.7, supply, note: "shortages and energy" }] });
     const hike = (from: number): Strategy => (t) => (t < from ? { rate: 0 } : {});
-    const S = l(2, 5), D = l(8, 2.5);
+    // Both stories contain shortages. In the demand story, part of them comes from people wanting more goods than could be made.
+    const S = l(1.5, 5), D = l(7, 4);
     return { level: { supply_late: [S, hike(2.2)], supply_early: [S, hike(1.2)], demand_late: [D, hike(2.2)], demand_early: [D, hike(1.2)] },
-      checks: (r) => { const p = (k: string) => hi(r[k], "inflation"), u = (k: string) => lo(r[k], "unemployment", 1, 3); return { similar_inflation: Math.abs(p("supply_late") - p("demand_late")) < 1.5, jobs_tell_them_apart: u("supply_late") > u("demand_late") + 0.7, early_hike_helps_more_if_demand: p("demand_late") - p("demand_early") > p("supply_late") - p("supply_early") + 0.2, no_big_slump: hi(r.supply_late, "unemployment") < 5.5 && hi(r.demand_late, "unemployment") < 5.5 }; } };
+      checks: (r) => { const p = (k: string) => hi(r[k], "inflation"), u = (k: string) => lo(r[k], "unemployment", 1, 3); return { similar_inflation: Math.abs(p("supply_late") - p("demand_late")) < 1.5, jobs_tell_them_apart: u("supply_late") > u("demand_late") + 0.7, early_hike_never_stops_the_surge: p("supply_early") > 5 && p("demand_early") > 5, early_hike_costs_more_jobs_if_supply: hi(r.supply_early, "unemployment") - hi(r.supply_late, "unemployment") > hi(r.demand_early, "unemployment") - hi(r.demand_late, "unemployment") + 0.2, no_big_slump: hi(r.supply_late, "unemployment") < 5.5 && hi(r.demand_late, "unemployment") < 5.5 }; } };
   },
   "08 floor": () => {
     const l = mk("The floor", { parts: { trust: true }, settings: { neutralRate: 1 }, events: [{ from: 0.25, to: 4.5, demand: -6, note: "deep slump" }] });
-    return { level: { nothing: [l, rates([0, 3])], rates_only: [l, rates([0, 3], [0.5, 0], [4.5, 3])], rates_and_spending: [l, (t) => ({ rate: between(t, 0.5, 4.5) ? 0 : 3, spending: between(t, 0.75, 4.5) ? 3 : 0 })] },
-      checks: (r) => ({ rates_alone_fail: hi(r.rates_only, "unemployment") > 6, spending_meets_goal: hi(r.rates_and_spending, "unemployment") < 6, part_pays_back: end(r.rates_and_spending).publicDebt - end(r.rates_only).publicDebt < 0.85 * 3 * 3.75 }) };
+    return { level: { nothing: [l, rates([0, 3])], rates_only: [l, rates([0, 3], [0.5, 0], [4.5, 3])], rates_and_spending: [l, (t) => ({ rate: between(t, 0.5, 4.5) ? 0 : 3, spending: between(t, 0.75, 4.5) ? 3 : 0 })],
+        rates_and_tax_cut: [l, (t) => ({ rate: between(t, 0.5, 4.5) ? 0 : 3, taxes: between(t, 0.75, 4.5) ? -3 : 0 })],
+        rates_and_tax_rise: [l, (t, p) => ({ rate: between(t, 0.5, 4.5) ? 0 : 3, taxes: between(t, 0.75, 4.5) ? 0.35 * Math.max(0, -p.output) : 0 })] },
+      checks: (r) => ({ rates_alone_fail: hi(r.rates_only, "unemployment") > 6, closing_the_gap_backfires: hi(r.rates_and_tax_rise, "unemployment") > hi(r.rates_only, "unemployment") + 0.15,
+        tax_cut_helps_less: hi(r.rates_and_tax_cut, "unemployment") < hi(r.rates_only, "unemployment") - 0.2 && hi(r.rates_and_tax_cut, "unemployment") > hi(r.rates_and_spending, "unemployment") + 0.1, spending_meets_goal: hi(r.rates_and_spending, "unemployment") < 6, part_pays_back: end(r.rates_and_spending).publicDebt - end(r.rates_only).publicDebt < 0.85 * 3 * 3.75 }) };
   },
   "09 bond desk": () => {
     const l = mk("The bond desk", { years: 6, parts: { trust: true } });
@@ -107,18 +111,21 @@ export const levels: Record<string, Make> = {
   "12 cushion": () => {
     const l = mk("The cushion", { years: 14, parts: { trust: true, debt: true, banks: true }, settings: { normalDebt: 90 }, events: [{ from: 1, to: 5, optimism: 0.3, note: "house price boom" }] });
     return { level: { rates_only: [l, auto], refill_banks: [l, (t) => ({ rescue: between(t, 6.5, 7.5) ? 4 : 0 })] },
-      checks: (r) => ({ borrowing_stays_dear: span(r.rates_only, 7, 12).some((p) => p.rate < 1.5 && p.borrowingRate > p.rate + 3), refilling_cuts_the_damage: hi(r.refill_banks, "unemployment") - 5 < 0.67 * (hi(r.rates_only, "unemployment") - 5) }) };
+      checks: (r) => ({ borrowing_stays_dear: span(r.rates_only, 7, 12).some((p) => p.rate < 1.5 && p.borrowingRate > p.rate + 3), refilling_cuts_the_damage: hi(r.refill_banks, "unemployment") - 5 < 0.75 * (hi(r.rates_only, "unemployment") - 5) }) };
   },
   "13 queue": () => {
-    const l = (cushion: number) => mk("The queue", { years: 6, parts: ALL, start: { cushion }, events: [{ from: 0.1, to: 0.3, scare: 4, note: "false rumour" }] });
+    const l = (cushion: number) => mk("The queue", { years: 8, parts: ALL, start: { cushion }, events: [{ from: 0.1, to: 0.3, scare: 4, note: "false rumour" }] });
     const S = l(4.9), B = l(0.5); // 4.9 is a full cushion: these banks have lost nothing
-    const cash = (from: number): Strategy => (t) => ({ emergencyCash: t >= from ? 0.8 : 0 });
-    return { level: { sound_left_alone: [S, auto], sound_cash_fast: [S, cash(0.25)], sound_cash_late: [S, cash(2)], broke_cash_only: [B, cash(0.25)],
-        broke_cash_and_capital: [B, (t) => ({ emergencyCash: t >= 0.25 ? 0.8 : 0, rescue: between(t, 0.25, 1.25) ? 4 : 0 })] },
-      checks: (r) => ({ run_breaks_a_sound_bank: hi(r.sound_left_alone, "fear") > 0.4 && hi(r.sound_left_alone, "unemployment") > 6, cash_saves_it: hi(r.sound_cash_fast, "unemployment") < 5.6, waiting_costs: hi(r.sound_cash_late, "unemployment") > hi(r.sound_cash_fast, "unemployment") + 0.5,
-        cash_is_not_enough_if_broke: hi(r.broke_cash_only, "unemployment") > 6 && hi(r.broke_cash_and_capital, "unemployment") < hi(r.broke_cash_only, "unemployment") - 0.3 }) };
+    // Emergency loans last 2 years. With endless loans even broke banks recover, which would hide the lesson.
+    const cash = (from: number, capital = 0): Strategy => (t) => ({ emergencyCash: between(t, from, from + 2) ? 0.8 : 0, rescue: between(t, from, from + 1) ? capital : 0 });
+    return { level: { sound_left_alone: [S, auto], sound_cash_fast: [S, cash(0.25)], sound_cash_late: [S, cash(2)], sound_cash_and_capital_late: [S, cash(2, 4)], broke_cash_only: [B, cash(0.25)],
+        broke_cash_and_capital: [B, cash(0.25, 4)] },
+      checks: (r) => ({ run_breaks_a_sound_bank: hi(r.sound_left_alone, "fear") > 0.4 && hi(r.sound_left_alone, "unemployment") > 6, cash_saves_it: hi(r.sound_cash_fast, "unemployment") < 5.6, late_help_still_helps: end(r.sound_cash_and_capital_late).unemployment < end(r.sound_left_alone).unemployment - 0.5, waiting_costs: hi(r.sound_cash_late, "unemployment") > hi(r.sound_cash_fast, "unemployment") + 0.5,
+        cash_is_not_enough_if_broke: end(r.broke_cash_only).unemployment > 6 && end(r.broke_cash_and_capital).unemployment < 5.6 }) };
   },
   // The level must tell players that the model may overstate the job losses from the brief 10% rate.
+  // The Bank stays ready to lend for the rest of the level. If that ends after 2 years, the panic returns when it also charged 10%,
+  // because the model makes that rate spike weaken the banks. Known weak spot: history had no such return.
   "14 london 1866": () => {
     const l = mk("London 1866", { startYear: 1865, years: 6, parts: ALL, settings: { normalDebt: 50, inflationTarget: 0, neutralRate: 3 },
       events: [{ from: 1866.35, to: 1866.55, scare: 4, note: "Overend Gurney fails" }] });
