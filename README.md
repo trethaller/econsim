@@ -4,6 +4,7 @@ A game about how the big economic numbers move together. No interface yet.
 
 - `engine/` the economy model. Start with `engine/MODEL.md`.
 - `levels/` the tutorial and history levels.
+- `lexicon/` the concepts behind tooltips and links, in English and French.
 - `economy-model/` the first throwaway experiment, kept for reference.
 
 ## History

@@ -1,0 +1,203 @@
+{
+  "concepts": {
+    "central-bank": {
+      "name": "central bank",
+      "short": "The public institution that sets the main [[interest-rate]] for a country or a group of countries, such as the Federal Reserve in the US.",
+      "more": "Its main job is usually to keep [[inflation]] low and steady. Many central banks also look after jobs, and they can lend to banks in trouble.",
+      "wikipedia": "Central_bank"
+    },
+    "interest-rate": {
+      "name": "interest rate",
+      "short": "The price of borrowing money, as a percentage per year.",
+      "more": "The [[central-bank]] sets a short-term rate, and other rates tend to follow. Banks lend at a higher rate than that, and the gap widens when they are in trouble.",
+      "note": "The game leaves out the normal gap. It only shows the extra cost when banks are in trouble.",
+      "wikipedia": "Interest_rate"
+    },
+    "unemployment": {
+      "name": "unemployment",
+      "short": "Of all the people who work or are looking for work, the share who have no job.",
+      "more": "It never falls to zero, because some people are always between jobs. It also reacts late, because companies wait before they hire or fire.",
+      "wikipedia": "Unemployment"
+    },
+    "gdp-growth": {
+      "name": "GDP growth",
+      "short": "How fast a country’s production is growing, once price rises are taken out. GDP is the value of everything it produces in a year.",
+      "more": "Growth is a speed, not a level. Just after a slump, growth can be fast while many people are still out of work.",
+      "wikipedia": "Economic_growth"
+    },
+    "recession": {
+      "name": "recession",
+      "short": "A period when the economy shrinks instead of growing.",
+      "more": "People spend less, so companies sell less and cut jobs. People who lose their job then spend even less. A common rule of thumb is that [[gdp-growth|GDP]] falls for two quarters in a row.",
+      "wikipedia": "Recession"
+    },
+    "inflation": {
+      "name": "inflation",
+      "short": "How fast prices are rising overall, as a percentage per year.",
+      "more": "When inflation falls, prices usually keep rising, only more slowly. They go down only if inflation drops below zero, which is called [[deflation]]. Many central banks aim for about 2% a year.",
+      "wikipedia": "Inflation"
+    },
+    "expectations": {
+      "name": "expectations",
+      "short": "What people think [[inflation]] will be in the coming years.",
+      "more": "Expectations can make themselves come true. Workers who expect prices to rise by 5% ask for a 5% raise, and shops that expect higher costs raise their prices now.",
+      "wikipedia": "Adaptive_expectations"
+    },
+    "real-interest-rate": {
+      "name": "real interest rate",
+      "short": "The [[interest-rate]] minus the [[inflation]] people expect. It shows what borrowing really costs.",
+      "more": "Say you borrow at 5%. If prices and wages rise by 8% a year, the loan gets easier to repay over time. If they rise by 2%, the same 5% is a real cost.",
+      "wikipedia": "Real_interest_rate"
+    },
+    "supply-shock": {
+      "name": "supply shock",
+      "short": "A sudden event that makes things harder or more expensive to produce, such as a bad harvest or a jump in oil prices.",
+      "more": "It pushes prices up and hurts jobs at the same time. The [[central-bank]] can’t fix both with one [[interest-rate]]: fighting one makes the other worse.",
+      "wikipedia": "Supply_shock"
+    },
+    "credibility": {
+      "name": "credibility",
+      "short": "How much people trust the [[central-bank]] to bring [[inflation]] back to its target.",
+      "more": "When trust is high, a jump in prices tends to fade by itself, because nobody expects it to last. Trust takes years to lose, and years to win back.",
+      "wikipedia": "Inflation_targeting"
+    },
+    "zero-lower-bound": {
+      "name": "zero lower bound",
+      "short": "The point where the [[interest-rate]] can’t be cut much further, because it is already close to zero.",
+      "more": "If keeping money in a bank cost several percent a year, people would take it out as cash. Some central banks have gone slightly below zero, but not far.",
+      "note": "In the game, the rate stops at exactly 0%.",
+      "wikipedia": "Zero_lower_bound"
+    },
+    "stimulus": {
+      "name": "stimulus",
+      "short": "When the government spends more or cuts taxes to support a weak economy.",
+      "more": "It is most useful when the [[interest-rate]] is already near zero and can’t help much more. Most economists think a tax cut does less than direct spending of the same size, because people save part of it. How much less is debated.",
+      "wikipedia": "Stimulus_(economics)"
+    },
+    "budget-deficit": {
+      "name": "budget deficit",
+      "short": "The gap when a government spends more in a year than it collects, mostly in taxes.",
+      "more": "It often opens by itself in a slump, because people earn less and so pay less tax. Raising taxes at that moment to close the gap tends to make the slump worse.",
+      "wikipedia": "Government_budget_balance"
+    },
+    "public-debt": {
+      "name": "public debt",
+      "short": "All the money a government still owes from past borrowing. It is usually compared with [[gdp-growth|GDP]].",
+      "more": "The [[budget-deficit|deficit]] is what gets added in one year, and the debt is the total. Even if nothing is repaid, the debt can shrink compared with the economy, as long as the economy grows faster than the debt.",
+      "note": "In the game, heavy public debt doesn’t push up borrowing costs. In reality it can, though how much is debated.",
+      "wikipedia": "Government_debt"
+    },
+    "bond": {
+      "name": "bond",
+      "short": "A loan that can be bought and sold. Whoever holds the bond is paid interest each year, and gets the full amount back at the end.",
+      "more": "Governments borrow by selling bonds. Because a bond can be resold before the end, its price goes up and down, even when the borrower is perfectly safe.",
+      "wikipedia": "Bond_(finance)"
+    },
+    "yield": {
+      "name": "yield",
+      "short": "The yearly return for someone who buys a [[bond]] at today’s price and keeps it to the end.",
+      "more": "Take an old bond that pays 4 a year for every 100 lent. If new ones pay 8, nobody will give 100 for the old one. Its price falls until both are equally good deals. So when yields rise, bond prices fall.",
+      "wikipedia": "Yield_to_maturity"
+    },
+    "quantitative-easing": {
+      "name": "quantitative easing",
+      "short": "When a [[central-bank]] creates money to buy large amounts of [[bond|bonds]], usually because the [[interest-rate]] is already near zero.",
+      "more": "All this buying pushes bond prices up and [[yield|yields]] down, which makes long-term loans cheaper. How much it helps the wider economy is debated.",
+      "note": "You can’t use it in the game.",
+      "wikipedia": "Quantitative_easing"
+    },
+    "deflation": {
+      "name": "deflation",
+      "short": "When prices fall overall, so [[inflation]] is below zero.",
+      "more": "It can be harmless if things simply got cheaper to make. It is dangerous when prices fall because people have stopped spending. Wages then fall too, but debts don’t, so they get harder to repay.",
+      "note": "In the game, prices fall less than they really did in the Great Depression and in Japan.",
+      "wikipedia": "Deflation"
+    },
+    "private-debt": {
+      "name": "private debt",
+      "short": "What households and companies owe, as opposed to the government’s [[public-debt|debt]].",
+      "more": "Borrowing adds to spending today, and repaying takes away from it later. Debt can build up quietly in good times and make the next slump worse.",
+      "note": "The game only follows what households owe on their homes.",
+      "wikipedia": "Household_debt"
+    },
+    "collateral": {
+      "name": "collateral",
+      "short": "Something valuable you promise to the lender in case you can’t repay, such as your house.",
+      "more": "When house prices rise, people can borrow more against their homes. When prices fall, a home can end up worth less than the loan on it.",
+      "wikipedia": "Collateral_(finance)"
+    },
+    "bank-capital": {
+      "name": "bank capital",
+      "short": "The part of a bank’s money that belongs to its owners. When loans aren’t repaid, it takes the first losses.",
+      "more": "It is not a pile of cash set aside. It is what would be left for the owners once the bank had paid everything it owes. When it runs low, the bank lends less and charges more. When it is gone, the bank is [[cash-or-broke|broke]].",
+      "wikipedia": "Capital_requirement"
+    },
+    "bank-run": {
+      "name": "bank run",
+      "short": "When many people rush to take their money out of a bank because they fear it will fail.",
+      "more": "A bank lends out most of the money people deposit, so it could never pay everyone back on the same day. Even a healthy bank can fail if enough people get scared.",
+      "wikipedia": "Bank_run"
+    },
+    "cash-or-broke": {
+      "name": "short of cash or broke",
+      "short": "Two different problems for a bank. Short of cash, it owns enough but can’t pay today. Broke, it owes more than everything it owns is worth.",
+      "more": "A loan can save a bank that is short of cash. A broke bank needs new [[bank-capital|capital]], and a loan only delays the problem. In a panic it is hard to tell them apart, and a bank that stays short of cash for too long can end up broke.",
+      "wikipedia": "Liquidity_crisis"
+    },
+    "lender-of-last-resort": {
+      "name": "lender of last resort",
+      "short": "Whoever lends to banks when nobody else will. It is usually the [[central-bank]].",
+      "more": "Knowing it is there can be enough to calm a [[bank-run]]. It can save a bank that is [[cash-or-broke|short of cash]], but not one that has really lost the money.",
+      "wikipedia": "Lender_of_last_resort"
+    },
+    "moral-hazard": {
+      "name": "moral hazard",
+      "short": "When people take more risks because someone else will pay if things go wrong.",
+      "more": "Banks that expect to be rescued may lend more carelessly. This is one reason why rescues and guarantees often come with strict rules.",
+      "note": "In the game, rescues and guarantees don’t have this cost.",
+      "wikipedia": "Moral_hazard"
+    },
+    "gold-standard": {
+      "name": "gold standard",
+      "short": "A system where a country’s money can be exchanged for a fixed amount of gold.",
+      "more": "The [[central-bank]] then has to protect its gold, sometimes by raising the [[interest-rate]] in the middle of a crisis. In the 1930s, this helped spread and deepen the Great Depression.",
+      "note": "The game doesn’t include gold.",
+      "wikipedia": "Gold_standard"
+    }
+  },
+  "links": {
+    "interest-rate>gdp-growth": "When borrowing gets more expensive, people and companies spend less, about a year later.",
+    "gdp-growth>unemployment": "When the economy grows faster than usual, companies hire, about six months later.",
+    "recession>unemployment": "Companies sell less and cut jobs, about six months later.",
+    "unemployment>inflation": "When many people are out of work, wages and prices rise more slowly. When nearly everyone has a job, they rise faster.",
+    "inflation>expectations": "After a while, people come to expect the inflation they see around them. The less they trust the central bank, the stronger this is.",
+    "expectations>inflation": "People who expect higher prices ask for higher wages and charge more themselves.",
+    "interest-rate>real-interest-rate": "If people expect the same inflation as before, a higher rate is a higher real cost.",
+    "expectations>real-interest-rate": "The more inflation people expect, the less a given rate really costs.",
+    "real-interest-rate>gdp-growth": "This is the cost that really counts when people decide whether to borrow and spend.",
+    "supply-shock>inflation": "Costs jump, and companies pass them on in their prices.",
+    "supply-shock>gdp-growth": "People pay more for what became expensive, and have less left for everything else.",
+    "inflation>credibility": "The longer inflation stays away from its target, the less people trust the central bank.",
+    "credibility>expectations": "People who trust the target keep expecting it, even after a jump in prices.",
+    "stimulus>gdp-growth": "More money gets spent, so companies sell and produce more.",
+    "stimulus>budget-deficit": "The government spends more or collects less. Part of the cost comes back through taxes as the economy recovers.",
+    "recession>budget-deficit": "People earn less, so they pay less tax.",
+    "budget-deficit>public-debt": "Each year’s deficit is borrowed, and added to the debt.",
+    "public-debt>budget-deficit": "The government pays interest on its debt every year, and more when rates are high.",
+    "inflation>public-debt": "Prices and incomes rise but the amount owed doesn’t, so the debt shrinks compared with the economy.",
+    "interest-rate>yield": "Savers can earn more elsewhere, so they want more from bonds too. Yields move less than the rate itself, because savers expect it to return to normal.",
+    "expectations>yield": "Savers who expect more inflation want a higher return to make up for it.",
+    "yield>bond": "When new bonds pay more, the price of old ones falls.",
+    "recession>deflation": "When people spend less, companies raise their prices more slowly, or even cut them.",
+    "deflation>private-debt": "Incomes fall but the amount owed doesn’t, so debts weigh more.",
+    "real-interest-rate>collateral": "When borrowing really costs more, buyers can pay less for a house, so homes lose value.",
+    "collateral>private-debt": "When homes are worth more, banks lend more against them.",
+    "private-debt>gdp-growth": "While debt is growing, part of the borrowed money gets spent. When people have to pay it down, spending falls.",
+    "private-debt>bank-capital": "When people owe more than their homes are worth, some loans are never repaid, and banks take the loss.",
+    "bank-capital>gdp-growth": "Banks with enough capital lend at normal rates. When it runs low, loans get expensive and people spend less.",
+    "bank-capital>bank-run": "People are less likely to rush to a bank that can absorb its losses.",
+    "bank-run>bank-capital": "To find cash quickly, banks sell what they own too cheaply, and lose money.",
+    "bank-run>recession": "Banks that run out of cash stop lending, so people spend less and jobs are lost.",
+    "lender-of-last-resort>bank-run": "Once banks have the cash to pay everyone who asks, people stop rushing."
+  }
+}
