@@ -46,7 +46,7 @@
     "situation": "A building boom is starting, and it will last. Everyone is hiring, and people spend more than the town can produce. Prices now move too, so watch [[inflation]].",
     "rounds": {
       "main": {
-        "goal": "Bring inflation below 2.5% by the end of year 12, and keep [[unemployment]] below 6% along the way.",
+        "goal": "Keep [[inflation]] from running away: finish below 2.5% after 12 years. Keep [[unemployment]] below 6% along the way.",
         "predict": [
           {
             "question": "Suppose you cut the rate to 1% to create even more jobs, and leave it there. What does inflation do?",
@@ -59,8 +59,9 @@
             "why": "When companies can’t find workers, they raise wages and then prices. People start to expect higher prices, so the next raises are bigger still."
           }
         ],
-        "won": "You cooled the town early and gently. Unemployment went back to normal, and inflation went back to about 2%.",
-        "lost": "If inflation ended too high, the rate was too low for too long. If unemployment went too high, the rate was too high. Here, somewhere around 7% is enough."
+        "won": "You cooled the town without breaking it. People kept their jobs, and inflation stayed under control.",
+        "lost": "If inflation ended too high, the rate was too low for too long. The longer you wait, the more people expect rising prices, and the more jobs it costs to stop them. If unemployment went too high, the rate was too high.",
+        "hint": "Try a rate of about 7% in the first few years."
       }
     },
     "why": "Extra [[spending]] creates jobs at first, but the town can only produce so much. After that, more spending mostly means higher prices. The bargain does not last either: once people get used to rising prices, keeping unemployment that low takes more inflation every year. Most economists agree that this trade works for a while and not forever.",
@@ -84,7 +85,7 @@
   },
   "is-5-high": {
     "title": "Is 5% high?",
-    "situation": "Two towns both have a rate of 5%. In Calmwater, people expect prices to rise by 2% a year. In Restless, they expect 8%.",
+    "situation": "Two towns both have a rate of 5%. In Calmwater, people expect prices to rise by 2% a year, and in Restless by 8%. What a loan really costs is the rate minus that rise: the [[real-interest-rate]].",
     "rounds": {
       "calm": {
         "name": "Calmwater",
@@ -106,7 +107,7 @@
       "restless": {
         "name": "Restless",
         "situation": "People here expect inflation of 8%. The rate starts at the same 5%, and now you can change it.",
-        "goal": "Bring [[inflation]] below 7% by the end of year 4.",
+        "goal": "Bring [[inflation]] below 7% by the end of year 4, and keep [[unemployment]] below 7.5% on the way.",
         "predict": [
           {
             "question": "In Restless, people expect prices to rise by 8% a year. What does the same 5% rate do?",
@@ -120,7 +121,8 @@
           }
         ],
         "won": "You set the rate well above the inflation people expected, so borrowing had a real cost again.",
-        "lost": "Compare your rate with the inflation people expect. As long as the rate is lower, borrowing pays, and people keep buying. Here it takes about 11% or 12%, set early."
+        "lost": "Compare your rate with the inflation people expect. As long as the rate is lower, borrowing pays, and people keep buying. If unemployment went too high, the rate was too far above it, or stayed there too long.",
+        "hint": "Set the rate to about 12% before you press play."
       }
     },
     "why": "What matters is the [[real-interest-rate]]: the rate minus the inflation people expect. The same 5% was strict in one town and generous in the other. So a rate is never high or low by itself. This is also why a central bank has to raise its rate by more than inflation rises. If it raises by less, borrowing gets cheaper in real terms, even though the number on the news goes up.",

@@ -18,3 +18,4 @@ The design is in https://claude.ai/artifact/2nFxnu3J4Yo1ducxxYBXi8
 
 `levels.ts` came first and stays as the test of the lessons themselves, with `--shake`. The game doesn't load it.
 Keep a level's `situation` to 3 short sentences. Everything else belongs in `why`, `real` and `leftOut`, which are shown at the end.
+A round may have a `hint` with the number that works. It is meant for the second miss, because the first should make the player think.

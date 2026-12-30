@@ -46,7 +46,7 @@
     "situation": "Un boom de la construction commence, et il va durer. Tout le monde embauche, et les gens dépensent plus que ce que la ville peut produire. Les prix bougent maintenant aussi, donc surveillez l’[[inflation]].",
     "rounds": {
       "main": {
-        "goal": "Ramenez l’inflation sous 2,5 % à la fin de l’année 12, en gardant le [[unemployment]] sous 6 % en chemin.",
+        "goal": "Empêchez l’[[inflation]] de s’emballer : terminez sous 2,5 % après 12 ans. Gardez le [[unemployment]] sous 6 % en chemin.",
         "predict": [
           {
             "question": "Imaginez que vous baissez le taux à 1 % pour créer encore plus d’emplois, et que vous le laissez là. Que fait l’inflation ?",
@@ -59,8 +59,9 @@
             "why": "Quand les entreprises ne trouvent plus de salariés, elles augmentent les salaires, puis les prix. Les gens s’attendent alors à des prix plus élevés, donc les augmentations suivantes sont encore plus fortes."
           }
         ],
-        "won": "Vous avez refroidi la ville tôt et en douceur. Le chômage est revenu à la normale, et l’inflation à environ 2 %.",
-        "lost": "Si l’inflation a fini trop haut, le taux est resté trop bas trop longtemps. Si le chômage est monté trop haut, le taux était trop élevé. Ici, environ 7 % suffisent."
+        "won": "Vous avez refroidi la ville sans la casser. Les gens ont gardé leur emploi, et l’inflation est restée maîtrisée.",
+        "lost": "Si l’inflation a fini trop haut, le taux est resté trop bas trop longtemps. Plus vous attendez, plus les gens s’attendent à voir les prix monter, et plus il faut d’emplois perdus pour les arrêter. Si le chômage est monté trop haut, le taux était trop élevé.",
+        "hint": "Essayez un taux d’environ 7 % dès les premières années."
       }
     },
     "why": "Des [[spending]] supplémentaires créent d’abord des emplois, mais la ville ne peut pas produire sans limite. Au-delà, dépenser plus fait surtout monter les prix. Et l’échange ne dure pas : une fois que les gens s’habituent à la hausse des prix, il faut chaque année plus d’inflation pour garder un chômage aussi bas. La plupart des économistes pensent que cet échange marche un temps, mais pas pour toujours.",
@@ -84,7 +85,7 @@
   },
   "is-5-high": {
     "title": "5 %, c’est haut ?",
-    "situation": "Deux villes ont toutes les deux un taux de 5 %. À Eaucalme, les gens s’attendent à ce que les prix montent de 2 % par an. À Montefièvre, ils s’attendent à 8 %.",
+    "situation": "Deux villes ont toutes les deux un taux de 5 %. À Eaucalme, les gens s’attendent à ce que les prix montent de 2 % par an, et à Montefièvre de 8 %. Ce qu’un emprunt coûte vraiment, c’est le taux moins cette hausse : le [[real-interest-rate]].",
     "rounds": {
       "calm": {
         "name": "Eaucalme",
@@ -106,7 +107,7 @@
       "restless": {
         "name": "Montefièvre",
         "situation": "Ici, les gens s’attendent à une inflation de 8 %. Le taux part du même niveau, 5 %, et cette fois vous pouvez le changer.",
-        "goal": "Ramenez l’[[inflation]] sous 7 % à la fin de l’année 4.",
+        "goal": "Ramenez l’[[inflation]] sous 7 % à la fin de l’année 4, en gardant le [[unemployment]] sous 7,5 % en chemin.",
         "predict": [
           {
             "question": "À Montefièvre, les gens s’attendent à ce que les prix montent de 8 % par an. Quel est l’effet du même taux de 5 % ?",
@@ -120,7 +121,8 @@
           }
         ],
         "won": "Vous avez fixé un taux nettement supérieur à l’inflation attendue, donc emprunter a de nouveau eu un vrai coût.",
-        "lost": "Comparez votre taux à l’inflation que les gens attendent. Tant que le taux est plus bas, on gagne à emprunter, et les gens continuent d’acheter. Ici, il faut environ 11 % ou 12 %, et tôt."
+        "lost": "Comparez votre taux à l’inflation que les gens attendent. Tant que le taux est plus bas, on gagne à emprunter, et les gens continuent d’acheter. Si le chômage est monté trop haut, le taux était trop au-dessus d’elle, ou l’est resté trop longtemps.",
+        "hint": "Mettez le taux à environ 12 % avant de lancer la partie."
       }
     },
     "why": "Ce qui compte, c’est le [[real-interest-rate]] : le taux moins l’inflation à laquelle les gens s’attendent. Le même taux de 5 % était sévère dans une ville et généreux dans l’autre. Un taux n’est donc jamais haut ou bas en soi. C’est aussi pourquoi une banque centrale doit monter son taux de plus que la hausse de l’inflation. Si elle le monte de moins, emprunter devient en réalité moins cher, même si le chiffre annoncé augmente.",

@@ -87,7 +87,7 @@ export const levels: PlayLevel[] = [
   { id: "is-5-high", act: 1, rounds: [
     { id: "calm", level: expecting(2), playFrom: 0, rate: "hold", startRate: 5, levers: [], gauges: ["unemployment", "inflation", "expectedInflation", "realRate"], shocks: [], news: [], goals: [], compare: [] },
     { id: "restless", level: expecting(8), playFrom: 0, rate: "hold", startRate: 5, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation", "realRate"], shocks: [], news: [],
-      goals: [goal("inflation", "end", 4, 4, { below: 7 })],
+      goals: [goal("inflation", "end", 4, 4, { below: 7 }), goal("unemployment", "max", 0, 4, { below: 7.5 })],
       compare: [{ id: "five", level: played(expecting(8), [[0, 5]]) }, { id: "twelve", level: played(expecting(8), [[0, 12]]) }] }] },
 
   { id: "bad-harvest", act: 2, rounds: [{ id: "main", level: badHarvest, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],

@@ -22,7 +22,7 @@ const late = (l: Level, t: number, cash: number, rescue: number) => played(l, nu
 const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
   "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [1, 0], [3, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
   "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]])] },
-  "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]])] },
+  "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]]), played(round("is-5-high/restless").level, [[0, 15]])] },
   "bad-harvest": { win: ["wait"], miss: ["fight", played(round("bad-harvest").level, [[0, 4], [1, 0]])] },
   promise: { win: ["act"], miss: ["wait", played(round("promise").level, [[0, 4], [1, 1]])] },
   seventies: { win: ["history", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1982.5, 8], [1985, 5]])], miss: ["timid", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1981, 8]])] },
