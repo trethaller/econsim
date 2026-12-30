@@ -100,7 +100,7 @@ Peaks I measured in the engine: rate left at 4%, 6.8%. To 0% at month 6, 5.3%. A
 ## Open
 
 - **Look:** Atlas, Synth, Tabletop or Brass. Tom hasn't chosen. Keep colours, fonts, plate, rim and ground swappable: `LOOKS`, `plate()`, `rim()` and `ground()` in `pictures/draw.js`. Build with Atlas until then.
-- **2008 goal:** jobless peak under 6.7%, agreed. A second condition, inflation below 4%, still has to be put to Tom.
+- **2008 goal:** jobless peak under 6.7%, and inflation below 4%. The second condition is provisional: Tom has been asked and hasn't answered.
 - **Guarantee:** draw emergency cash and the savings guarantee as two switches. The pictures show one.
 - **2008 length:** run to at least 2016, so an early rate cut shows its cost.
 
