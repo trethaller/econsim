@@ -31,6 +31,7 @@ export function boardLinks(shown: Set<string>, shocks: Shock[], c: Config, level
   add("inflation", "spending", "pipe", (s) => (s.expectedInflation - e.inflationTarget) / 6, { when: !real && levelNumber >= 3 });
   add("spending", "unemployment", "pipe", (s) => -s.output / 5);
   add("spending", "gdp-growth", "rod", (s) => (s.gdpGrowth - k.growth) / 5);
+  add("spending", "gdp", "rod", (s) => s.output / 5);
   add("unemployment", "inflation", "rod", (s) => s.inflationFrom.overheating / 2.5, { when: c.parts.inflation });
   add("inflation", "expectations", "pipe", (s) => ((1 - s.trust) * (s.inflation - s.expectedInflation)) / 3);
   add("expectations", "inflation", "rod", (s) => (s.expectedInflation - e.inflationTarget) / 6);
@@ -72,6 +73,9 @@ export function boardLinks(shown: Set<string>, shocks: Shock[], c: Config, level
   add("cash-shortage", "bank-capital", "pipe", (s) => -s.cashShort * 2.5);
   add("cash-shortage", "spending", "pipe", (s) => s.spendingFrom.panic / 3);
 
+  // An event may share its name with a component, like "savers", but not its links.
+  const events = new Set(shocks.map((h) => h.id));
+  for (const l of all.splice(0)) if (!events.has(l.from) && !events.has(l.to)) all.push(l);
   for (const h of shocks) {
     if (h.input === "demand") add(h.id, "spending", "coins", (s) => s.x.demand / 5, { coins: (s) => s.x.demand });
     if (h.input === "supply") {

@@ -13,7 +13,7 @@
   import Rich from "./Rich.svelte";
 
   let { session: s, text, names }: { session: Session; text: LevelText; names: (id: string) => string } = $props();
-  const p = $derived(s.byId[s.selected] ?? s.parts[0]), snap = $derived(s.snap), e = $derived(entry(p.id)), v = $derived(p.value(snap)), off = $derived((v - p.normal) / p.swing);
+  const p = $derived(s.byId[s.selected] ?? s.parts[0]), snap = $derived(s.snap), e = $derived(s.round.shocks.some((x) => x.id === s.selected) ? undefined : entry(p.id)), v = $derived(p.value(snap)), off = $derived((v - p.normal) / p.swing);
   const strength = (l: Link) => Math.abs(l.push(snap));
   const by = $derived(s.links.filter((l) => l.to === p.id).sort((a, b) => strength(b) - strength(a))), to = $derived(s.links.filter((l) => l.from === p.id && l.to !== p.id));
   const why = (l: Link) => text.shocks[l.from]?.link ?? linkText(l.from, l.to);
@@ -35,7 +35,7 @@
     <div><dt>{t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
     {#if p.kind !== "switch"}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
     {#if p.aim}<div><dt>{t("heading")}</dt><dd>{show(p.aim(snap))}</dd></div>{/if}
-    {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)} <span class="bars">{#each Array(4) as _, i}<i class:on={i < p.reacts!}></i>{/each}</span></dd></div>
+    {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)}</dd></div>
     {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>
     {:else}<div><dt>{t("cause")}</dt><dd>{t("outside")}</dd></div>{/if}
   </dl>
@@ -60,14 +60,13 @@
 </aside>
 
 <style>
-  aside { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 16px; background: var(--panel); border-left: 1.5px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  aside { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 30px; mask-image: linear-gradient(#000 calc(100% - 30px), #0000); background: var(--panel); border-left: 1.5px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   header { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; } header svg { width: 29px; flex: none; } h2 { font-size: 22px; }
-  .q { position: relative; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--dim); border-radius: 50%; font: 700 14px/1 var(--title); }
+  .q { position: relative; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--dim); border-radius: 50%; font: 700 14px/1 var(--title); }
   .q::after { content: ""; position: absolute; inset: -13px; }
-  .q.small { width: 18px; height: 18px; font-size: 13px; }
+  .q.small { width: 23px; height: 23px; font-size: 14px; }
   dl { margin: 0; font: 500 16px/1.55 var(--title); } dl div { display: flex; justify-content: space-between; gap: 10px; } dt { color: var(--dim); } dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .u { color: var(--up); } .d { color: var(--down); }
-  .bars { display: inline-flex; gap: 3px; margin-left: 4px; } .bars i { width: 10px; height: 10px; border-radius: 2px; background: var(--line); } .bars .on { background: var(--ink); }
   .notes { margin: 8px 0 2px; padding: 9px 11px; background: var(--bg); border-radius: var(--radius); font-size: 14.5px; line-height: 1.35; color: var(--dim); } .notes p + p { margin-top: 5px; } .notes .btn { width: 100%; margin-top: 7px; font-size: 15px; }
   h3 { font-size: 16px; margin: 11px 0 6px; padding-top: 9px; border-top: 1.5px solid var(--line); }
   .row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; } .row small { color: var(--dim); font: 600 13px/1 var(--title); }

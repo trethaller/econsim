@@ -2,7 +2,7 @@
   // Something the player decides: a pale, raised plate with a knob or a switch.
   import type { Session } from "../lib/session.svelte.ts";
   import { num, pct, t } from "../lib/i18n.svelte.ts";
-  import { fromDial } from "../lib/parts.ts";
+  import { fromDial, toDial } from "../lib/parts.ts";
   import Icon from "../ui/Icon.svelte";
   import Instrument from "./Instrument.svelte";
   import { valueText } from "./geometry.ts";
@@ -13,13 +13,16 @@
   const text = $derived(spent ? t("used") : p.kind === "switch" ? t(v ? "on" : "off") + (v && p.lever === "rescue" ? ` ${pct(lim?.value ?? 0, 0, true)}` : "") : valueText(p, s.snap));
   const put = (x: number) => s.set(p.lever!, Math.max(limits[0], Math.min(limits[1], x)));
   /** Goes to the next whole step, so one press always lands on a round number. */
-  const nudge = (d: 1 | -1, size = p.lever === "rate" ? 0.5 : step) => { s.selected = p.id; put((d > 0 ? Math.floor(v / size + 1e-6) + 1 : Math.ceil(v / size - 1e-6) - 1) * size); };
-  const flip = () => { s.selected = p.id; s.set(p.lever!, v ? 0 : lim?.value ?? 1); };
+  const nudge = (d: 1 | -1, size = p.lever === "rate" ? 0.5 : step) => { put((d > 0 ? Math.floor(v / size + 1e-6) + 1 : Math.ceil(v / size - 1e-6) - 1) * size); };
+  const flip = () => { s.set(p.lever!, v ? 0 : lim?.value ?? 1); };
   let turning = $state(false);
   function turn(e: PointerEvent) {
     const r = (e.currentTarget as Element).getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2;
     if (Math.hypot(x, y) < r.width * 0.12) return;
-    put(Math.round(fromDial(p, Math.max(-1, Math.min(1, (Math.atan2(x, -y) * 180) / Math.PI / 120))) / step) * step);
+    // The knob stops at both ends: past the bottom it stays at the end it came from.
+    const to = (Math.atan2(x, -y) * 180) / Math.PI, from = toDial(p, v) * 120;
+    if (Math.abs(to) > 150 || Math.abs(to - from) > 200) { if (Math.abs(from) > 60) put(from > 0 ? limits[1] : limits[0]); return; }
+    put(Math.round(fromDial(p, Math.max(-1, Math.min(1, to / 120))) / step) * step);
   }
   function key(e: KeyboardEvent) { const d = ({ ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 } as const)[e.key as "ArrowUp"]; if (d) { e.preventDefault(); nudge(d, step); } }
   const dial = $derived(box.big ? Math.min(150, box.h / box.k - 124) : 66);
@@ -32,7 +35,7 @@
   {:else}
     {#snippet knob()}
       <div class="knob" class:turning style="width:{dial}px;height:{dial}px" role="slider" tabindex={locked ? -1 : 0} aria-label={name} aria-valuemin={limits[0]} aria-valuemax={limits[1]} aria-valuenow={v} aria-valuetext={text}
-        onpointerdown={(e) => { if (locked) return; s.selected = box.id; turning = true; e.currentTarget.setPointerCapture(e.pointerId); }} onpointermove={(e) => turning && turn(e)} onpointerup={(e) => { if (turning) turn(e); turning = false; }} onpointercancel={() => (turning = false)} onkeydown={key}><Instrument part={p} snap={s.snap} /></div>
+        onpointerdown={(e) => { if (locked) return; turning = true; e.currentTarget.setPointerCapture(e.pointerId); }} onpointermove={(e) => turning && turn(e)} onpointerup={(e) => { if (turning) turn(e); turning = false; }} onpointercancel={() => (turning = false)} onkeydown={key}><Instrument part={p} snap={s.snap} /></div>
     {/snippet}
     {#snippet button(d: 1 | -1)}<button class="step" disabled={locked || (d < 0 ? v <= limits[0] : v >= limits[1])} aria-label="{name}: {t(d < 0 ? 'lower' : 'higher')}" onclick={() => nudge(d)}>{d < 0 ? "\u2212" : "+"}</button>{/snippet}
     {#if box.big}

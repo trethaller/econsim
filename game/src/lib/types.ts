@@ -10,7 +10,7 @@ export type Metric = Extract<Any,
   | "rate" | "output" | "unemployment" | "inflation" | "expectedInflation" | "realRate" | "borrowingRate" | "housePrice" | "debt" | "cushion" | "cashShort"
   | "fear" | "trust" | "bondYield" | "bondPrice" | "deficit" | "publicDebt" | "gdp" | "gdpGrowth">;
 export interface Question { question: string; options: string[]; answer: number; why: string }
-export interface RoundText { name?: string; situation?: string; goal: string; predict: Question[]; won?: string; lost?: string }
+export interface RoundText { name?: string; situation?: string; goal: string; predict: Question[]; won?: string; lost?: string; /** How to win, in plain numbers. Shown from the second miss on. */ hint?: string }
 /** The words of one level, in one language. */
 export interface LevelText {
   title: string; situation: string; why: string; leftOut?: string; real?: string;

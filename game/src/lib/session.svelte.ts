@@ -1,7 +1,7 @@
 // One attempt at one round: runs the engine a month at a time, and lets the player look back or start again from any month.
 import { bondPrice, readings, Simulation } from "../../../engine/src/index.ts";
 import type { Level } from "../../../engine/src/index.ts";
-import { leverPart, metricPart, shockPart } from "./parts.ts";
+import { CONCEPT, leverPart, metricPart, shockPart } from "./parts.ts";
 import type { Part, Snap } from "./parts.ts";
 import { boardLinks, LOOPS } from "./links.ts";
 import type { Controls, Goal, Limit, LeverKey, Metric, Round } from "./types.ts";
@@ -19,12 +19,18 @@ export class Runner {
   since: Partial<Record<LeverKey, number>> = {};
   /** Levers that ran for their time, or were switched off again. They work once. */
   used: LeverKey[] = [];
-  private coupon: number;
+  /** Total production in the last months, to measure growth over a quarter as statistics offices do. Otherwise growth would jump the moment a lever moves. */
+  readonly made: number[];
+  /** What the bond on the board pays, fixed when the level starts. */
+  readonly coupon: number;
   private limits: Limits;
 
-  constructor(level: Level, start: Partial<Controls> = {}, limits: Limits = {}, public actions: Action[] = []) {
+  constructor(level: Level, start: Partial<Controls> = {}, limits: Limits = {}, public actions: Action[] = [], before?: Runner) {
     this.sim = new Simulation(level);
-    this.coupon = readings(this.sim.state, this.sim.inputs(), this.sim.config).bondYield;
+    const r = readings(this.sim.state, this.sim.inputs(), this.sim.config);
+    this.coupon = before?.coupon ?? r.bondYield;
+    this.made = before ? before.made.slice(-4, -1).map((v) => (v / before.made.at(-1)!) * r.gdp) : [3, 2, 1].map((n) => r.gdp / (1 + this.sim.config.shared.growth / 100) ** (n / 12));
+    this.made.push(r.gdp);
     this.controls = { ...IDLE, ...start };
     this.limits = limits;
     this.apply();
@@ -48,11 +54,12 @@ export class Runner {
   snap(): Snap {
     const p = this.sim.policy(), s = { ...this.sim.state, rate: typeof p === "number" ? Math.max(this.sim.config.shared.rateFloor, p) : this.sim.state.rate };
     const x = this.sim.inputs(), r = readings(s, x, this.sim.config);
-    return { ...s, ...r, x, year: this.sim.year, bondPrice: bondPrice(this.coupon, r.bondYield), controls: this.controls, used: this.used };
+    return { ...s, ...r, gdpGrowth: ((r.gdp / this.made.at(-4)!) ** 4 - 1) * 100, x, year: this.sim.year, bondPrice: bondPrice(this.coupon, r.bondYield), controls: this.controls, used: this.used };
   }
   step() {
     this.sim.advance(1 / 12);
     this.month++;
+    this.made.push(readings(this.sim.state, this.sim.inputs(), this.sim.config).gdp);
     this.apply();
     this.snaps.push(this.snap());
   }
@@ -71,7 +78,7 @@ export function forecast(r: Runner, months: number, limits: Limits): Snap[] {
   if (months < 1) return [];
   const events = (l.events ?? []).filter((e) => e.from <= now + 1e-9 && now < e.to).map((e) => ({ ...e, from: now - 1, to: now + years + 1 }));
   const policy = (l.policy ?? []).filter((p) => p.from <= now + 1e-9).slice(-1);
-  const f = new Runner({ ...l, startYear: now, years, start: { ...r.sim.state }, events, policy }, r.controls, limits);
+  const f = new Runner({ ...l, startYear: now, years, start: { ...r.sim.state }, events, policy }, r.controls, limits, [], r);
   for (const [k, m] of Object.entries(r.since) as [LeverKey, number][]) f.since[k] = m - r.month;
   f.used = r.used;
   return f.runTo(months).snaps;
@@ -104,7 +111,10 @@ export class Session {
 
   private runner: Runner;
   snaps = $state.raw<Snap[]>([]);
+  /** The next three years if nothing changes, for the chart. */
   future = $state.raw<Snap[]>([]);
+  /** The same, up to the end of the level, to judge the goals. */
+  private outlook: Snap[] = [];
   actions = $state.raw<Action[]>([]);
   previous = $state.raw<Snap[] | null>(null);
   /** The month the board shows. */
@@ -116,6 +126,9 @@ export class Session {
   selected = $state("");
   news = $state<string | null>(null);
   done = $state(false);
+  /** A goal that was just lost for good. Time stops once, so the player can go back. */
+  missed = $state.raw<Goal | null>(null);
+  private warned = false;
   private seen = new Set<string>();
   private clock = 0;
   private frame = 0;
@@ -134,7 +147,8 @@ export class Session {
     this.parts = [
       ...gauges.map((m) => metricPart(m, c, first)),
       ...round.levers.filter((l) => l !== "rate").map((l) => leverPart(l as Exclude<LeverKey, "rate">, round.leverLimits?.[l])),
-      ...round.shocks.map((s) => shockPart(s.id, s.input, s.icon)),
+      // An event that acts on nothing this board shows would only be a loose card.
+      ...round.shocks.filter((h) => boardLinks(new Set([...gauges.map((m) => CONCEPT[m]), h.id]), round.shocks, c, levelNumber).some((l) => l.from === h.id)).map((s) => shockPart(s.id, s.input, s.icon)),
     ].map((p) => (p.metric === "rate" && !round.levers.includes("rate") ? { ...p, lever: undefined } : p));
     this.byId = Object.fromEntries(this.parts.map((p) => [p.id, p]));
     const ids = new Set(Object.keys(this.byId));
@@ -154,8 +168,9 @@ export class Session {
     return new Runner(level, { rate: rate === "hold" ? startRate ?? 4 : null }, this.goalLimits, actions);
   }
   private publish() {
+    this.outlook = this.done ? [] : forecast(this.runner, this.total - this.runner.month, this.goalLimits);
     this.snaps = [...this.runner.snaps];
-    this.future = this.done ? [] : forecast(this.runner, Math.min(this.total - this.runner.month, 36), this.goalLimits);
+    this.future = this.outlook.slice(0, 37);
   }
   monthOf(year: number) { return Math.round((year - this.round.level.startYear) * 12); }
   get now() { return this.snaps.length - 1; }
@@ -164,12 +179,14 @@ export class Session {
   get snap(): Snap { const s = this.shownSnaps; return s[Math.min(this.view, s.length - 1)]; }
   partOf = (m: string): Part => this.parts.find((p) => p.metric === m) ?? metricPart(m as Metric, this.runner.sim.config, this.runner.snaps[0]);
   get goals() {
-    const past = this.snaps.slice(this.playMonth), ahead = this.now + this.future.length - 1 >= this.total;
+    const past = this.snaps.slice(this.playMonth), all = this.outlook.length ? [...past, ...this.outlook] : past, near = this.now + this.future.length - 1 >= this.total;
     return this.round.goals.map((g) => {
       const now = judge(g, past, this.partOf, this.done);
-      // Would it be missed if nothing changed? The end only counts once the forecast reaches it.
-      const later = this.future.length && (g.stat === "end" ? ahead : true) ? judge(g, [...past, ...this.future], this.partOf, ahead).state : now.state;
-      return { goal: g, ...now, risk: now.state === "open" && later === "failed" };
+      // Would it be missed if nothing changed?
+      const later = judge(g, all, this.partOf, true).state;
+      // On its way, but not there yet.
+      const here = this.partOf(g.metric).value(this.snap), out = !(g.below === undefined || here < g.below) || !(g.above === undefined || here > g.above);
+      return { goal: g, ...now, near, risk: now.state === "open" && later === "failed", away: now.state === "open" && out };
     });
   }
   /** Rounds without goals are only there to watch. */
@@ -188,6 +205,8 @@ export class Session {
       this.runner = this.fresh(this.actions).runTo(month);
       for (const n of this.round.news ?? []) if (this.monthOf(n.at) > month) this.seen.delete(n.id);
       this.done = false;
+      this.warned = false;
+      this.missed = null;
       this.view = month;
       this.playing = false;
     }
@@ -203,7 +222,7 @@ export class Session {
   toggle() { this.playing ? this.pause() : this.play(); }
   play() {
     if (this.done && this.view >= this.total) this.view = this.playMonth;
-    this.news = null;
+    this.news = this.missed = null;
     this.playing = true;
     cancelAnimationFrame(this.frame);
     let last = performance.now();
@@ -231,11 +250,17 @@ export class Session {
     this.view = this.runner.month;
     const n = (this.round.news ?? []).find((n) => !this.seen.has(n.id) && this.monthOf(n.at) <= this.runner.month);
     if (n) { this.seen.add(n.id); this.news = n.id; this.pause(); }
+    if (!this.done && !this.warned) {
+      const lost = this.goals.find((g) => g.state === "failed");
+      if (lost) { this.warned = true; this.missed = lost.goal; this.pause(); }
+    }
     if (this.done) { this.pause(); this.onfinish(); }
   }
+  /** Far enough back for another choice to make a difference. */
+  goBack() { this.look(Math.max(this.playMonth, this.now - Math.max(24, this.total * 0.2))); }
   look(month: number) {
     this.pause();
-    this.news = null;
+    this.news = this.missed = null;
     this.view = Math.max(0, Math.min(this.now, Math.round(month)));
   }
   destroy() { this.pause(); }

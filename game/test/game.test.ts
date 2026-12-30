@@ -1,0 +1,77 @@
+import { describe, expect, test } from "vitest";
+import { levels } from "../../levels/play.ts";
+import en from "../src/i18n/en.json";
+import fr from "../src/i18n/fr.json";
+import { boxes, wires } from "../src/board/geometry.ts";
+import { i18n } from "../src/lib/i18n.svelte.ts";
+import { linkText } from "../src/lib/lexicon.ts";
+import { levelText } from "../src/lib/content.ts";
+import { judge, Runner, Session } from "../src/lib/session.svelte.ts";
+import type { Action } from "../src/lib/session.svelte.ts";
+import type { Controls, Round } from "../src/lib/types.ts";
+
+const rounds = levels.flatMap((l, i) => l.rounds.map((r) => ({ name: `${i + 1} ${l.id}/${r.id}`, l, r, n: i + 1 })));
+/** Plays a round with levers changed at given years, and says whether every goal is met. */
+function wins(r: Round, n: number, plan: [number, Partial<Controls>][]) {
+  const s = new Session(r, n), at = (y: number) => Math.round((y - r.level.startYear) * 12);
+  const actions: Action[] = plan.map(([y, set]) => ({ month: at(y), set }));
+  const snaps = new Runner(r.level, { rate: r.rate === "hold" ? r.startRate ?? 4 : null }, r.leverLimits ?? {}, actions).runTo(s.total).snaps.slice(s.playMonth);
+  return r.goals.every((g) => judge(g, snaps, s.partOf, true).state === "met");
+}
+
+/** One way to win each round that has goals. If a change to the engine or a level breaks one, look at the level again. */
+const PLANS: Record<string, [number, Partial<Controls>][]> = {
+  "slow-tap/main": [[0.75, { rate: 1 }], [2.5, { rate: 4 }]],
+  "too-hot/main": [[0.5, { rate: 7 }]],
+  "is-5-high/restless": [[0.5, { rate: 12 }]],
+  "bad-harvest/main": [],
+  "promise/main": [[0.75, { rate: 6 }]],
+  "seventies/main": [[1980, { rate: 13 }], [1984, { rate: 7 }]],
+  "surge/shortages": [[2021.5, { rate: 4 }]],
+  "surge/shoppers": [[2021.5, { rate: 4 }]],
+  "floor/main": [[0.5, { rate: 0 }], [0.75, { spending: 3 }], [4.5, { spending: 0, rate: 3 }]],
+  "bond-desk/calm": [[0.5, { rate: 0 }]],
+  "bond-desk/doubt": [[0.5, { rate: 7 }]],
+  "falling-prices/goods": [],
+  "falling-prices/spending": [[0.5, { spending: 5 }]],
+  "borrowed-houses/main": [[0, { spending: 3 }]],
+  "cushion/main": [[7, { rescue: 4 }]],
+  "queue/sound": [[0.33, { emergencyCash: 0.8 }]],
+  "queue/broke": [[0.4, { rescue: 4 }], [0.6, { emergencyCash: 0.8 }]],
+  "london-1866/main": [[1866.5, { emergencyCash: 0.8 }]],
+  "crisis-2008/main": [[2006, { guarantee: 0.9 }], [2006.25, { rescue: 2 }]],
+  "depression/main": [[1929.75, { rescue: 2, guarantee: 0.9 }], [1931, { spending: 3 }]],
+  "japan/admit": [[1992, { rescue: 3 }]],
+};
+const NOTHING_WINS = ["bad-harvest/main", "falling-prices/goods"];
+
+describe("levels", () => {
+  test.each(rounds.filter(({ r }) => r.goals.length))("$name can be won", ({ l, r, n }) => expect(wins(r, n, PLANS[`${l.id}/${r.id}`])).toBe(true));
+  test.each(rounds.filter(({ r }) => r.goals.length))("$name: doing nothing teaches something", ({ l, r, n }) => expect(wins(r, n, [])).toBe(NOTHING_WINS.includes(`${l.id}/${r.id}`)));
+});
+
+describe("words", () => {
+  test("both languages have the same interface texts", () => expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort()));
+  test.each(["en", "fr"] as const)("every link has a sentence in %s", (lang) => {
+    i18n.lang = lang;
+    const missing = rounds.flatMap(({ l, r, n }) => new Session(r, n).links.filter((k) => !(levelText(l.id).shocks[k.from]?.link ?? linkText(k.from, k.to))).map((k) => `${l.id}: ${k.from}>${k.to}`));
+    expect([...new Set(missing)]).toEqual([]);
+  });
+});
+
+describe("board", () => {
+  test.each([[1174, 554, 204], [936, 560, 188], [780, 466, 188]])("nothing hides anything at %i x %i", (W, H, column) => {
+    const bad: string[] = [];
+    for (const { name, r, n } of rounds) {
+      const s = new Session(r, n), all = boxes(s.parts, r.shocks, W, H, s.parts.some((p) => p.lever) ? column : 0).boxes;
+      all.forEach((a, i) => all.slice(i + 1).forEach((b) => { if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) bad.push(`${name}: ${a.id} overlaps ${b.id}`); }));
+      for (const w of wires(s.links, all)) for (const b of all) {
+        if (b.id === w.link.from || b.id === w.link.to) continue;
+        let under = 0;
+        for (let q = 0; q <= 1; q += 0.02) { const [x, y] = w.at(q); if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) under += 0.02 * w.len; }
+        if (under > 16) bad.push(`${name}: ${w.link.from}>${w.link.to} passes behind ${b.id} (${Math.round(under)} px)`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

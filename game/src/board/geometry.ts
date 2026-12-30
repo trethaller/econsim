@@ -9,7 +9,7 @@ export interface Box { id: string; part: Part; control: boolean; x: number; y: n
 type P = [number, number];
 export interface Wire { link: Link; curve: [P, P, P, P]; len: number; at: (t: number) => P }
 
-export const valueText = (p: Part, s: Snap) => (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && (p.value(s) * 10) % 1 ? 2 : p.digits, p.sign));
+export const valueText = (p: Part, s: Snap) => (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign));
 
 /** Heights of a control in the left column: a switch, a compact knob, and a large knob. */
 const SWITCH = 80, KNOB = 142, BIG = 216, HUGE = 274, TITLE = 30, GAP = 7;
@@ -37,7 +37,9 @@ const OUT: Record<Side, P> = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
 function sides(l: Link, a: Box, b: Box): [Side, Side] {
   const fixed = SIDES[`${l.from}>${l.to}`];
   if (a.control) { const inRow = a.y + a.h > b.y && a.y < b.y + b.h; return ["r", inRow || b.x - a.x - a.w > 40 ? "l" : a.y < b.y ? "t" : "b"]; }
-  if (fixed) return fixed;
+  // The panic links swap sides when the savers sit to the right of the banks.
+  const column = Math.abs(a.x - b.x) < a.w / 2;
+  if (fixed && !(l.to === "gdp-growth" && column) && !(l.from === "savers" && l.to === "bank-capital" && a.x > b.x) && !(l.from === "bank-capital" && l.to === "savers" && b.x > a.x)) return fixed;
   const right = b.x - (a.x + a.w), left = a.x - (b.x + b.w), down = b.y - (a.y + a.h), up = a.y - (b.y + b.h), sx: Side = right > left ? "r" : "l", sy: Side = down > up ? "b" : "t", dx = Math.max(right, left), dy = Math.max(down, up);
   const flip = { l: "r", r: "l", t: "b", b: "t" } as const;
   if (dx > 0 && dy > 0) return [sx, flip[sy]]; // round the corner
@@ -68,7 +70,7 @@ export function wires(links: Link[], all: Box[]): Wire[] {
   return links.map((link, i) => {
     let curve: Wire["curve"];
     if (link.from === link.to) {
-      const b = by[link.from], up = b.y > 46 * b.k, y = up ? b.y : b.y + b.h, s = up ? -1 : 1, x = b.x + b.w * (up ? 0.14 : 0.2), x1 = b.x + b.w * (up ? 0.44 : 0.5);
+      const b = by[link.from], up = b.y > 46 * b.k && b.id !== "house-prices" && !all.some((n) => b.id === "savers" && Math.abs(n.x - b.x) < b.w / 2 && n.y < b.y), y = up ? b.y : b.y + b.h, s = up ? -1 : 1, x = b.x + b.w * (up ? 0.14 : 0.2), x1 = b.x + b.w * (up ? 0.44 : 0.5);
       curve = [[x, y], [x - 4, y + s * 52 * b.k], [x1 + 4, y + s * 52 * b.k], [x1, y]];
     } else {
       const [s, e] = port[i], [a, b] = picked[i], u = OUT[a], v = OUT[b], same = a === b, flat = (u[0] !== 0) === (v[0] !== 0);
@@ -81,4 +83,24 @@ export function wires(links: Link[], all: Box[]): Wire[] {
     for (let n = 1; n <= 24; n++) { const p = at(n / 24); len += Math.hypot(p[0] - o[0], p[1] - o[1]); o = p; }
     return { link, curve, len, at };
   });
+}
+
+/** Finds a free place for each label: a tag may slide along its link, and a loop's name may move away from the middle of its loop. */
+export function labels(cards: Box[], tags: { id: string; text: string; at: (t: number) => P }[], loops: { id: string; text: string; x: number; y: number }[], W: number, H: number): Record<string, P> {
+  const taken = cards.map((b) => [b.x, b.y, b.x + b.w, b.y + b.h]), out: Record<string, P> = {};
+  const put = (id: string, text: string, tries: P[]) => {
+    const w = (text.length * 7.2 + 42) / 2, h = 16;
+    let best = tries[0], least = Infinity;
+    for (const [x0, y0] of tries) {
+      const x = Math.max(w + 4, Math.min(W - w - 4, x0)), y = Math.max(h + 4, Math.min(H - h - 4, y0));
+      const over = taken.reduce((a, r) => a + Math.max(0, Math.min(x + w, r[2]) - Math.max(x - w, r[0])) * Math.max(0, Math.min(y + h, r[3]) - Math.max(y - h, r[1])), 0);
+      if (over < least - 1) { least = over; best = [x, y]; }
+      if (!over) break;
+    }
+    out[id] = best;
+    taken.push([best[0] - w, best[1] - h, best[0] + w, best[1] + h]);
+  };
+  for (const t of tags) put(t.id, t.text, [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].map(t.at));
+  for (const l of loops) put(l.id, l.text, [0, 24, 48, 72, 96, 120].flatMap((d) => (d ? [0, 1, 2, 3, 4, 5, 6, 7].map((i): P => [l.x + Math.cos((i * Math.PI) / 4) * d, l.y + Math.sin((i * Math.PI) / 4) * d]) : [[l.x, l.y] as P])));
+  return out;
 }

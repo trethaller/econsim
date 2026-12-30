@@ -5,11 +5,12 @@
   import Card from "./Card.svelte";
   import Control from "./Control.svelte";
   import Key from "./Key.svelte";
-  import { boxes, wires as route } from "./geometry.ts";
+  import { boxes, labels, wires as route } from "./geometry.ts";
   import { flows, inks, links } from "./paint.ts";
   import type { Ink } from "./paint.ts";
 
-  let { session: s, names, column, pulse }: { session: Session; names: (id: string) => string; column: number; pulse: boolean } = $props();
+  let { session: s, names, column: wide, pulse }: { session: Session; names: (id: string) => string; column: number; pulse: boolean } = $props();
+  const column = $derived(s.parts.some((p) => p.lever) ? wide : 0);
   let W = $state(0), H = $state(0), el: HTMLDivElement, still: HTMLCanvasElement, moving: HTMLCanvasElement;
   const shocks = $derived(s.round.shocks), outside = $derived(new Set(shocks.map((x) => x.id)));
   const map = $derived(W && H ? boxes(s.parts, shocks, W, H, column) : { boxes: [], zoom: 1 }), nodes = $derived(map.boxes), first = $derived(nodes.find((n) => n.control));
@@ -19,8 +20,10 @@
   const focus = $derived(busy && !lit ? s.selected : "");
   const loops = $derived(s.loops.map((l) => {
     const at = l.parts.map((p) => nodes.find((n) => n.id === p)).filter((n) => !!n);
-    return { id: l.id, heat: l.heat(s.snap), x: at.reduce((a, n) => a + n.x + n.w / 2, 0) / at.length, y: at.reduce((a, n) => a + n.y + n.h / 2, 0) / at.length };
+    return { id: l.id, text: t(`loop.${l.id}`), x: at.reduce((a, n) => a + n.x + n.w / 2, 0) / at.length, y: at.reduce((a, n) => a + n.y + n.h / 2, 0) / at.length };
   }));
+  const heat = $derived(Object.fromEntries(s.loops.map((l) => [l.id, l.heat(s.snap)])));
+  const spots = $derived(labels(nodes, wires.filter((w) => w.link.change).map((w) => ({ id: w.link.from + ">" + w.link.to, text: t(`change.${w.link.change}`), at: w.at })), loops, W, H));
 
   const size = (cv: HTMLCanvasElement) => { const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; const g = cv.getContext("2d")!; g.setTransform(d, 0, 0, d, 0, 0); return g; };
   let ink: Ink | undefined;
@@ -39,9 +42,9 @@
 <div class="board" bind:this={el} bind:clientWidth={W} bind:clientHeight={H} onclick={() => (lit = true)} role="presentation">
   <canvas bind:this={still}></canvas><canvas bind:this={moving}></canvas>
   {#if first}<h2 style="left:{first.x}px;top:{first.y - 26 * map.zoom}px">{t("you-control")}</h2>{/if}
-  {#each loops as l (l.id)}<div class="loop" class:hot={l.heat > 0.25} style="left:{l.x}px;top:{l.y}px"><i style="animation-duration:{Math.max(1.2, 5 - l.heat * 4)}s"></i>{t(`loop.${l.id}`)}</div>{/each}
+  {#each loops as l (l.id)}<div class="loop" class:hot={heat[l.id] > 0.25} style="left:{spots[l.id][0]}px;top:{spots[l.id][1]}px"><i style="animation-duration:{heat[l.id] > 0.6 ? 1.6 : heat[l.id] > 0.25 ? 3 : 6}s"></i>{l.text}</div>{/each}
   {#each wires.filter((w) => w.link.change) as w (w.link.from + w.link.to)}
-    {@const [x, y] = w.at(0.5)}
+    {@const [x, y] = spots[w.link.from + ">" + w.link.to]}
     <div class="tag" class:faint={focus && focus !== w.link.from && focus !== w.link.to} style="left:{x}px;top:{y}px"><svg viewBox="0 0 18 12"><path d="M2 11A7 7 0 0 1 16 11M9 11L13 5" fill="none" stroke="currentColor" stroke-width="2" /></svg>{t(`change.${w.link.change}`)}</div>
   {/each}
   {#each nodes as n (n.id)}

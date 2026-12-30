@@ -12,22 +12,23 @@
   // How far prices have come since the player took over. Inflation is the speed, prices are the distance.
   const prices = $derived(b.id === "inflation" ? s.shownSnaps.slice(0, s.view + 1).reduce((a, x, i) => (i > s.playMonth ? a * (1 + x.inflation / 1200) : a), 100) : 0);
   /** Long names, more common in French, get smaller letters instead of being cut. */
-  const title = $derived.by(() => { const most = Math.min(20, at(16.5, 13.5)); return Math.min(most, (b.w - at(18, 15) - most * 1.7) / (name.length * 0.485)); });
+  const title = $derived.by(() => { const most = Math.min(20, at(16.5, 13.5)); return Math.max(name.length > 22 ? at(11.5, 11) : at(12.5, 11.5), Math.min(most, (b.w - at(18, 15) - most * 1.7) / (name.length * 0.485))); });
   const face = $derived(Math.min(b.h - at(29, 24) - 8, b.w * 0.43));
 </script>
 
 <button class="card" class:sel={s.selected === b.id} class:outside aria-pressed={s.selected === b.id} style="left:{b.x}px;top:{b.y}px;width:{b.w}px;height:{b.h}px" onclick={(e) => { e.stopPropagation(); s.selected = b.id; }}>
-  <span class="head" style="height:{at(29, 24)}px;font-size:{title}px"><Icon name={p.icon} size={at(18, 15)} />{name}</span>
+  <span class="head" style="height:{at(29, 24)}px;font-size:{title}px"><Icon name={p.icon} size={at(18, 15)} /><span class="name">{name}</span></span>
   <span class="body">
     <span class="face" style="width:{face}px;height:{face}px"><Instrument part={p} snap={s.snap} glide={s.playing ? s.glide : 0} /></span>
-    <span class="read"><b style="font-size:{at(text.length > 6 ? 21 : 24, 17)}px">{text}</b><small style="font-size:{Math.min(17, at(14.5, 12.5))}px">{outside ? t("outside") : b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.unit ? t(`unit.${p.unit}`) : ""}</small><Spark part={p} snaps={s.shownSnaps} view={s.view} /></span>
+    <span class="read"><b style="font-size:{at(text.length > 6 ? 21 : 24, 17)}px">{text}</b><small style="font-size:{Math.min(17, at(14.5, 12.5))}px">{outside ? t(b.w < 150 ? "outside-short" : "outside") : b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.unit ? t(`unit.${p.unit}`) : ""}</small><Spark part={p} snaps={s.shownSnaps} view={s.view} /></span>
   </span>
 </button>
 
 <style>
   .card { position: absolute; display: flex; flex-direction: column; overflow: hidden; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; font-family: var(--title); } .card:hover { border-color: var(--dim); }
   .outside { border: 1.5px dashed var(--tick); } .sel { border-color: var(--ink); border-style: solid; box-shadow: 0 0 0 2px var(--ink); }
-  .head { flex: none; display: flex; align-items: center; gap: 0.4em; padding: 0 0.5em; background: var(--card-head); font-weight: 600; line-height: 1; white-space: nowrap; overflow: hidden; } .sel .head { background: var(--ink); color: var(--key-ink); }
+  .head { flex: none; display: flex; align-items: center; gap: 0.4em; padding: 0 0.5em; background: var(--card-head); font-weight: 600; line-height: 0.98; overflow: hidden; } .sel .head { background: var(--ink); color: var(--key-ink); }
+  .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding-block: 1px; }
   .body { flex: 1; display: flex; align-items: center; gap: 3%; padding: 0 4% 0 2%; min-height: 0; } .face { flex: none; }
   .read { flex: 1; display: flex; flex-direction: column; gap: 1px; } b { line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; } small { font-weight: 500; line-height: 1.12; color: var(--dim); }
 </style>
