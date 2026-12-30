@@ -83,3 +83,42 @@ test("a player can take the rate and hand it back", () => {
   sim.playerRate = null; sim.advance(8);
   close(sim.state.output, 0, 0.5);
 });
+const run_ = (cushion: number, help: object, scare = 6) =>
+  run(small({ years: 6, parts: all, start: { cushion }, events: [{ from: 0.5, to: 0.6, scare }, { from: 0.75, to: 1.75, ...help }] }));
+const calm = (ps: Point[]) => at(ps, 5).fear < 0.05;
+test("a big enough scare breaks a bank that has lost nothing, a small one passes", () => {
+  assert.ok(calm(run_(4.9, {}, 2)));
+  const ps = run_(4.9, {});
+  assert.ok(at(ps, 0.6).weakness < 0.01 && at(ps, 0.6).cashShort > 0.3);
+  assert.ok(!calm(ps) && ps.at(-1)!.unemployment > 8);
+});
+test("a bank short of cash needs cash: lending stops the run, refilling the cushion does not", () => {
+  const lent = run_(4.9, { emergencyCash: 0.9 });
+  assert.ok(calm(lent) && top(lent, (p) => p.unemployment).unemployment < 5.5);
+  assert.ok(!calm(run_(4.9, { rescue: 4 })));
+});
+test("a bank that has lost its money needs more than cash: the run returns when the lending ends", () => {
+  assert.ok(!calm(run_(1, { emergencyCash: 0.9 })));
+  assert.ok(calm(run_(1, { emergencyCash: 0.9, rescue: 4 })));
+});
+test("with inflation switched off, prices never move and jobs still respond", () => {
+  const ps = run(small({ parts: { inflation: false }, events: [{ from: 1, to: 5, demand: 4, supply: 3 }] }));
+  assert.ok(ps.every((p) => p.inflation === 2));
+  assert.ok(Math.min(...ps.map((p) => p.unemployment)) < 4.7);
+});
+test("an economy run far too hot hits its limits instead of impossible numbers", () => {
+  const ps = run(small({ start: { trust: 0, expectedInflation: 8 }, policy: [{ from: 0, rate: 5 }] }));
+  for (const p of ps) assert.ok(p.unemployment > 1 && p.output <= 10);
+  assert.ok(ps.at(-1)!.inflation > 20);
+});
+test("bond prices fall when rates rise, by less than if the rise were permanent", () => {
+  const ps = run(small({ policy: [{ from: 0, rate: 4 }, { from: 1, rate: 8 }] }));
+  close(ps[0]!.bondPrice, 100, 1e-9); close(ps[0]!.bondYield, 4, 1e-9);
+  const p = at(ps, 2);
+  assert.ok(p.bondPrice < 95 && p.bondYield > 4.5 && p.bondYield < 8);
+});
+test("GDP growth matches the change in GDP", () => {
+  const ps = run(small({ events: [{ from: 1, to: 4, demand: 3 }] }));
+  close(ps[0]!.gdpGrowth, 2, 1e-9);
+  close((at(ps, 3).gdp / at(ps, 2).gdp - 1) * 100, (at(ps, 2).gdpGrowth + 4 * at(ps, 2.5).gdpGrowth + at(ps, 3).gdpGrowth) / 6, 0.2);
+});

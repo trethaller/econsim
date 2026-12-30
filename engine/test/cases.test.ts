@@ -39,3 +39,11 @@ test("2008: with no rescue, the zero limit on rates makes the slump much worse",
   const none = without(crisis2008, "rescue", "spending", "guarantee");
   assert.ok(slump(none, 2006) > 1.4 * lostOutput(after(run(none, { shared: { rateFloor: -20 } }), 2006)));
 });
+test("Japan: hiding losses saves jobs now and costs growth later; admitting them needs a rescue alongside", () => {
+  const { japan1990 } = cases;
+  const honest = { ...japan1990, settings: { ...japan1990.settings, honesty: 2 } };
+  const hide = run(japan1990), alone = run(honest), rescued = run({ ...honest, events: [...honest.events!, { from: 1992, to: 1994, rescue: 3 }] });
+  const jobs = (ps: typeof hide) => top(after(ps, 1991), (p) => p.unemployment).unemployment;
+  assert.ok(jobs(hide) < jobs(rescued) && jobs(rescued) < jobs(alone) - 2);
+  assert.ok(rescued.at(-1)!.gdp > 1.02 * hide.at(-1)!.gdp);
+});

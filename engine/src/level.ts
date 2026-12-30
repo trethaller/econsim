@@ -1,5 +1,5 @@
 // A level is data: an economy, a starting point, and things that happen to it.
-import { configure, INPUTS, merge, normalState, readings, STANDARD_RULE, step } from "./model.ts";
+import { bondPrice, configure, INPUTS, merge, normalState, readings, STANDARD_RULE, step } from "./model.ts";
 import type { Inputs, Parts, Policy, RateRule, Readings, Settings, Shared, State } from "./model.ts";
 
 export interface Level {
@@ -15,7 +15,8 @@ export interface Level {
   policy?: { from: number; rate: number | Partial<RateRule> }[];
 }
 
-export type Point = { year: number } & State & Readings;
+/** bondPrice is for a 10-year bond issued at 100 when the level starts. */
+export type Point = { year: number; bondPrice: number } & State & Readings;
 /** Steps per year. Fine enough that halving the step barely changes a run. */
 export const STEPS = 96;
 
@@ -26,8 +27,9 @@ export class Simulation {
   /** Set by a player. Overrides the level's own policy while it is not null. */
   playerRate: number | null = null;
   /** Set by a player. Added to the level's events. */
-  playerLevers: Partial<Pick<Inputs, "spending" | "rescue" | "guarantee">> = {};
+  playerLevers: Partial<Pick<Inputs, "spending" | "rescue" | "guarantee" | "emergencyCash">> = {};
   private ticks = 0;
+  private coupon: number;
 
   constructor(level: Level, shared?: Partial<Shared>) {
     this.level = level;
@@ -38,6 +40,7 @@ export class Simulation {
       if (!(from < to)) throw new Error(`Event must end after it starts: ${note ?? from}`);
     }
     for (const p of level.policy ?? []) if (typeof p.rate !== "number") merge(STANDARD_RULE, p.rate, "rate rule");
+    this.coupon = readings(this.state, this.inputs(), this.config).bondYield;
   }
 
   get year() { return this.level.startYear + this.ticks / STEPS; }
@@ -63,7 +66,9 @@ export class Simulation {
   }
 
   /** The current state plus everything derived from it, ready to show. */
-  point(): Point { return { year: this.year, ...this.state, ...readings(this.state, this.inputs(), this.config) }; }
+  point(): Point { const r = readings(this.state, this.inputs(), this.config);
+    return { year: this.year, ...this.state, ...r, bondPrice: bondPrice(this.coupon, r.bondYield) };
+  }
 
   advance(years: number) {
     const end = Math.min(this.ticks + Math.round(years * STEPS), this.level.years * STEPS);
