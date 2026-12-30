@@ -27,7 +27,7 @@ const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] 
   promise: { win: ["act"], miss: ["wait", played(round("promise").level, [[0, 4], [1, 1]])] },
   seventies: { win: ["history", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1982.5, 8], [1985, 5]])], miss: ["timid", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1981, 8]])] },
   "surge/shortages": { win: ["late"], miss: ["early", played(round("surge/shortages").level, [[2020, 0]])] },
-  "surge/shoppers": { win: ["late", "early"], miss: [played(round("surge/shoppers").level, [[2020, 0]])] },
+  "surge/shoppers": { win: ["early"], miss: ["late", played(round("surge/shoppers").level, [[2020, 0]])] },
   floor: { win: ["spending"], miss: ["rates", "tax-rise", played(round("floor").level, [[0, 3], [0.5, 0]], { from: 0.75, to: 8, spending: 3 })] },
   "bond-desk/calm": { win: ["down"], miss: ["up"] },
   "bond-desk/doubt": { win: ["act"], miss: ["wait", "cut"] },

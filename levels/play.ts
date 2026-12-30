@@ -103,11 +103,12 @@ export const levels: PlayLevel[] = [
     news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "oil-calm", at: 1980.5 }],
     goals: [goal("inflation", "end", 1990, 1990, { below: 4 }), goal("unemployment", "max", 1979.75, 1990, { below: 8 })],
     compare: [{ id: "timid", level: timid1970s }, { id: "history", level: cases.inflation1979 }] }] },
+  // The limits are set so that the same moves have opposite results: an early rise wins only in the second story, a late one only in the first.
   { id: "surge", act: 2, rounds: (["shortages", "shoppers"] as const).map((id): Round => {
     const l = id === "shortages" ? surge(1.5, 5) : surge(7, 4);
     return { id, level: l, playFrom: 2021, rate: "hold", startRate: 0, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
       shocks: [{ id: "reopening", input: "demand", icon: "spending" }, { id: "shortages", input: "supply", icon: "shipping" }], news: [{ id: "reopening", at: 2021 }, { id: "shortages", at: 2021.4 }, { id: "war", at: 2022.2 }, { id: "easing", at: 2022.7 }],
-      goals: [goal("inflation", "max", 2025, 2027, { below: 3 }), goal("unemployment", "max", 2021, 2027, { below: 4.8 })],
+      goals: [goal("inflation", "max", 2024, 2027, { below: 2.4 }), goal("unemployment", "max", 2021, 2027, { below: 4.7 })],
       compare: [{ id: "early", level: played(l, [[2020, 0], [2021.2, 5], [2023, 3]]) }, { id: "late", level: played(l, [[2020, 0], [2022.2, 5], [2023.5, 3]]) }] };
   }) },
 

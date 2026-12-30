@@ -157,7 +157,7 @@
             "why": "Food takes a bigger share of what people earn, so they buy less of everything else, and some shops and workshops cut jobs. In the building boom, prices and jobs rose together. Here they don’t, and that is how you can tell the two apart."
           }
         ],
-        "won": "You kept your nerve. The harvest recovered, inflation came down by itself, and few people lost their jobs.",
+        "won": "The next harvest was good, inflation came down mostly by itself, and few people lost their jobs. A big rise in the rate would only have added to the damage.",
         "lost": "If unemployment went too high, you fought the harvest with the rate. That can’t grow food. It only makes people buy less of everything. If inflation ended too high, the rate was too low.",
         "hint": "Leave the rate at 4%, and watch what inflation does by itself."
       }
@@ -281,7 +281,7 @@
       "shortages": {
         "name": "Shortages",
         "situation": "In the first story, most of the push comes from missing parts, blocked ports and expensive energy.",
-        "goal": "Keep [[inflation]] below 3% from 2025 on, and [[unemployment]] below 4.8% the whole time.",
+        "goal": "Keep [[inflation]] below 2.4% from 2024 on, and [[unemployment]] below 4.7% the whole time.",
         "predict": [
           {
             "question": "Suppose you raise the rate to 5% in spring 2021, a year before the real central bank began. What happens to the surge?",
@@ -294,14 +294,14 @@
             "why": "The rate takes about a year to change spending, and it can’t unload ships. Most of the surge has come and gone before it works."
           }
         ],
-        "won": "You brought inflation down without costing many jobs.",
-        "lost": "If unemployment went too high, you acted too early or too hard for a surge that was mostly going to pass. If inflation stayed above 3%, the rate stayed too low for too long.",
+        "won": "You brought inflation down without costing many jobs. Now try the same moves in the second story.",
+        "lost": "If unemployment went too high, you acted too early, too hard or for too long against a surge that was mostly going to pass. If inflation stayed too high, the rate stayed too low for too long.",
         "hint": "Raise the rate to 5% in the spring of 2022, and bring it down to 3% in the middle of 2023."
       },
       "shoppers": {
         "name": "Shoppers",
         "situation": "In the second story, much more of the push comes from people buying. Shortages are still there.",
-        "goal": "The same goal: inflation below 3% from 2025 on, and unemployment below 4.8% the whole time.",
+        "goal": "The same goal: inflation below 2.4% from 2024 on, and unemployment below 4.7% the whole time.",
         "predict": [
           {
             "question": "In 2022, which figure tells you that this is a different story?",
@@ -314,12 +314,12 @@
             "why": "Both stories give inflation of about 8%. But when people are buying a lot, companies hire everyone they can find, so unemployment falls further."
           }
         ],
-        "won": "You cooled the spending, and inflation came down.",
-        "lost": "If inflation stayed above 3%, the rate stayed too low for too long. If unemployment went too high, the rate was too high.",
-        "hint": "Raise the rate to 5% in the spring of 2022, and bring it down to 3% in the middle of 2023."
+        "won": "You cooled the spending early, before people got used to high inflation.",
+        "lost": "If inflation stayed too high, you acted too late: here people kept buying, and prices kept rising after the shortages ended. If unemployment went too high, you kept the rate high for too long.",
+        "hint": "Raise the rate to 5% as soon as the shortages begin in 2021, and bring it down to 3% in early 2023."
       }
     },
-    "why": "Inflation alone doesn’t tell you its cause. Jobs help, because extra spending creates them and shortages don’t. The same early rise to 5% misses the goal in the first story and meets it in the second. In both, it hardly changes the peak. Economists still argue about how much each cause mattered. Most think that both did, with shortages and energy weighing more at first and the hot job market more later on.",
+    "why": "The same moves have opposite results. Raising the rate in spring 2021 costs too many jobs in the first story, and is needed in the second. Waiting until spring 2022 works in the first story, and comes too late in the second. At the time, nobody could be sure which story was true. Jobs give a clue, because extra spending creates them and shortages don’t. Economists still argue about the mix. Most think that both mattered, with shortages and energy weighing more at first and the hot job market more later on.",
     "real": "In reality, US inflation peaked at 9.1% in June 2022. The Federal Reserve raised its rate from near 0% in March 2022 to above 5% in the summer of 2023. Inflation was back to about 3% by then, and unemployment stayed below 4%.",
     "leftOut": "The game starts as if jobs had already recovered from the pandemic, when about 6% of workers were still unemployed in early 2021. Splitting the causes into two clean stories is our simplification: nobody can observe the true mix. Many countries had the same surge with much less government spending, which is one of the arguments for shortages.",
     "shocks": {
@@ -375,7 +375,7 @@
           }
         ],
         "won": "The rate had run out of room, and you used the government’s budget to do the rest. You also stopped once the slump was over.",
-        "lost": "If unemployment went too high, bring in government spending sooner and keep the rate at 0% during the slump. If inflation ended too high, you kept the help going after the recovery.",
+        "lost": "If unemployment went too high, bring in government spending sooner and keep the rate at 0% during the slump. If inflation ended too high, the low rate or the extra spending stayed on after the recovery.",
         "hint": "When the slump starts, cut the rate to 0% and add 3% of public spending. Undo both when it is over."
       }
     },
@@ -711,11 +711,11 @@
           }
         ],
         "won": "You lent to sound banks when nobody else would. That is what a [[lender-of-last-resort]] does.",
-        "lost": "The panic only stops when banks can get cash. Lend soon after the failure, and keep lending while people are still afraid.",
+        "lost": "The panic only stops when banks can get cash. Lend soon after the failure, and keep lending while people are still afraid. If you also raise the rate to 10%, do it for a few months only: held for years, it does a lot of damage by itself.",
         "hint": "Lend emergency cash as soon as Overend Gurney fails, and don’t stop."
       }
     },
-    "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. The high rate is there so that only those who really need the cash ask for it.",
+    "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. The high rate is for a few months, and it is there so that only those who really need the cash ask for it.",
     "real": "In reality, Overend Gurney closed on 10 May 1866, and the next day was called Black Friday. The Bank kept its rate at 10% for about three months. The panic ended, and a slump followed.",
     "leftOut": "Britain was on the [[gold-standard]], and part of the reason for the 10% rate was to keep gold in London. That is missing here. The model also treats all the banks as one, so it shows the failure as a sudden scare. Its job losses are rough, because very few figures exist for those years. In the model, lending at a normal rate works even better than at 10%. Economists still argue about how high the rate should be.",
     "shocks": {
@@ -814,7 +814,7 @@
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
     "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
-    "leftOut": "This is the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "leftOut": "Switching on every tool at once wins here, because in this model rescues are free and nobody has to agree to them. In 1929 most of them didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
     "shocks": {
       "optimism": {
         "name": "Twenties boom",

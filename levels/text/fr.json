@@ -65,7 +65,7 @@
         "hint": "Essayez un taux d’environ 7 % dès les premières années."
       }
     },
-    "why": "Des [[spending]] supplémentaires créent d’abord des emplois, mais la ville ne peut pas produire sans limite. Au-delà, dépenser plus fait surtout monter les prix. Et l’échange ne dure pas : une fois que les gens s’habituent à la hausse des prix, il faut chaque année plus d’inflation pour garder un chômage aussi bas. La plupart des économistes pensent que cet échange marche un temps, mais pas pour toujours.",
+    "why": "Des [[spending]] supplémentaires créent d’abord des emplois, mais la ville ne peut pas produire sans limite. Au-delà, dépenser plus fait surtout monter les prix. Et ce gain ne dure pas : une fois que les gens s’habituent à la hausse des prix, il faut chaque année plus d’inflation pour garder un chômage aussi bas. La plupart des économistes pensent que l’on peut ainsi gagner des emplois un temps, mais pas pour toujours.",
     "leftOut": "Dans ce modèle, le chômage normal est de 5 % et vous le savez. Dans la réalité, personne ne sait bien mesurer ce chiffre, et il change avec le temps. Il est donc difficile de distinguer une bonne période d’une surchauffe.",
     "shocks": {
       "boom": {
@@ -157,7 +157,7 @@
             "why": "La nourriture prend une plus grande part des revenus, donc les gens achètent moins de tout le reste, et des commerces et des ateliers suppriment des emplois. Pendant le boom de la construction, les prix et l’emploi montaient ensemble. Ici, non, et c’est ce qui permet de distinguer les deux cas."
           }
         ],
-        "won": "Vous avez gardé votre calme. La récolte suivante a été bonne, l’inflation est redescendue toute seule, et peu de gens ont perdu leur emploi.",
+        "won": "La récolte suivante a été bonne, l’inflation est redescendue presque toute seule, et peu de gens ont perdu leur emploi. Une forte hausse du taux n’aurait fait qu’aggraver les dégâts.",
         "lost": "Si le chômage est monté trop haut, vous avez combattu la mauvaise récolte avec le taux. Cela ne fait pas pousser le blé : les gens achètent seulement moins de tout. Si l’inflation a fini trop haut, le taux était trop bas.",
         "hint": "Laissez le taux à 4 %, et regardez ce que l’inflation fait toute seule."
       }
@@ -281,7 +281,7 @@
       "shortages": {
         "name": "Les pénuries",
         "situation": "Dans la première histoire, la hausse vient surtout de pièces manquantes, de ports bloqués et d’une énergie chère.",
-        "goal": "Gardez l’[[inflation]] sous 3 % à partir de 2025, et le [[unemployment]] sous 4,8 % tout au long de la partie.",
+        "goal": "Gardez l’[[inflation]] sous 2,4 % à partir de 2024, et le [[unemployment]] sous 4,7 % tout au long de la partie.",
         "predict": [
           {
             "question": "Imaginez que vous montez le taux à 5 % au printemps 2021, un an avant la vraie banque centrale. Que devient la flambée ?",
@@ -294,14 +294,14 @@
             "why": "Le taux met environ un an à changer les dépenses, et il ne décharge pas les bateaux. L’essentiel de la flambée est déjà passé quand il agit."
           }
         ],
-        "won": "Vous avez fait baisser l’inflation sans détruire beaucoup d’emplois.",
-        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt ou trop fort contre une flambée qui allait surtout passer. Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps.",
+        "won": "Vous avez fait baisser l’inflation sans détruire beaucoup d’emplois. Essayez maintenant les mêmes décisions dans la seconde histoire.",
+        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt, trop fort ou trop longtemps contre une flambée qui allait surtout passer. Si l’inflation est restée trop haute, le taux est resté trop bas trop longtemps.",
         "hint": "Montez le taux à 5 % au printemps 2022, et ramenez-le à 3 % au milieu de 2023."
       },
       "shoppers": {
         "name": "Les acheteurs",
         "situation": "Dans la seconde histoire, la hausse vient bien plus des achats des gens. Les pénuries sont toujours là.",
-        "goal": "Le même objectif : une inflation sous 3 % à partir de 2025, et un chômage sous 4,8 % tout au long de la partie.",
+        "goal": "Le même objectif : une inflation sous 2,4 % à partir de 2024, et un chômage sous 4,7 % tout au long de la partie.",
         "predict": [
           {
             "question": "En 2022, quel chiffre vous montre que l’histoire est différente ?",
@@ -314,12 +314,12 @@
             "why": "Les deux histoires donnent une inflation d’environ 8 %. Mais quand les gens achètent beaucoup, les entreprises embauchent tous ceux qu’elles trouvent, donc le chômage baisse davantage."
           }
         ],
-        "won": "Vous avez refroidi les dépenses, et l’inflation a baissé.",
-        "lost": "Si l’inflation est restée au-dessus de 3 %, le taux est resté trop bas trop longtemps. Si le chômage est monté trop haut, le taux était trop élevé.",
-        "hint": "Montez le taux à 5 % au printemps 2022, et ramenez-le à 3 % au milieu de 2023."
+        "won": "Vous avez refroidi les dépenses tôt, avant que les gens s’habituent à une forte inflation.",
+        "lost": "Si l’inflation est restée trop haute, vous avez agi trop tard : ici, les gens ont continué d’acheter, et les prix de monter après la fin des pénuries. Si le chômage est monté trop haut, vous avez gardé un taux élevé trop longtemps.",
+        "hint": "Montez le taux à 5 % dès le début des pénuries en 2021, et ramenez-le à 3 % début 2023."
       }
     },
-    "why": "L’inflation seule ne dit pas d’où elle vient. L’emploi aide à le savoir, car des dépenses en plus créent des emplois, et des pénuries non. La même hausse précoce à 5 % rate l’objectif dans la première histoire et l’atteint dans la seconde. Dans les deux cas, elle change à peine le pic. Les économistes débattent encore du poids de chaque cause. La plupart pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
+    "why": "Les mêmes décisions donnent des résultats opposés. Monter le taux au printemps 2021 coûte trop d’emplois dans la première histoire, et c’est nécessaire dans la seconde. Attendre le printemps 2022 marche dans la première, et arrive trop tard dans la seconde. À l’époque, personne ne pouvait être sûr de la bonne histoire. L’emploi donne un indice, car des dépenses en plus en créent, et des pénuries non. Les économistes débattent encore du mélange. La plupart pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
     "real": "Dans la réalité, l’inflation américaine a culminé à 9,1 % en juin 2022. La Réserve fédérale a fait passer son taux de presque 0 % en mars 2022 à plus de 5 % à l’été 2023. L’inflation était alors revenue vers 3 %, et le chômage est resté sous 4 %.",
     "leftOut": "Le jeu commence comme si l’emploi s’était déjà remis de la pandémie, alors qu’environ 6 % des travailleurs étaient encore au chômage début 2021. Séparer les causes en deux histoires nettes est une simplification de notre part : personne ne peut observer le vrai mélange. Beaucoup de pays ont connu la même flambée avec bien moins de dépenses publiques, ce qui est l’un des arguments en faveur des pénuries.",
     "shocks": {
@@ -375,7 +375,7 @@
           }
         ],
         "won": "Le taux ne pouvait plus baisser, et vous avez fait le reste avec le budget de l’État. Vous avez aussi arrêté une fois la crise passée.",
-        "lost": "Si le chômage est monté trop haut, lancez les dépenses publiques plus tôt et gardez le taux à 0 % pendant la crise. Si l’inflation a fini trop haut, vous avez continué l’aide après la reprise.",
+        "lost": "Si le chômage est monté trop haut, lancez les dépenses publiques plus tôt et gardez le taux à 0 % pendant la crise. Si l’inflation a fini trop haut, le taux bas ou les dépenses en plus ont duré après la reprise.",
         "hint": "Au début de la crise, baissez le taux à 0 % et ajoutez 3 % de dépenses publiques. Annulez les deux quand elle est passée."
       }
     },
@@ -711,11 +711,11 @@
           }
         ],
         "won": "Vous avez prêté aux banques saines quand personne d’autre ne le voulait. C’est le rôle du [[lender-of-last-resort]].",
-        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur.",
+        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur. Si vous montez aussi le taux à 10 %, que ce soit quelques mois seulement : gardé des années, il fait beaucoup de dégâts à lui seul.",
         "hint": "Prêtez des liquidités d’urgence dès la faillite d’Overend Gurney, et n’arrêtez pas."
       }
     },
-    "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
+    "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé ne dure que quelques mois, et il est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
     "real": "Dans la réalité, Overend Gurney a fermé le 10 mai 1866, et le lendemain a été surnommé le Vendredi noir. La Banque a gardé son taux à 10 % pendant environ trois mois. La panique a pris fin, puis l’économie a ralenti.",
     "leftOut": "Le Royaume-Uni vivait sous l’[[gold-standard]], et le taux de 10 % servait en partie à garder l’or à Londres. Cela manque ici. Le modèle traite aussi toutes les banques comme une seule, donc il montre la faillite comme une peur soudaine. Ses chiffres du chômage sont approximatifs, car il en existe très peu pour ces années. Dans le modèle, prêter à un taux normal marche même mieux qu’à 10 %. Les économistes débattent encore du bon niveau.",
     "shocks": {
@@ -814,7 +814,7 @@
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
     "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
-    "leftOut": "C’est le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "leftOut": "Activer tous les outils à la fois fait gagner ici, car dans ce modèle les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",
