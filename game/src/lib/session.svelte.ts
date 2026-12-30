@@ -1,0 +1,245 @@
+// One attempt at one round: runs the engine a month at a time, and lets the player look back or start again from any month.
+import { bondPrice, readings, Simulation } from "../../../engine/src/index.ts";
+import type { Level } from "../../../engine/src/index.ts";
+import { leverPart, metricPart, shockPart } from "./parts.ts";
+import type { Part, Snap } from "./parts.ts";
+import { boardLinks, LOOPS } from "./links.ts";
+import type { Controls, Goal, Limit, LeverKey, Metric, Round } from "./types.ts";
+
+export interface Action { month: number; set: Partial<Controls> }
+const IDLE: Controls = { rate: null, spending: 0, taxes: 0, rescue: 0, guarantee: 0, emergencyCash: 0 };
+type Limits = Partial<Record<LeverKey, Limit>>;
+
+/** Plays a level month by month with a list of player actions. The same actions always give the same run. */
+export class Runner {
+  sim: Simulation;
+  month = 0;
+  snaps: Snap[] = [];
+  controls: Controls;
+  since: Partial<Record<LeverKey, number>> = {};
+  /** Levers that ran for their time, or were switched off again. They work once. */
+  used: LeverKey[] = [];
+  private coupon: number;
+  private limits: Limits;
+
+  constructor(level: Level, start: Partial<Controls> = {}, limits: Limits = {}, public actions: Action[] = []) {
+    this.sim = new Simulation(level);
+    this.coupon = readings(this.sim.state, this.sim.inputs(), this.sim.config).bondYield;
+    this.controls = { ...IDLE, ...start };
+    this.limits = limits;
+    this.apply();
+    this.snaps.push(this.snap());
+  }
+  private apply() {
+    for (const a of this.actions) if (a.month === this.month) {
+      for (const [k, v] of Object.entries(a.set) as [LeverKey, number | null][]) {
+        if (this.used.includes(k)) continue;
+        if (v && !this.controls[k]) this.since[k] = this.month;
+        if (!v && this.controls[k] && this.limits[k]?.years && this.month > (this.since[k] ?? 0)) this.used = [...this.used, k];
+        this.controls = { ...this.controls, [k]: v };
+      }
+    }
+    for (const [k, l] of Object.entries(this.limits) as [LeverKey, Limit][])
+      if (l.years && this.controls[k] && this.month - (this.since[k] ?? 0) >= l.years * 12) { this.controls = { ...this.controls, [k]: 0 }; this.used = [...this.used, k]; }
+    const { rate, ...levers } = this.controls;
+    this.sim.playerRate = rate;
+    this.sim.playerLevers = levers;
+  }
+  snap(): Snap {
+    const p = this.sim.policy(), s = { ...this.sim.state, rate: typeof p === "number" ? Math.max(this.sim.config.shared.rateFloor, p) : this.sim.state.rate };
+    const x = this.sim.inputs(), r = readings(s, x, this.sim.config);
+    return { ...s, ...r, x, year: this.sim.year, bondPrice: bondPrice(this.coupon, r.bondYield), controls: this.controls, used: this.used };
+  }
+  step() {
+    this.sim.advance(1 / 12);
+    this.month++;
+    this.apply();
+    this.snaps.push(this.snap());
+  }
+  /** Changes a lever now. The current month shows it at once. */
+  act(a: Action) {
+    this.actions = [...this.actions, a];
+    this.apply();
+    this.snaps[this.month] = this.snap();
+  }
+  runTo(month: number) { while (this.month < month && !this.sim.done) this.step(); return this; }
+}
+
+/** What happens over the next years if nothing changes. Knows only what is going on today, so it can't give away an event to come. */
+export function forecast(r: Runner, months: number, limits: Limits): Snap[] {
+  const l = r.sim.level, now = r.sim.year, years = months / 12;
+  if (months < 1) return [];
+  const events = (l.events ?? []).filter((e) => e.from <= now + 1e-9 && now < e.to).map((e) => ({ ...e, from: now - 1, to: now + years + 1 }));
+  const policy = (l.policy ?? []).filter((p) => p.from <= now + 1e-9).slice(-1);
+  const f = new Runner({ ...l, startYear: now, years, start: { ...r.sim.state }, events, policy }, r.controls, limits);
+  for (const [k, m] of Object.entries(r.since) as [LeverKey, number][]) f.since[k] = m - r.month;
+  f.used = r.used;
+  return f.runTo(months).snaps;
+}
+
+export type GoalState = "met" | "failed" | "open";
+export function judge(g: Goal, snaps: Snap[], partOf: (m: string) => Part, done: boolean): { state: GoalState; value: number } {
+  const v = partOf(g.metric).value, from = g.from ?? -Infinity, to = g.to ?? Infinity;
+  const xs = snaps.filter((s) => s.year >= from - 1e-6 && s.year <= to + 1e-6).map(v);
+  if (!xs.length) return { state: "open", value: NaN };
+  const value = g.stat === "max" ? Math.max(...xs) : g.stat === "min" ? Math.min(...xs) : xs.at(-1)!;
+  const ok = (g.below === undefined || value < g.below) && (g.above === undefined || value > g.above);
+  // The highest and lowest values so far can only get worse against a limit on their own side.
+  const final = !ok && ((g.stat === "max" && g.above === undefined) || (g.stat === "min" && g.below === undefined));
+  return { state: done ? (ok ? "met" : "failed") : final ? "failed" : "open", value };
+}
+
+const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export class Session {
+  readonly parts: Part[];
+  readonly byId: Record<string, Part>;
+  readonly links;
+  readonly loops;
+  readonly total: number;
+  readonly playMonth: number;
+  readonly secondsPerYear: number;
+  readonly others: { id: string; snaps: Snap[] }[];
+  readonly goalLimits: Limits;
+
+  private runner: Runner;
+  snaps = $state.raw<Snap[]>([]);
+  future = $state.raw<Snap[]>([]);
+  actions = $state.raw<Action[]>([]);
+  previous = $state.raw<Snap[] | null>(null);
+  /** The month the board shows. */
+  view = $state(0);
+  playing = $state(false);
+  fast = $state(false);
+  /** Which run the board shows: the player's own, or one to compare with. */
+  shown = $state("you");
+  selected = $state("");
+  news = $state<string | null>(null);
+  done = $state(false);
+  private seen = new Set<string>();
+  private clock = 0;
+  private frame = 0;
+  onfinish: () => void = () => {};
+
+  constructor(readonly round: Round, readonly levelNumber: number, saved?: { actions: Action[]; month: number }) {
+    const { level } = round;
+    this.total = Math.round(level.years * 12);
+    this.playMonth = Math.round(((round.playFrom ?? level.startYear) - level.startYear) * 12);
+    this.secondsPerYear = round.speed ?? Math.max(2.8, Math.min(8, 40 / ((this.total - this.playMonth) / 12)));
+    this.goalLimits = round.leverLimits ?? {};
+    this.runner = this.fresh([]);
+    const c = this.runner.sim.config, first = this.runner.snaps[0];
+    // Spending joins jobless on every board, because it is what the levers act on.
+    const gauges = [...new Set<Metric>(["rate", ...(round.gauges.includes("unemployment") ? (["output"] as Metric[]) : []), ...(round.gauges as Metric[])])];
+    this.parts = [
+      ...gauges.map((m) => metricPart(m, c, first)),
+      ...round.levers.filter((l) => l !== "rate").map((l) => leverPart(l as Exclude<LeverKey, "rate">, round.leverLimits?.[l])),
+      ...round.shocks.map((s) => shockPart(s.id, s.input, s.icon)),
+    ].map((p) => (p.metric === "rate" && !round.levers.includes("rate") ? { ...p, lever: undefined } : p));
+    this.byId = Object.fromEntries(this.parts.map((p) => [p.id, p]));
+    const ids = new Set(Object.keys(this.byId));
+    this.links = boardLinks(ids, round.shocks ?? [], c, levelNumber);
+    this.loops = LOOPS.filter((l) => l.parts.every((p) => ids.has(p)));
+    this.others = round.compare.map(({ id, level }) => ({ id, snaps: new Runner(level).runTo(Math.round(level.years * 12)).snaps }));
+    this.selected = ids.has("unemployment") ? "unemployment" : this.parts[0].id;
+    this.actions = saved?.actions ?? [];
+    this.runner = this.fresh(this.actions).runTo(Math.max(this.playMonth, saved?.month ?? 0));
+    for (const n of round.news ?? []) if (this.monthOf(n.at) < this.runner.month) this.seen.add(n.id);
+    this.done = this.runner.month >= this.total;
+    this.view = this.runner.month;
+    this.publish();
+  }
+  private fresh(actions: Action[]) {
+    const { level, rate, startRate } = this.round;
+    return new Runner(level, { rate: rate === "hold" ? startRate ?? 4 : null }, this.goalLimits, actions);
+  }
+  private publish() {
+    this.snaps = [...this.runner.snaps];
+    this.future = this.done ? [] : forecast(this.runner, Math.min(this.total - this.runner.month, 36), this.goalLimits);
+  }
+  monthOf(year: number) { return Math.round((year - this.round.level.startYear) * 12); }
+  get now() { return this.snaps.length - 1; }
+  get live() { return this.view >= this.now && !this.done; }
+  get shownSnaps() { return this.shown === "you" ? this.snaps : this.others.find((o) => o.id === this.shown)?.snaps ?? this.snaps; }
+  get snap(): Snap { const s = this.shownSnaps; return s[Math.min(this.view, s.length - 1)]; }
+  partOf = (m: string): Part => this.parts.find((p) => p.metric === m) ?? metricPart(m as Metric, this.runner.sim.config, this.runner.snaps[0]);
+  get goals() {
+    const past = this.snaps.slice(this.playMonth), ahead = this.now + this.future.length - 1 >= this.total;
+    return this.round.goals.map((g) => {
+      const now = judge(g, past, this.partOf, this.done);
+      // Would it be missed if nothing changed? The end only counts once the forecast reaches it.
+      const later = this.future.length && (g.stat === "end" ? ahead : true) ? judge(g, [...past, ...this.future], this.partOf, ahead).state : now.state;
+      return { goal: g, ...now, risk: now.state === "open" && later === "failed" };
+    });
+  }
+  /** Rounds without goals are only there to watch. */
+  get watching() { return !this.round.goals.length; }
+  get won() { return this.done && this.goals.every((g) => g.state === "met"); }
+
+  /** Changes a lever. In the past, this starts a new attempt from that month and keeps the old line to compare with. */
+  set(key: LeverKey, value: number | null) {
+    if (this.shown !== "you") return;
+    const month = Math.max(this.view, this.playMonth);
+    if (this.runner.controls[key] === value && month === this.now) return;
+    if (month < this.now || this.done) {
+      if (month >= this.total) return;
+      this.previous = this.snaps;
+      this.actions = this.actions.filter((a) => a.month < month || (a.month === month && !(key in a.set)));
+      this.runner = this.fresh(this.actions).runTo(month);
+      for (const n of this.round.news ?? []) if (this.monthOf(n.at) > month) this.seen.delete(n.id);
+      this.done = false;
+      this.view = month;
+      this.playing = false;
+    }
+    const same = this.actions.at(-1);
+    this.actions = same?.month === month && key in same.set ? [...this.actions.slice(0, -1), { month, set: { ...same.set, [key]: value } }] : [...this.actions, { month, set: { [key]: value } }];
+    this.runner.act({ month, set: { [key]: value } });
+    this.runner.actions = this.actions;
+    this.publish();
+  }
+  /** Whether changing a lever now would start a new attempt from the past. */
+  get rewinds() { return this.shown === "you" && this.view < this.now && this.view >= this.playMonth; }
+
+  toggle() { this.playing ? this.pause() : this.play(); }
+  play() {
+    if (this.done && this.view >= this.total) this.view = this.playMonth;
+    this.news = null;
+    this.playing = true;
+    cancelAnimationFrame(this.frame);
+    let last = performance.now();
+    const tick = (now: number) => {
+      if (!this.playing) return;
+      this.clock += Math.min(0.25, (now - last) / 1000) * (this.fast ? 3 : 1);
+      last = now;
+      const month = this.secondsPerYear / 12;
+      while (this.clock >= month && this.playing) { this.clock -= month; this.month(); }
+      this.frame = requestAnimationFrame(tick);
+    };
+    this.frame = requestAnimationFrame(tick);
+  }
+  pause() { this.playing = false; cancelAnimationFrame(this.frame); }
+  private month() {
+    if (this.view < this.now) { // looking back
+      this.view++;
+      if (this.view >= this.now) this.pause();
+      return;
+    }
+    if (this.done) return this.pause();
+    this.runner.step();
+    this.done = this.runner.month >= this.total;
+    this.publish();
+    this.view = this.runner.month;
+    const n = (this.round.news ?? []).find((n) => !this.seen.has(n.id) && this.monthOf(n.at) <= this.runner.month);
+    if (n) { this.seen.add(n.id); this.news = n.id; this.pause(); }
+    if (this.done) { this.pause(); this.onfinish(); }
+  }
+  look(month: number) {
+    this.pause();
+    this.news = null;
+    this.view = Math.max(0, Math.min(this.now, Math.round(month)));
+  }
+  destroy() { this.pause(); }
+  /** Months between moving pictures. Nothing should glide for people who asked for less motion. */
+  get glide() { return reduced() ? 0 : (this.secondsPerYear / 12 / (this.fast ? 3 : 1)) * 1000; }
+}
+

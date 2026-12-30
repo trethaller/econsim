@@ -1,7 +1,8 @@
 # Econ Sim
 
-A game about how the big economic numbers move together. No interface yet.
+A game about how the big economic numbers move together.
 
+- `game/` the game itself, a web page (Vite, TypeScript, Svelte). `npm install`, then `npm run dev`, or `npm run build` for one self-contained `dist/index.html`. It imports `engine/`, `levels/` and `lexicon/`.
 - `engine/` the economy model. Start with `engine/MODEL.md`.
 - `levels/` the tutorial and history levels.
 - `lexicon/` the concepts behind tooltips and links, in English and French.

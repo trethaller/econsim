@@ -1,0 +1,29 @@
+/* A look is only this list of values. To add one, copy the block under a new name and set data-look on <html>.
+   Each instrument's shape is in board/Instrument.svelte, and the links are in board/paint.ts. */
+:root,
+[data-look="slate"] {
+  --bg: #232a2f; --panel: #171c20; --card: #2f393f; --card-head: #3a464d; --well: #11161a; --line: #48555d; --tick: #87939a;
+  --ink: #f5f2ea; --dim: #b9c4c9; --paper: #dcd7c8;
+  --up: #ff9a57; --down: #7fc6ff; --up-in: #4b3426; --down-in: #233e50;
+  /* Pale and raised means "you can touch this". Nothing else is. */
+  --key: #ece6d8; --key-top: #fffdf6; --key-edge: #a89f8a; --key-ink: #1c2226; --key-dim: #555c60;
+  --good: #93e6a8; --zone: #4f8a60; --bad: #ff9c9c;
+  --title: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --text: "IBM Plex Sans", system-ui, sans-serif;
+  --radius: 9px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { color-scheme: dark; }
+html, body, #app { height: 100%; margin: 0; }
+body { background: var(--panel); color: var(--ink); font: 16px/1.45 var(--text); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--title); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--down); outline-offset: 2px; }
+.btn { min-height: 46px; padding: 8px 18px; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--line); font: 600 17px/1.2 var(--title); }
+.btn:hover { background: var(--card-head); }
+.btn.main, .key { background: var(--key); color: var(--key-ink); border: 0; border-bottom: 4px solid var(--key-edge); border-radius: var(--radius); }
+.btn.main:hover, .key:hover { background: var(--key-top); }
+.key:active, .btn.main:active { border-bottom-width: 1px; margin-top: 3px; }
+.btn:disabled, .key:disabled { opacity: 0.45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

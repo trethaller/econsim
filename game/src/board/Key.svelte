@@ -1,0 +1,20 @@
+<script lang="ts">
+  // What the shapes and colours mean. Shows only what this level uses.
+  import { t } from "../lib/i18n.svelte.ts";
+  import type { Session } from "../lib/session.svelte.ts";
+  let { session: s }: { session: Session } = $props();
+  const has = (k: string) => s.links.some((l) => l.kind === k);
+</script>
+
+<ul>
+  {#if has("rod")}<li><svg viewBox="0 0 48 18"><path d="M7 9H41" stroke="var(--dim)" stroke-width="5" /><circle cx="7" cy="9" r="5" fill="var(--bg)" stroke="var(--dim)" stroke-width="2.5" /><circle cx="41" cy="9" r="6" fill="var(--dim)" /></svg>{t("key.rod")}</li>{/if}
+  {#if has("pipe")}<li><svg viewBox="0 0 48 18"><path d="M37 3H1V15H37M9 5l4 4-4 4M20 5l4 4-4 4" fill="none" stroke="var(--dim)" stroke-width="2" /><path d="M37 0L47 9L37 18Z" fill="var(--dim)" /></svg>{t("key.pipe")}</li>{/if}
+  {#if has("coins")}<li><svg viewBox="0 0 48 18"><circle cx="14" cy="9" r="7.5" fill="var(--dim)" /><circle cx="14" cy="9" r="3.6" fill="none" stroke="var(--bg)" stroke-width="1.6" /><circle cx="35" cy="9" r="7" fill="none" stroke="var(--dim)" stroke-width="2" stroke-dasharray="3.4 2.4" /></svg>{t("key.coin")}</li>{/if}
+  <li><svg viewBox="0 0 48 18"><path d="M33 1L42 16H24Z" fill="var(--up)" /></svg>{t("key.up")}</li>
+  <li><svg viewBox="0 0 48 18"><path d="M33 17L42 2H24Z" fill="var(--down)" /></svg>{t("key.down")}</li>
+  <li><svg viewBox="0 0 48 18"><path d="M25 9L40 1V17Z" fill="var(--ink)" /></svg>{t("key.aim")}</li>
+</ul>
+
+<style>
+  ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font: 500 15px/1.2 var(--title); color: var(--dim); } li { display: flex; align-items: center; gap: 9px; } svg { flex: none; width: 48px; height: 18px; }
+</style>
