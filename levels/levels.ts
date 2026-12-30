@@ -133,6 +133,8 @@ export const levels: Record<string, Make> = {
     return { level: { no_lender: [l, auto], lend_at_usual_rate: [l, lend(null)], lend_freely_at_10: [l, lend(10)], raise_rate_only: [l, (t) => (between(t, 1.35, 1.6) ? { rate: 10 } : {})] },
       checks: (r) => ({ panic_without_lender: hi(r.no_lender, "cashShort") > 0.4, lending_stops_it: hi(r.lend_freely_at_10, "cashShort", 1.6) < 0.05, less_joblessness_in_total: sum(r.lend_freely_at_10) < 0.6 * sum(r.no_lender), lending_alone_limits_damage: hi(r.lend_at_usual_rate, "unemployment") < 5.6, rate_alone_does_not: hi(r.raise_rate_only, "cashShort") > 0.4 }) };
   },
+  // Keep this running to at least 2016 and show inflation and house prices: an early rate cut mostly postpones the slump.
+  // Build no lesson on the exact date of a cut. The outcome flips at a tipping point that depends on the size of the Lehman scare.
   "15 2008": () => {
     const l = cases.crisis2008, none = without(l, "rescue", "spending", "guarantee");
     return { level: { real_history: [l, auto], no_help: [none, auto], no_debt: [{ ...l, parts: { trust: true }, }, auto] },
