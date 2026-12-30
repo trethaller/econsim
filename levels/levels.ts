@@ -116,6 +116,7 @@ export const levels: Record<string, Make> = {
       checks: (r) => ({ run_breaks_a_sound_bank: hi(r.sound_left_alone, "fear") > 0.4 && hi(r.sound_left_alone, "unemployment") > 6, cash_saves_it: hi(r.sound_cash_fast, "unemployment") < 5.6, waiting_costs: hi(r.sound_cash_late, "unemployment") > hi(r.sound_cash_fast, "unemployment") + 0.5,
         cash_is_not_enough_if_broke: hi(r.broke_cash_only, "unemployment") > 6 && hi(r.broke_cash_and_capital, "unemployment") < hi(r.broke_cash_only, "unemployment") - 0.3 }) };
   },
+  // The level must tell players that the model may overstate the job losses from the brief 10% rate.
   "14 london 1866": () => {
     const l = mk("London 1866", { startYear: 1865, years: 6, parts: ALL, settings: { normalDebt: 50, inflationTarget: 0, neutralRate: 3 },
       events: [{ from: 1866.35, to: 1866.55, scare: 4, note: "Overend Gurney fails" }] });
@@ -128,11 +129,13 @@ export const levels: Record<string, Make> = {
     return { level: { real_history: [l, auto], no_help: [none, auto], no_debt: [{ ...l, parts: { trust: true }, }, auto] },
       checks: (r) => ({ order_houses_banks_jobs: peak(r.no_help, "housePrice") < span(r.no_help).find((p) => p.strainCost > 1)!?.year - 1998 && peak(r.no_help, "strainCost") <= peak(r.no_help, "unemployment") + 1, debt_is_the_cause: hi(r.no_debt, "unemployment") < 5.3, help_matters: hi(r.real_history, "unemployment") < hi(r.no_help, "unemployment") - 0.3 }) };
   },
+  // The level must tell players that the model leaves out most of the fall in prices.
   "16 1929": () => {
     const l = cases.depression1929, early = { ...l, events: [...l.events!, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1932.75, rescue: 2 }] };
     return { level: { real_history: [l, auto], help_in_1930: [early, auto] },
       checks: (r) => ({ much_worse_than_2008: hi(r.real_history, "unemployment") > 11, panic_happens: hi(r.real_history, "fear") > 0.3, early_help_matters: hi(r.help_in_1930, "unemployment") < hi(r.real_history, "unemployment") - 2, prices_fall_a_lot: lo(r.real_history, "inflation") < -4 }) };
   },
+  // The level must tell players that the model leaves out the lasting fall in prices.
   "17 japan": () => {
     const l = cases.japan1990; // the engine's growth cost of hiding losses is a guess, so the size must not be shown as fact
     return { level: { real_history: [l, auto], admit_losses_early: [{ ...l, settings: { ...l.settings, honesty: 2 }, events: [...l.events!, { from: 1992, to: 1994, rescue: 3 }] }, auto] },
