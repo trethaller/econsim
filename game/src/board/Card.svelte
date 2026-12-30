@@ -28,7 +28,7 @@
   .card { position: absolute; display: flex; flex-direction: column; overflow: hidden; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; font-family: var(--title); } .card:hover { border-color: var(--dim); }
   .outside { border: 1.5px dashed var(--tick); } .sel { border-color: var(--ink); border-style: solid; box-shadow: 0 0 0 2px var(--ink); }
   .head { flex: none; display: flex; align-items: center; gap: 0.4em; padding: 0 0.5em; background: var(--card-head); font-weight: 600; line-height: 0.98; overflow: hidden; } .sel .head { background: var(--ink); color: var(--key-ink); }
-  .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding-block: 1px; }
+  .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.12; padding-bottom: 1px; }
   .body { flex: 1; display: flex; align-items: center; gap: 3%; padding: 0 4% 0 2%; min-height: 0; } .face { flex: none; }
   .read { flex: 1; display: flex; flex-direction: column; gap: 1px; } b { line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; } small { font-weight: 500; line-height: 1.12; color: var(--dim); }
 </style>

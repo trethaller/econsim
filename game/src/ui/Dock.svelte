@@ -40,7 +40,9 @@
     return news;
   });
   const LEVER = { rate: "interest-rate", spending: "stimulus", taxes: "taxes", rescue: "bank-rescue", guarantee: "deposit-guarantee", emergencyCash: "lender-of-last-resort" } as const;
-  const acts = $derived(s.shown === "you" ? s.actions.flatMap((a) => Object.entries(a.set).map(([k, v]) => ({ m: a.month, id: LEVER[k as keyof typeof LEVER], v, k }))) : []);
+  const acts = $derived(s.shown === "you" ? s.actions.flatMap((a) => Object.entries(a.set).map(([k, v]) => ({ m: a.month, id: LEVER[k as keyof typeof LEVER], v, k })))
+    // Several presses in a row count as one change.
+    .filter((a, i, all) => !all.some((b, j) => j > i && b.k === a.k && b.m - a.m < 4)) : []);
   const said = (a: (typeof acts)[number]) => (a.k === "rate" ? (a.v === null ? t("auto") : pct(a.v, (a.v * 10) % 1 ? 2 : a.v % 1 ? 1 : 0)) : a.k === "spending" || a.k === "taxes" ? pct(a.v ?? 0, 1, true) : t(a.v ? "on" : "off"));
   /** Labels only where there is room for them. */
   const labelled = $derived.by(() => { let end = -99; return acts.map((a) => { const x = X(a.m), show = x > end + 4 && Math.abs(X(s.view) - x - 22) > 44; if (show) end = x + 46; return { ...a, x, show, shift: flags.some((f) => Math.abs(X(f.m) - x) < 14) ? 11 : 3 }; }); });
@@ -110,7 +112,7 @@
       {#if s.done && s.others.length}<div class="legend" role="group" aria-label={t("show-on-board")} onpointerdown={(e) => e.stopPropagation()}>
         {#each [{ id: "you" }, ...s.others] as o, i}<button aria-pressed={s.shown === o.id} onclick={() => (s.shown = o.id)}><svg width="26" height="6" aria-hidden="true"><path d="M0 3H26" stroke="currentColor" stroke-width={i ? 2 : 3} stroke-dasharray={i ? DASH[(i - 1) % 3] : ""} /></svg>{i ? text.compare[o.id] ?? o.id : t("you")}</button>{/each}
         {#if s.previous && s.shown === "you"}<span><i class="prev"></i>{t("before")}</span>{/if}</div>
-      {:else if s.previous && s.shown === "you"}<div class="legend"><span><i class="prev"></i>{t("before")}</span></div>{/if}
+      {:else if s.previous && s.shown === "you"}<div class="last"><i class="prev"></i>{t("before")}</div>{/if}
     {/if}
   </div>
 </section>
@@ -124,5 +126,6 @@
   .head { position: absolute; font: 600 14px/1 var(--title); color: var(--dim); } .cause { position: absolute; left: 0; max-width: 170px; } .cause :global(button) { min-height: 30px; font-size: 15px; white-space: nowrap; overflow: hidden; }
   .chart { position: relative; flex: 1; cursor: ew-resize; touch-action: none; } .chart > svg { display: block; overflow: visible; } text { font: 500 14px var(--title); } .act { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
   .legend { position: absolute; left: 6px; bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: 600 14px/1.1 var(--title); } .legend button, .legend span { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 2px 10px; border: 1.5px solid var(--line); border-radius: 7px; background: var(--panel); } .legend span { border-color: transparent; pointer-events: none; } .legend [aria-pressed="true"] { background: var(--ink); color: var(--key-ink); }
+  .last { position: absolute; right: 0; bottom: 26px; width: 92px; display: flex; flex-direction: column; gap: 5px; font: 600 14px/1.1 var(--title); color: var(--dim); pointer-events: none; }
   .prev { width: 22px; height: 3px; background: var(--dim); }
 </style>
