@@ -69,7 +69,7 @@
     "leftOut": "Dans ce modèle, le chômage normal est de 5 % et vous le savez. Dans la réalité, personne ne sait bien mesurer ce chiffre, et il change avec le temps. Il est donc difficile de distinguer une bonne période d’une surchauffe.",
     "shocks": {
       "boom": {
-        "name": "Boom de la construction",
+        "name": "Boom du bâtiment",
         "link": "Les chantiers embauchent et paient bien, donc la ville dépense plus."
       }
     },
