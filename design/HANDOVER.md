@@ -30,9 +30,8 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 | --- | --- | --- |
 | Knob | Interest rate, public spending | The player turns it. Fixed range that never changes between levels, normal at the top |
 | Switch | New capital, guarantee | On or off |
-| Needle | Loan cost, inflation, main employer | Read only, fixed range |
+| Needle | Spending, loan cost, inflation, main employer | Read only, fixed range |
 | Tank | House prices, household debt, bank capital, savers | A dashed line marks normal |
-| Wheel | Spending | Turns faster or slower, arc for distance from normal |
 | Pie | Jobless | Whole pie is everyone who wants work. Short line marks the normal slice |
 
 - Ranges: interest rate and loan cost 0 to 20 with 4 at the top, inflation -2 to 14 with 2 at the top, spending -10 to 10, public spending and main employer -5 to 5. The rate and inflation scales are stretched near normal: `at()` in `pictures/draw.js`.
@@ -78,7 +77,7 @@ A component is always named with **the same icon and label**, on the board, in t
 Four components: main employer, interest rate, spending, jobless. Data: `"01 slow tap"` in `../levels/levels.ts`. Goal: jobless peak under 5.9%.
 
 1. **Calm.** Everything at normal, pipes empty. Only the rate knob invites a touch. One line of brief.
-2. **Shock, month 3.** The employer's needle drops, four dashed coins enter the pipe. Spending's pointer jumps to its new target at once, while the wheel only starts to slow. Jobless hasn't moved.
+2. **Shock, month 3.** The employer's needle drops, four dashed coins enter the pipe. Spending's pointer jumps to its new target at once, while the needle only starts to fall. Jobless hasn't moved.
 3. **The player turns the knob.** Chevrons start, spending's pointer jumps back, spending itself creeps. This is the lesson: the pointer moves now, the value later.
 4. **The wait.** Jobless keeps rising for a while after the cut. Let the player feel it and be tempted to overdo it.
 5. **The employer returns, year 3.** The rate is now too low, and has to come back up ahead of time.
@@ -92,6 +91,7 @@ Peaks I measured in the engine: rate left at 4%, 6.8%. To 0% at month 6, 5.3%. A
 - The first three designs: A "off-putting, PPT look", B "very abstract", C "a school manual, not very fun".
 - Territories and hex maps: "pushing the game board metaphor too much".
 - Dots filling a circle to show an amount.
+- A turning wheel for spending. Tom: "what's with the flower thing?" It is a needle now.
 - Orange or blue meaning good or bad, or "heats or cools the economy".
 - "Pushed by" and "Moved by: you". Use "Affected by", "Affects", "Decided by".
 - Repeating durations such as "over about 2 years" on each link.
@@ -99,7 +99,9 @@ Peaks I measured in the engine: rate left at 4%, 6.8%. To 0% at month 6, 5.3%. A
 
 ## Open
 
-- **Look:** Atlas, Synth, Tabletop or Brass. Tom hasn't chosen. Keep colours, fonts, plate, rim and ground swappable: `LOOKS`, `plate()`, `rim()` and `ground()` in `pictures/draw.js`. Build with Atlas until then.
+- **Interface:** a fresh review is under way in the thread "Improve the board's interface". The build doesn't wait for it.
+- **Background:** plain for now. Tom wants to focus on the usable interface.
+- **Look:** Atlas, Synth, Tabletop or Brass. Tom finds them "ok", and is "not too sure yet". Keep colours, fonts, plate, rim and ground swappable: `LOOKS`, `plate()`, `rim()` and `ground()` in `pictures/draw.js`. Build with Atlas until then.
 - **2008 goal:** jobless peak under 6.7%, and inflation below 4%. The second condition is provisional: Tom has been asked and hasn't answered.
 - **Guarantee:** draw emergency cash and the savings guarantee as two switches. The pictures show one.
 - **2008 length:** run to at least 2016, so an early rate cut shows its cost.
