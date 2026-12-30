@@ -4,7 +4,7 @@
     "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Tout est calme, jusqu’au jour où la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 5,9 % tout au long de la partie, soit environ la moitié des dégâts si vous ne faites rien. Terminez au-dessus de 4,5 %, sinon les commerces ne trouvent plus personne à embaucher.",
+        "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %. Terminez au-dessus de 4,5 %, sinon les commerces ne trouvent plus personne à embaucher.",
         "predict": [
           {
             "question": "Imaginez que vous attendez que le chômage monte nettement, puis que vous baissez le taux à 0 %. Que se passe-t-il dans les mois qui suivent ?",
@@ -106,7 +106,7 @@
       "restless": {
         "name": "Montefièvre",
         "situation": "Ici, les gens s’attendent à une inflation de 8 %. Le taux part du même niveau, 5 %, et cette fois vous pouvez le changer.",
-        "goal": "Ramenez l’[[inflation]] sous 5 % à la fin de l’année 4.",
+        "goal": "Ramenez l’[[inflation]] sous 7 % à la fin de l’année 4.",
         "predict": [
           {
             "question": "À Montefièvre, les gens s’attendent à ce que les prix montent de 8 % par an. Quel est l’effet du même taux de 5 % ?",
@@ -120,7 +120,7 @@
           }
         ],
         "won": "Vous avez fixé un taux nettement supérieur à l’inflation attendue, donc emprunter a de nouveau eu un vrai coût.",
-        "lost": "Comparez votre taux à l’inflation que les gens attendent. Tant que le taux est plus bas, on gagne à emprunter, et les gens continuent d’acheter. Ici, il faut environ 12 %, et tôt."
+        "lost": "Comparez votre taux à l’inflation que les gens attendent. Tant que le taux est plus bas, on gagne à emprunter, et les gens continuent d’acheter. Ici, il faut environ 11 % ou 12 %, et tôt."
       }
     },
     "why": "Ce qui compte, c’est le [[real-interest-rate]] : le taux moins l’inflation à laquelle les gens s’attendent. Le même taux de 5 % était sévère dans une ville et généreux dans l’autre. Un taux n’est donc jamais haut ou bas en soi. C’est aussi pourquoi une banque centrale doit monter son taux de plus que la hausse de l’inflation. Si elle le monte de moins, emprunter devient en réalité moins cher, même si le chiffre annoncé augmente.",
@@ -275,7 +275,7 @@
       "shortages": {
         "name": "Première histoire : les pénuries",
         "situation": "Dans cette version, la hausse vient surtout de pièces manquantes, de ports bloqués et d’une énergie chère.",
-        "goal": "Gardez l’[[inflation]] sous 3 % à partir de 2025, et le [[unemployment]] sous 4,6 % tout au long de la partie.",
+        "goal": "Gardez l’[[inflation]] sous 3 % à partir de 2025, et le [[unemployment]] sous 4,8 % tout au long de la partie.",
         "predict": [
           {
             "question": "Imaginez que vous montez le taux à 5 % au printemps 2021, un an avant la vraie banque centrale. Que devient la flambée ?",
@@ -294,7 +294,7 @@
       "shoppers": {
         "name": "Seconde histoire : les acheteurs",
         "situation": "Dans cette version, la hausse vient bien plus des achats des gens. Les pénuries sont toujours là.",
-        "goal": "Le même objectif : une inflation sous 3 % à partir de 2025, et un chômage sous 4,6 % tout au long de la partie.",
+        "goal": "Le même objectif : une inflation sous 3 % à partir de 2025, et un chômage sous 4,8 % tout au long de la partie.",
         "predict": [
           {
             "question": "En 2022, quel chiffre vous montre que l’histoire est différente ?",
@@ -401,7 +401,7 @@
       "calm": {
         "name": "Une banque centrale crédible",
         "situation": "Rien de spécial ne se passe dans cette ville. Le taux est de 4 %.",
-        "goal": "Faites monter le prix de votre obligation au-dessus de 105.",
+        "goal": "Faites monter le prix de votre obligation au-dessus de 104.",
         "predict": [
           {
             "question": "La banque centrale fait passer son taux de 4 % à 8 %. Que devient le prix de l’obligation que vous avez déjà ?",
@@ -533,7 +533,7 @@
     "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 8 % pendant les douze années. Presque tout ce qui tourne mal commence avec le boom.",
+        "goal": "Gardez le [[unemployment]] sous 8 % pendant les douze années, et l’[[inflation]] sous 4 %. Presque tout ce qui tourne mal commence avec le boom.",
         "predict": [
           {
             "question": "Pendant le boom, le prix des logements monte d’environ la moitié. Que fait l’inflation ?",
@@ -743,7 +743,7 @@
         "lost": "Essayez d’aider les banques avant la panique plutôt qu’après, et soyez prêt à les garantir quand elle arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps."
       }
     },
-    "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et l’emploi a chuté en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
+    "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et l’emploi a chuté en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter après un an ou deux ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
     "real": "Dans la réalité, le chômage a culminé à 10 % en octobre 2009. Le prix des logements a baissé d’environ 30 % entre 2006 et 2009. La Réserve fédérale a baissé son taux de 5,25 % en septembre 2007 à presque 0 % en décembre 2008. L’État a apporté des fonds propres aux banques à partir d’octobre 2008, a garanti une grande partie de leurs emprunts, et a voté de grands plans de dépenses et de baisses d’impôts.",
     "leftOut": "La crise est trop légère : quand le modèle suit l’histoire, il culmine à 6,7 %, alors que le vrai pic a atteint 10 %. Vos décisions semblent aussi plus faciles qu’elles ne l’étaient. En 2007, peu de gens voyaient la gravité de la situation, et le Congrès n’aurait guère payé pour des banques qui semblaient aller bien. Ici, les sauvetages ne coûtent rien de plus, mais ils peuvent encourager de nouveaux risques : c’est l’[[moral-hazard]]. Beaucoup de gens sont encore en colère que l’on ait sauvé des banques alors que des familles perdaient leur maison.",
     "shocks": {

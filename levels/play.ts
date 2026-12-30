@@ -78,7 +78,7 @@ export const levels: PlayLevel[] = [
     shocks: [{ id: "employer", input: "demand", icon: "employer" }], news: [{ id: "cutback", at: 0.75 }, { id: "recovery", at: 3 }],
     // The factory starts paying less at 0.25 and the news comes at 0.75: cutting at the very start would cancel the shock and hide the delay.
     // Prices are switched off here, so the second goal is what makes an endless 0% cost something.
-    goals: [goal("unemployment", "max", 0, 8, { below: 5.9 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
+    goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
     compare: [{ id: "nothing", level: played(slowTap, [[0, 4]]) }, { id: "early", level: played(slowTap, [[0, 4], [0.75, 0], [3, 4]]) }] }] },
   { id: "too-hot", act: 1, rounds: [{ id: "main", level: tooHot, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation"],
     shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }],
@@ -87,7 +87,7 @@ export const levels: PlayLevel[] = [
   { id: "is-5-high", act: 1, rounds: [
     { id: "calm", level: expecting(2), playFrom: 0, rate: "hold", startRate: 5, levers: [], gauges: ["unemployment", "inflation", "expectedInflation", "realRate"], shocks: [], news: [], goals: [], compare: [] },
     { id: "restless", level: expecting(8), playFrom: 0, rate: "hold", startRate: 5, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation", "realRate"], shocks: [], news: [],
-      goals: [goal("inflation", "end", 4, 4, { below: 5 })],
+      goals: [goal("inflation", "end", 4, 4, { below: 7 })],
       compare: [{ id: "five", level: played(expecting(8), [[0, 5]]) }, { id: "twelve", level: played(expecting(8), [[0, 12]]) }] }] },
 
   { id: "bad-harvest", act: 2, rounds: [{ id: "main", level: badHarvest, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
@@ -107,7 +107,7 @@ export const levels: PlayLevel[] = [
     const l = id === "shortages" ? surge(1.5, 5) : surge(7, 4);
     return { id, level: l, playFrom: 2021, rate: "hold", startRate: 0, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
       shocks: [{ id: "reopening", input: "demand", icon: "spending" }, { id: "shortages", input: "supply", icon: "shipping" }], news: [{ id: "reopening", at: 2021 }, { id: "shortages", at: 2021.4 }, { id: "war", at: 2022.2 }, { id: "easing", at: 2022.7 }],
-      goals: [goal("inflation", "max", 2025, 2027, { below: 3 }), goal("unemployment", "max", 2021, 2027, { below: 4.6 })],
+      goals: [goal("inflation", "max", 2025, 2027, { below: 3 }), goal("unemployment", "max", 2021, 2027, { below: 4.8 })],
       compare: [{ id: "early", level: played(l, [[2020, 0], [2021.2, 5], [2023, 3]]) }, { id: "late", level: played(l, [[2020, 0], [2022.2, 5], [2023.5, 3]]) }] };
   }) },
 
@@ -117,7 +117,7 @@ export const levels: PlayLevel[] = [
     compare: [{ id: "rates", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]]) }, { id: "spending", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, spending: 3 }) }, { id: "tax-rise", level: played(floor, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: 2 }) }] }] },
   { id: "bond-desk", act: 3, rounds: [
     { id: "calm", level: calmBonds, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["bondPrice", "bondYield", "inflation"], shocks: [], news: [],
-      goals: [goal("bondPrice", "max", 0, 4, { above: 105 })], compare: [{ id: "up", level: played(calmBonds, [[0, 4], [1, 8]]) }, { id: "down", level: played(calmBonds, [[0, 4], [1, 1]]) }] },
+      goals: [goal("bondPrice", "max", 0, 4, { above: 104 })], compare: [{ id: "up", level: played(calmBonds, [[0, 4], [1, 8]]) }, { id: "down", level: played(calmBonds, [[0, 4], [1, 1]]) }] },
     { id: "doubt", level: doubtedBonds, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["bondPrice", "bondYield", "inflation", "expectedInflation", "trust"],
       shocks: [{ id: "harvest", input: "supply", icon: "harvest" }], news: [{ id: "harvest", at: 0.5 }, { id: "better", at: 1.5 }],
       goals: [goal("bondPrice", "end", 8, 8, { above: 95 })], compare: [{ id: "wait", level: played(doubtedBonds, [[0, 4]]) }, { id: "cut", level: played(doubtedBonds, [[0, 4], [1, 1]]) }, { id: "act", level: played(doubtedBonds, [[0, 4], [0.6, 8], [2.6, 5], [4, 4]]) }] }] },
@@ -131,7 +131,7 @@ export const levels: PlayLevel[] = [
 
   { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 0, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3 } }, gauges: ["unemployment", "inflation", "housePrice", "debt", "borrowingRate"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "boom", at: 1 }, { id: "end", at: 5 }],
-    goals: [goal("unemployment", "max", 0, 12, { below: 8 })],
+    goals: [goal("unemployment", "max", 0, 12, { below: 8 }), goal("inflation", "max", 0, 12, { below: 4 })],
     compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }] }] },
   // The player arrives once the banks are losing money. A deep rate cut a year earlier would also have worked, so the text must not say that rates never help.
   { id: "cushion", act: 4, rounds: [{ id: "main", level: houses(90, 14), playFrom: 6.5, rate: "auto", levers: ["rate", "rescue"], leverLimits: { rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "rate", "borrowingRate", "cushion", "housePrice"],

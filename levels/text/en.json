@@ -4,7 +4,7 @@
     "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. All is calm, until the biggest factory gets into trouble.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 5.9% the whole time, about half the damage of doing nothing. Finish above 4.5%, or shops can no longer find people to hire.",
+        "goal": "Keep [[unemployment]] below 6% the whole time. If you do nothing, it gets close to 7%. Finish above 4.5%, or shops can no longer find people to hire.",
         "predict": [
           {
             "question": "Suppose you wait until unemployment is clearly rising, then cut the rate to 0%. What happens over the next few months?",
@@ -106,7 +106,7 @@
       "restless": {
         "name": "Restless",
         "situation": "People here expect inflation of 8%. The rate starts at the same 5%, and now you can change it.",
-        "goal": "Bring [[inflation]] below 5% by the end of year 4.",
+        "goal": "Bring [[inflation]] below 7% by the end of year 4.",
         "predict": [
           {
             "question": "In Restless, people expect prices to rise by 8% a year. What does the same 5% rate do?",
@@ -120,7 +120,7 @@
           }
         ],
         "won": "You set the rate well above the inflation people expected, so borrowing had a real cost again.",
-        "lost": "Compare your rate with the inflation people expect. As long as the rate is lower, borrowing pays, and people keep buying. Here it takes about 12%, set early."
+        "lost": "Compare your rate with the inflation people expect. As long as the rate is lower, borrowing pays, and people keep buying. Here it takes about 11% or 12%, set early."
       }
     },
     "why": "What matters is the [[real-interest-rate]]: the rate minus the inflation people expect. The same 5% was strict in one town and generous in the other. So a rate is never high or low by itself. This is also why a central bank has to raise its rate by more than inflation rises. If it raises by less, borrowing gets cheaper in real terms, even though the number on the news goes up.",
@@ -275,7 +275,7 @@
       "shortages": {
         "name": "First story: shortages",
         "situation": "In this version, most of the push comes from missing parts, blocked ports and expensive energy.",
-        "goal": "Keep [[inflation]] below 3% from 2025 on, and [[unemployment]] below 4.6% the whole time.",
+        "goal": "Keep [[inflation]] below 3% from 2025 on, and [[unemployment]] below 4.8% the whole time.",
         "predict": [
           {
             "question": "Suppose you raise the rate to 5% in spring 2021, a year before the real central bank began. What happens to the surge?",
@@ -294,7 +294,7 @@
       "shoppers": {
         "name": "Second story: shoppers",
         "situation": "In this version, much more of the push comes from people buying. Shortages are still there.",
-        "goal": "The same goal: inflation below 3% from 2025 on, and unemployment below 4.6% the whole time.",
+        "goal": "The same goal: inflation below 3% from 2025 on, and unemployment below 4.8% the whole time.",
         "predict": [
           {
             "question": "In 2022, which figure tells you that this is a different story?",
@@ -401,7 +401,7 @@
       "calm": {
         "name": "A trusted central bank",
         "situation": "Nothing special is happening in this town. The rate is 4%.",
-        "goal": "Get the price of your bond above 105.",
+        "goal": "Get the price of your bond above 104.",
         "predict": [
           {
             "question": "The central bank raises its rate from 4% to 8%. What happens to the price of the bond you already own?",
@@ -533,7 +533,7 @@
     "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 8% for all twelve years. Nearly everything that goes wrong starts with the boom.",
+        "goal": "Keep [[unemployment]] below 8% and [[inflation]] below 4% for all twelve years. Nearly everything that goes wrong starts with the boom.",
         "predict": [
           {
             "question": "During the boom, house prices rise by about half. What does inflation do?",
@@ -743,7 +743,7 @@
         "lost": "Try to help the banks before the panic rather than after it, and be ready to stand behind them when it comes. If inflation went too high, the rate was too low for too long."
       }
     },
-    "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
+    "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up after a year or two mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
     "real": "In reality, unemployment peaked at 10% in October 2009. House prices fell by about 30% from 2006 to 2009. The Federal Reserve cut its rate from 5.25% in September 2007 to almost 0% in December 2008. The government put capital into banks from October 2008, stood behind much of their borrowing, and passed large spending and tax packages.",
     "leftOut": "The slump is too mild: when the model follows history it peaks at 6.7%, and the real one reached 10%. Your actions also look easier than they were. In 2007 few people saw how bad it would be, and Congress would hardly have paid for banks that still looked fine. Rescues cost nothing extra here, but they can encourage new risks, which is called [[moral-hazard]]. Many people are still angry that banks were saved while families lost their homes.",
     "shocks": {
