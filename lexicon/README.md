@@ -20,7 +20,7 @@ The game's economic concepts in plain language, for tooltips and links. Data onl
 
 `links` in `concepts.json` says which way one concept pushes another: `up`, `down`, or `steady` (keeps it in place). For `bond`, up and down mean its price. For `savers`, up means more people leaving their money in the bank.
 A link from a concept to itself means it feeds on itself.
-Each link has one sentence per language, at most 90 characters, stored under `from>to`. The same sentence serves both tooltips: what this concept pushes on, and what pushes on it.
+Each link has one sentence per language, at most 90 characters, stored under `from>to`. It stays on screen whatever is happening, so where a link works both ways, name both. The same sentence serves both tooltips: what this concept pushes on, and what pushes on it.
 Every link follows a rule in `../engine/MODEL.md`. If the real world has a link the engine leaves out, it goes in the text or the `note`, not in `links`.
 
 ## Mentioning a concept in game text
