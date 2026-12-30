@@ -4,19 +4,54 @@
       "name": "banque centrale",
       "short": "L’institution publique qui fixe le principal [[interest-rate]] d’un pays ou d’un groupe de pays, comme la BCE pour la zone euro.",
       "more": "Son rôle principal est en général de garder une [[inflation]] faible et stable. Beaucoup de banques centrales veillent aussi à l’emploi, et elles peuvent prêter aux banques en difficulté.",
+      "jargon": [
+        {
+          "term": "faucon",
+          "means": "une personne qui s’inquiète surtout de l’inflation et préfère des taux plus hauts"
+        },
+        {
+          "term": "colombe",
+          "means": "une personne qui s’inquiète surtout de l’emploi et préfère des taux plus bas"
+        }
+      ],
       "wikipedia": "Banque_centrale"
+    },
+    "spending": {
+      "name": "dépenses",
+      "short": "Tout ce qu’achètent les gens, les entreprises et l’État. Le jeu les compare à ce que le pays peut produire sans forcer.",
+      "more": "Les dépenses des uns sont les revenus des autres, donc une baisse passe des commerces aux salariés, puis revient aux commerces. Les dépenses réagissent lentement aux taux d’intérêt, en un an environ.",
+      "jargon": [
+        {
+          "term": "demande globale",
+          "means": "toutes les dépenses d’une économie"
+        }
+      ],
+      "wikipedia": "Demande_globale"
     },
     "interest-rate": {
       "name": "taux d’intérêt",
       "short": "Le prix à payer pour emprunter de l’argent, en pourcentage par an.",
-      "more": "La [[central-bank]] fixe un taux à court terme, et les autres taux ont tendance à suivre. Les banques prêtent plus cher que ce taux, et l’écart se creuse quand elles vont mal.",
-      "note": "Le jeu ignore l’écart habituel. Il ne montre que le surcoût qui apparaît quand les banques vont mal.",
+      "more": "La [[central-bank]] fixe un taux à court terme, et les autres taux ont tendance à suivre. Les banques prêtent plus cher que ce taux, donc c’est le [[loan-cost]] que les gens paient vraiment.",
+      "jargon": [
+        {
+          "term": "resserrement",
+          "means": "une hausse des taux"
+        },
+        {
+          "term": "assouplissement",
+          "means": "une baisse des taux"
+        },
+        {
+          "term": "point de base",
+          "means": "un centième de point de pourcentage : 25 points de base font 0,25 %"
+        }
+      ],
       "wikipedia": "Taux_d'intérêt"
     },
     "unemployment": {
       "name": "chômage",
       "short": "Parmi les personnes qui travaillent ou cherchent un emploi, la part de celles qui n’en ont pas.",
-      "more": "Il ne tombe jamais à zéro, car il y a toujours des gens entre deux emplois. Il réagit aussi avec retard, car les entreprises attendent avant d’embaucher ou de licencier.",
+      "more": "Il ne tombe jamais à zéro, car il y a toujours des gens entre deux emplois. Il réagit aussi avec environ six mois de retard, car les entreprises attendent avant d’embaucher ou de licencier.",
       "wikipedia": "Chômage"
     },
     "gdp-growth": {
@@ -35,24 +70,48 @@
       "name": "inflation",
       "short": "La vitesse à laquelle les prix augmentent dans l’ensemble, en pourcentage par an.",
       "more": "Quand l’inflation baisse, les prix continuent en général à monter, mais moins vite. Ils ne baissent que si l’inflation passe sous zéro : c’est la [[deflation]]. Beaucoup de banques centrales visent environ 2 % par an.",
+      "jargon": [
+        {
+          "term": "atterrissage en douceur",
+          "means": "faire baisser l’inflation sans provoquer de récession"
+        }
+      ],
       "wikipedia": "Inflation"
     },
     "expectations": {
       "name": "anticipations",
       "short": "Ce que les gens pensent que l’[[inflation]] sera dans les années à venir.",
       "more": "Les anticipations peuvent se réaliser d’elles-mêmes. Des salariés qui s’attendent à 5 % de hausse des prix demandent 5 % d’augmentation, et des commerçants qui s’attendent à payer plus cher augmentent leurs prix dès maintenant.",
+      "jargon": [
+        {
+          "term": "ancrées",
+          "means": "se dit d’anticipations qui restent proches de l’objectif, quoi que fassent les prix aujourd’hui"
+        }
+      ],
       "wikipedia": "Anticipation_(économie)"
     },
     "real-interest-rate": {
       "name": "taux d’intérêt réel",
       "short": "Le [[interest-rate]] moins l’[[inflation]] à laquelle les gens s’attendent. Il montre ce que coûte vraiment un emprunt.",
       "more": "Prenons un emprunt à 5 %. Si les prix et les salaires montent de 8 % par an, il devient plus facile à rembourser avec le temps. S’ils montent de 2 %, ces mêmes 5 % pèsent vraiment.",
+      "jargon": [
+        {
+          "term": "taux nominal",
+          "means": "le taux avant d’en retirer l’inflation"
+        }
+      ],
       "wikipedia": "Taux_d'intérêt_réel"
     },
     "supply-shock": {
       "name": "choc d’offre",
       "short": "Un événement soudain qui rend la production plus difficile ou plus chère, comme une mauvaise récolte ou une flambée du prix du pétrole.",
       "more": "Il fait monter les prix et détruit des emplois en même temps. La [[central-bank]] ne peut pas régler les deux avec un seul [[interest-rate]] : combattre l’un aggrave l’autre.",
+      "jargon": [
+        {
+          "term": "stagflation",
+          "means": "une forte inflation et un fort chômage en même temps"
+        }
+      ],
       "wikipedia": "Choc_d'offre"
     },
     "credibility": {
@@ -70,8 +129,19 @@
     },
     "stimulus": {
       "name": "relance budgétaire",
+      "label": "dépenses publiques",
       "short": "Quand l’État dépense plus ou baisse les impôts pour soutenir une économie affaiblie.",
       "more": "Elle est surtout utile quand le [[interest-rate]] est déjà proche de zéro et ne peut plus beaucoup aider. Pour la plupart des économistes, une baisse d’impôts a moins d’effet qu’une dépense publique du même montant, car les gens en épargnent une partie. L’ampleur de l’écart fait débat.",
+      "jargon": [
+        {
+          "term": "politique budgétaire",
+          "means": "ce que l’État décide pour ses dépenses et les impôts"
+        },
+        {
+          "term": "austérité",
+          "means": "le contraire de la relance : dépenser moins ou taxer plus pour réduire le déficit"
+        }
+      ],
       "wikipedia": "Politique_de_relance"
     },
     "budget-deficit": {
@@ -91,12 +161,18 @@
       "name": "obligation",
       "short": "Un prêt qui peut s’acheter et se vendre. Celui qui détient l’obligation touche des intérêts chaque année, puis récupère la somme prêtée à la fin.",
       "more": "Les États empruntent en vendant des obligations. Comme on peut les revendre avant la fin, leur prix monte et descend, même quand l’emprunteur est parfaitement sûr.",
+      "jargon": [
+        {
+          "term": "coupon",
+          "means": "les intérêts qu’une obligation verse chaque année"
+        }
+      ],
       "wikipedia": "Obligation_(finance)"
     },
     "yield": {
       "name": "rendement",
       "short": "Ce que rapporte chaque année une [[bond]] achetée au prix d’aujourd’hui et gardée jusqu’à la fin.",
-      "more": "Prenons une ancienne obligation qui verse 4 par an pour 100 prêtés. Si les nouvelles versent 8, personne ne paiera 100 pour l’ancienne. Son prix baisse jusqu’à ce que les deux se valent. Donc quand les rendements montent, le prix des obligations baisse.",
+      "more": "Prenons une ancienne obligation qui verse 4 par an pour 100 prêtés. Si les nouvelles versent 8, personne ne paiera 100 pour l’ancienne. Son prix baisse jusqu’à ce que les deux se valent. Donc quand les rendements montent, le prix des obligations baisse. Les rendements bougent moins que le taux de la banque centrale, car les épargnants s’attendent à ce que ce taux revienne à la normale.",
       "wikipedia": "Rendement_(finance)"
     },
     "quantitative-easing": {
@@ -104,6 +180,12 @@
       "short": "Quand une [[central-bank]] crée de l’argent pour acheter beaucoup d’[[bond|obligations]], en général parce que le [[interest-rate]] est déjà proche de zéro.",
       "more": "Ces achats font monter le prix des obligations et baisser leur [[yield]], ce qui rend les prêts à long terme moins chers. Leur effet sur le reste de l’économie fait débat.",
       "note": "On ne peut pas s’en servir dans le jeu.",
+      "jargon": [
+        {
+          "term": "QE",
+          "means": "le sigle anglais, pour « quantitative easing »"
+        }
+      ],
       "wikipedia": "Assouplissement_quantitatif"
     },
     "deflation": {
@@ -113,17 +195,36 @@
       "note": "Dans le jeu, les prix baissent moins qu’ils ne l’ont fait pendant la Grande Dépression et au Japon.",
       "wikipedia": "Déflation"
     },
+    "house-prices": {
+      "name": "prix des logements",
+      "short": "Le prix auquel les logements se vendent, par rapport à la normale.",
+      "more": "Ils bougent lentement, sur environ deux ans. Les acheteurs pensent souvent que la dernière hausse va continuer, ce qui fait encore monter les prix, jusqu’au jour où ça s’arrête. La même chose se produit à la baisse.",
+      "jargon": [
+        {
+          "term": "bulle",
+          "means": "des prix qui montent surtout parce que les acheteurs s’attendent à ce qu’ils montent"
+        }
+      ],
+      "wikipedia": "Bulle_immobilière"
+    },
     "private-debt": {
       "name": "dette privée",
+      "label": "dette des ménages",
       "short": "Ce que doivent les ménages et les entreprises, par opposition à la [[public-debt|dette de l’État]].",
       "more": "Emprunter augmente les dépenses aujourd’hui, rembourser les réduit plus tard. La dette peut s’accumuler sans bruit quand tout va bien, et aggraver la crise suivante.",
       "note": "Le jeu ne suit que ce que les ménages doivent sur leur logement.",
+      "jargon": [
+        {
+          "term": "désendettement",
+          "means": "rembourser ses dettes au lieu d’emprunter davantage"
+        }
+      ],
       "wikipedia": "Dette_privée"
     },
     "collateral": {
       "name": "garantie d’un prêt",
       "short": "Un bien de valeur, comme une maison, que le prêteur peut récupérer si l’emprunteur ne rembourse pas.",
-      "more": "Quand les prix de l’immobilier montent, les gens peuvent emprunter plus en mettant leur logement en garantie. Quand ils baissent, un logement peut finir par valoir moins que le prêt qu’il garantit.",
+      "more": "Quand les [[house-prices]] montent, les gens peuvent emprunter plus en mettant leur logement en garantie. Quand ils baissent, un logement peut finir par valoir moins que le prêt qu’il garantit.",
       "wikipedia": "Collatéral_(finance)"
     },
     "bank-capital": {
@@ -131,6 +232,46 @@
       "short": "La part de l’argent d’une banque qui appartient à ses propriétaires. Quand des prêts ne sont pas remboursés, c’est elle qui absorbe les premières pertes.",
       "more": "Ce n’est pas une réserve de billets mise de côté. C’est ce qui resterait aux propriétaires une fois que la banque aurait payé tout ce qu’elle doit. Quand les fonds propres s’amenuisent, la banque prête moins et plus cher. Quand il n’y en a plus, elle est [[cash-or-broke|insolvable]].",
       "wikipedia": "Fonds_propres_réglementaires"
+    },
+    "loan-cost": {
+      "name": "coût du crédit",
+      "short": "Le [[interest-rate]] que les gens et les entreprises paient vraiment pour emprunter. C’est le taux de la banque centrale, plus ce que la banque ajoute.",
+      "more": "Les banques ajoutent davantage quand elles manquent de [[bank-capital]] ou de liquidités. C’est pourquoi le crédit peut rester cher même après une baisse du taux de la [[central-bank]].",
+      "note": "Le jeu ignore ce que les banques ajoutent en temps normal. Il ne compte que le supplément quand elles vont mal.",
+      "jargon": [
+        {
+          "term": "spread",
+          "means": "l’écart entre deux taux, ici entre un crédit et le taux de la banque centrale"
+        }
+      ],
+      "wikipedia": "Spread_de_crédit"
+    },
+    "bank-rescue": {
+      "name": "sauvetage bancaire",
+      "label": "nouveaux fonds propres",
+      "short": "Quand l’État met de l’argent public dans une banque pour remplacer ce qu’elle a perdu.",
+      "more": "La banque retrouve des [[bank-capital]] et peut de nouveau prêter à des taux normaux. C’est souvent impopulaire, car ses propriétaires ont pris le risque et ce sont les contribuables qui paient.",
+      "jargon": [
+        {
+          "term": "renflouement",
+          "means": "sauver une entreprise en lui apportant de l’argent"
+        },
+        {
+          "term": "recapitalisation",
+          "means": "donner de nouveaux fonds propres à une banque"
+        }
+      ]
+    },
+    "savers": {
+      "name": "épargnants",
+      "short": "Les gens et les entreprises qui laissent leur argent à la banque. Le jeu montre combien l’y laissent.",
+      "more": "D’habitude, ils n’y touchent pas. S’ils pensent que la banque peut faire faillite, ils le retirent, et voir les autres partir en inquiète encore plus. Quand beaucoup partent en même temps, c’est une [[bank-run]].",
+      "jargon": [
+        {
+          "term": "[[bank-run]]",
+          "means": "beaucoup d’épargnants qui partent en même temps"
+        }
+      ]
     },
     "bank-run": {
       "name": "panique bancaire",
@@ -142,13 +283,27 @@
       "name": "à court de liquidités ou insolvable",
       "short": "Deux problèmes différents pour une banque. À court de liquidités, elle possède assez mais ne peut pas payer aujourd’hui. Insolvable, elle doit plus que tout ce qu’elle possède.",
       "more": "Un prêt peut sauver une banque à court de liquidités. Une banque insolvable a besoin de nouveaux [[bank-capital]], et un prêt ne fait que retarder le problème. En pleine panique, il est difficile de les distinguer, et une banque qui reste trop longtemps à court de liquidités peut finir insolvable.",
+      "jargon": [
+        {
+          "term": "illiquide",
+          "means": "à court de liquidités"
+        }
+      ],
       "wikipedia": "Crise_de_liquidité"
     },
     "lender-of-last-resort": {
       "name": "prêteur en dernier ressort",
+      "label": "liquidités d’urgence",
       "short": "Celui qui prête aux banques quand plus personne ne veut le faire. C’est en général la [[central-bank]].",
       "more": "Savoir qu’il est là peut suffire à calmer une [[bank-run]]. Il peut sauver une banque [[cash-or-broke|à court de liquidités]], mais pas une banque qui a vraiment perdu l’argent.",
       "wikipedia": "Prêteur_en_dernier_ressort"
+    },
+    "deposit-guarantee": {
+      "name": "garantie des dépôts",
+      "short": "La promesse que les épargnants récupéreront leur argent même si leur banque fait faillite.",
+      "more": "Elle arrête une [[bank-run]] en supprimant la raison de se précipiter. Beaucoup de pays en ont une, jusqu’à un montant maximal par personne et par banque.",
+      "note": "Le jeu ignore un effet secondaire, l’[[moral-hazard]].",
+      "wikipedia": "Fonds_de_garantie_des_dépôts_et_de_résolution"
     },
     "moral-hazard": {
       "name": "aléa moral",
@@ -166,38 +321,49 @@
     }
   },
   "links": {
-    "interest-rate>gdp-growth": "Quand emprunter coûte plus cher, les gens et les entreprises dépensent moins, environ un an plus tard.",
-    "gdp-growth>unemployment": "Quand l’économie croît plus vite que d’habitude, les entreprises embauchent, environ six mois plus tard.",
-    "recession>unemployment": "Les entreprises vendent moins et suppriment des emplois, environ six mois plus tard.",
-    "unemployment>inflation": "Quand beaucoup de gens sont au chômage, les salaires et les prix montent moins vite. Quand presque tout le monde a un emploi, ils montent plus vite.",
-    "inflation>expectations": "Au bout d’un moment, les gens s’attendent à l’inflation qu’ils voient autour d’eux. Moins ils font confiance à la banque centrale, plus l’effet est fort.",
-    "expectations>inflation": "Les gens qui s’attendent à des prix plus élevés demandent de meilleurs salaires et augmentent leurs propres prix.",
-    "interest-rate>real-interest-rate": "Si les gens s’attendent à la même inflation qu’avant, un taux plus élevé est un vrai coût en plus.",
-    "expectations>real-interest-rate": "Plus les gens s’attendent à une forte inflation, moins un même taux coûte vraiment.",
-    "real-interest-rate>gdp-growth": "C’est ce coût qui compte vraiment quand les gens décident d’emprunter et de dépenser.",
+    "interest-rate>spending": "Quand emprunter coûte plus cher, les gens et les entreprises dépensent moins.",
+    "spending>unemployment": "Quand les entreprises vendent plus, elles embauchent. Sinon, elles licencient.",
+    "spending>gdp-growth": "Quand les dépenses repartent, les entreprises produisent plus : l’économie croît.",
+    "gdp-growth>unemployment": "Quand l’économie croît plus vite que d’habitude, les entreprises embauchent.",
+    "recession>unemployment": "Les entreprises vendent moins, donc elles suppriment des emplois.",
+    "unemployment>inflation": "Quand le travail est rare, les salaires et les prix montent moins vite.",
+    "inflation>expectations": "Au bout d’un moment, les gens s’attendent à l’inflation qu’ils voient.",
+    "expectations>inflation": "Ceux qui s’attendent à des hausses demandent plus de salaire et vendent plus cher.",
+    "inflation>spending": "Plus on s’attend à de l’inflation, moins un emprunt coûte vraiment.",
+    "interest-rate>real-interest-rate": "Si les anticipations ne changent pas, un taux plus élevé coûte vraiment plus.",
+    "expectations>real-interest-rate": "Plus on s’attend à de l’inflation, moins un même taux coûte vraiment.",
+    "real-interest-rate>spending": "C’est ce coût qui compte quand les gens décident d’emprunter ou non.",
     "supply-shock>inflation": "Les coûts bondissent, et les entreprises les répercutent sur leurs prix.",
-    "supply-shock>gdp-growth": "Les gens paient plus cher ce qui a augmenté, et il leur reste moins pour tout le reste.",
-    "inflation>credibility": "Plus l’inflation reste longtemps loin de son objectif, moins les gens font confiance à la banque centrale.",
-    "credibility>expectations": "Les gens qui croient à l’objectif continuent de s’y attendre, même après une flambée des prix.",
-    "stimulus>gdp-growth": "Plus d’argent est dépensé, donc les entreprises vendent et produisent plus.",
-    "stimulus>budget-deficit": "L’État dépense plus ou reçoit moins. Une partie du coût revient par les impôts quand l’économie repart.",
+    "supply-shock>spending": "Ce qui a augmenté prend plus d’argent, et il en reste moins pour le reste.",
+    "inflation>credibility": "Plus l’inflation rate longtemps son objectif, moins on croit la banque centrale.",
+    "credibility>expectations": "Ceux qui croient à l’objectif s’y attendent encore, même après une flambée.",
+    "stimulus>spending": "L’État achète plus, ou laisse aux gens plus d’argent à dépenser.",
+    "stimulus>budget-deficit": "L’État dépense plus ou reçoit moins.",
     "recession>budget-deficit": "Les gens gagnent moins, donc ils paient moins d’impôts.",
     "budget-deficit>public-debt": "Le déficit de chaque année est emprunté, et s’ajoute à la dette.",
-    "public-debt>budget-deficit": "L’État paie chaque année des intérêts sur sa dette, et davantage quand les taux sont élevés.",
-    "inflation>public-debt": "Les prix et les revenus montent mais pas la somme due, donc la dette diminue par rapport à l’économie.",
-    "interest-rate>yield": "Les épargnants peuvent gagner plus ailleurs, donc ils en attendent aussi plus des obligations. Les rendements bougent moins que le taux lui-même, car les épargnants s’attendent à ce qu’il revienne à la normale.",
-    "expectations>yield": "Les épargnants qui s’attendent à plus d’inflation demandent un rendement plus élevé pour compenser.",
+    "public-debt>budget-deficit": "L’État paie chaque année des intérêts sur sa dette.",
+    "inflation>public-debt": "Les revenus montent mais pas la somme due, donc la dette pèse moins.",
+    "interest-rate>yield": "Quand les épargnants gagnent plus ailleurs, ils en veulent plus des obligations.",
+    "expectations>yield": "Pour compenser l’inflation attendue, les épargnants veulent un rendement plus élevé.",
     "yield>bond": "Quand les nouvelles obligations rapportent plus, le prix des anciennes baisse.",
-    "recession>deflation": "Quand les gens dépensent moins, les entreprises augmentent moins vite leurs prix, ou même les baissent.",
-    "deflation>private-debt": "Les revenus baissent mais pas la somme due, donc les dettes pèsent plus lourd.",
-    "real-interest-rate>collateral": "Quand emprunter coûte vraiment plus cher, les acheteurs peuvent payer moins pour une maison, donc les logements perdent de la valeur.",
-    "collateral>private-debt": "Quand les logements valent plus, les banques prêtent davantage aux propriétaires.",
-    "private-debt>gdp-growth": "Tant que la dette augmente, une partie de l’argent emprunté est dépensée. Quand il faut la réduire, les dépenses baissent.",
-    "private-debt>bank-capital": "Quand les gens doivent plus que ce que vaut leur logement, certains prêts ne sont jamais remboursés, et les banques subissent la perte.",
-    "bank-capital>gdp-growth": "Les banques qui ont assez de fonds propres prêtent à des taux normaux. Quand ils s’amenuisent, les prêts deviennent chers et les gens dépensent moins.",
-    "bank-capital>bank-run": "Les gens risquent moins de se précipiter aux guichets d’une banque capable d’absorber ses pertes.",
-    "bank-run>bank-capital": "Pour trouver de l’argent très vite, les banques bradent ce qu’elles possèdent, et perdent de l’argent.",
-    "bank-run>recession": "Les banques à court de liquidités arrêtent de prêter, donc les gens dépensent moins et des emplois disparaissent.",
-    "lender-of-last-resort>bank-run": "Quand les banques ont de quoi payer tous ceux qui le demandent, les gens cessent de se précipiter."
+    "recession>deflation": "Quand peu de gens achètent, les entreprises freinent leurs prix, ou les baissent.",
+    "deflation>private-debt": "Les revenus baissent mais pas la somme due, donc les dettes pèsent plus.",
+    "house-prices>house-prices": "Les acheteurs pensent que la dernière hausse ou baisse va continuer.",
+    "house-prices>private-debt": "Quand les logements valent plus, les banques prêtent plus aux propriétaires.",
+    "private-debt>spending": "Une partie des nouveaux emprunts est dépensée. Rembourser en laisse moins.",
+    "private-debt>bank-capital": "Quand on doit plus que ne valent les logements, certains prêts sont perdus.",
+    "interest-rate>loan-cost": "Les banques répercutent le taux de la banque centrale sur tous les emprunteurs.",
+    "loan-cost>spending": "Quand le crédit est plus cher, les gens empruntent moins et achètent moins.",
+    "loan-cost>house-prices": "Quand le crédit est plus cher, les acheteurs peuvent payer moins pour un logement.",
+    "bank-capital>loan-cost": "Les banques qui manquent de fonds propres font payer plus cher chaque prêt.",
+    "bank-rescue>bank-capital": "L’argent public remplace ce que les banques ont perdu.",
+    "bank-rescue>budget-deficit": "L’argent mis dans les banques sort du budget de l’État.",
+    "bank-capital>savers": "On laisse son argent à une banque capable d’absorber ses pertes.",
+    "savers>savers": "Chaque personne qui part inquiète la suivante.",
+    "savers>bank-capital": "Quand les épargnants fuient, les banques bradent leurs biens pour les payer.",
+    "savers>loan-cost": "Les banques à court de liquidités font payer plus cher chaque prêt.",
+    "bank-run>recession": "Les banques à court de liquidités prêtent moins, donc les gens dépensent moins.",
+    "lender-of-last-resort>savers": "Si les banques peuvent payer tout le monde, rien ne sert de se précipiter.",
+    "deposit-guarantee>savers": "Quand l’épargne est protégée, inutile de se précipiter."
   }
 }

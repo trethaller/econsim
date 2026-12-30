@@ -5,12 +5,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-type Entry = { name: string; short: string; more: string; note?: string; wikipedia: string };
+type Entry = { name: string; label?: string; short: string; more: string; note?: string; jargon?: { term: string; means: string }[]; wikipedia?: string };
 type Language = { concepts: Record<string, Entry>; links: Record<string, string> };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (file: string) => JSON.parse(readFileSync(join(here, file), "utf8"));
-const { concepts, links } = read("concepts.json") as { concepts: { id: string; level: number }[]; links: { from: string; to: string; push: string }[] };
+const { concepts, links } = read("concepts.json") as { concepts: { id: string; level: number }[]; links: { from: string; to: string; push: string; level?: number }[] };
 const ids = concepts.map((c) => c.id), linkIds = links.map((l) => `${l.from}>${l.to}`);
 const problems: string[] = [];
 const expect = (ok: boolean, problem: string) => { if (!ok) problems.push(problem); };
@@ -38,17 +38,24 @@ for (const file of languages) {
   sameKeys(file, Object.keys(language.concepts), ids);
   sameKeys(file, Object.keys(language.links), linkIds);
   for (const [id, e] of Object.entries(language.concepts)) {
-    for (const k of ["name", "short", "more", "wikipedia"] as const) expect(!!e[k]?.trim(), `${file}: ${id} has no ${k}`);
+    for (const k of ["name", "short", "more"] as const) expect(!!e[k]?.trim(), `${file}: ${id} has no ${k}`);
     expect(!!e.note === !!read("en.json").concepts[id]?.note, `${file}: ${id} has a note in only one of this language and English`);
     expect((e.short ?? "").replace(/\[\[[^\]|]*\|?|\]\]/g, "").length <= 180, `${file}: ${id} short text is too long for a tooltip`);
+    for (const j of e.jargon ?? []) {
+      expect(!!j.term?.trim() && !!j.means?.trim(), `${file}: ${id} has jargon without a term or a meaning`);
+      checkText(`${file}: ${id}`, `${j.term} ${j.means}`);
+    }
     for (const k of ["short", "more", "note"] as const) {
       checkText(`${file}: ${id}`, e[k] ?? "");
       expect(!(e[k] ?? "").includes(`[[${id}`), `${file}: ${id} links to itself`);
     }
   }
-  for (const [id, text] of Object.entries(language.links)) checkText(`${file}: ${id}`, text);
+  for (const [id, text] of Object.entries(language.links)) {
+    checkText(`${file}: ${id}`, text);
+    expect(text.length <= 90, `${file}: ${id} is ${text.length} characters, too long for the side panel`);
+  }
   // French puts a non-breaking space before these signs, so that they never start a line.
-  const texts = [...Object.values(language.concepts).flatMap((e) => [e.short, e.more, e.note ?? ""]), ...Object.values(language.links)];
+  const texts = [...Object.values(language.concepts).flatMap((e) => [e.short, e.more, e.note ?? "", ...(e.jargon ?? []).map((j) => j.means)]), ...Object.values(language.links)];
   if (file === "fr.json") for (const t of texts) expect(!/[^\u00a0\u202f][:;?!%»]|«[^\u00a0\u202f]/.test(t), `fr.json: needs a non-breaking space in "${t.slice(0, 50)}..."`);
 }
 for (const file of process.argv.slice(2)) checkText(file, readFileSync(file, "utf8"));
