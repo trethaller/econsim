@@ -11,6 +11,8 @@
   const p = $derived(b.part), at = (px: number, least: number) => Math.max(least, px * b.k), text = $derived(valueText(p, s.snap));
   // How far prices have come since the player took over. Inflation is the speed, prices are the distance.
   const prices = $derived(b.id === "inflation" ? s.shownSnaps.slice(0, s.view + 1).reduce((a, x, i) => (i > s.playMonth ? a * (1 + x.inflation / 1200) : a), 100) : 0);
+  /** On small cards a long second line would push the number up, so it goes. */
+  const under = $derived.by(() => { const x = outside ? t(b.w < 150 ? "outside-short" : "outside") : b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.unit ? t(`unit.${p.unit}`) : ""; return b.w < 130 && x.length > 10 ? "" : x; });
   /** Long names, more common in French, get smaller letters instead of being cut. */
   const title = $derived.by(() => { const most = Math.min(20, at(16.5, 13.5)); return Math.max(name.length > 22 ? at(11.5, 11) : at(12.5, 11.5), Math.min(most, (b.w - at(18, 15) - most * 1.7) / (name.length * 0.485))); });
   const face = $derived(Math.min(b.h - at(29, 24) - 8, b.w * 0.43));
@@ -20,7 +22,7 @@
   <span class="head" style="height:{at(29, 24)}px;font-size:{title}px"><Icon name={p.icon} size={at(18, 15)} /><span class="name">{name}</span></span>
   <span class="body">
     <span class="face" style="width:{face}px;height:{face}px"><Instrument part={p} snap={s.snap} glide={s.playing ? s.glide : 0} /></span>
-    <span class="read"><b style="font-size:{at(text.length > 6 ? 21 : 24, 17)}px">{text}</b><small style="font-size:{Math.min(17, at(14.5, 12.5))}px">{outside ? t(b.w < 150 ? "outside-short" : "outside") : b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.unit ? t(`unit.${p.unit}`) : ""}</small><Spark part={p} snaps={s.shownSnaps} view={s.view} /></span>
+    <span class="read"><b style="font-size:{at(text.length > 6 ? 21 : 24, 17)}px">{text}</b><small style="font-size:{Math.min(17, at(14.5, 12.5))}px">{under}</small><Spark part={p} snaps={s.shownSnaps} view={s.view} /></span>
   </span>
 </button>
 

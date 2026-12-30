@@ -23,7 +23,7 @@
     return { id: l.id, text: t(`loop.${l.id}`), x: at.reduce((a, n) => a + n.x + n.w / 2, 0) / at.length, y: at.reduce((a, n) => a + n.y + n.h / 2, 0) / at.length };
   }));
   const heat = $derived(Object.fromEntries(s.loops.map((l) => [l.id, l.heat(s.snap)])));
-  const spots = $derived(labels(nodes, wires.filter((w) => w.link.change).map((w) => ({ id: w.link.from + ">" + w.link.to, text: t(`change.${w.link.change}`), at: w.at })), loops, W, H));
+  const spots = $derived(labels(nodes, wires.filter((w) => w.link.change).map((w) => ({ id: w.link.from + ">" + w.link.to, text: t(`change.${w.link.change}`), at: w.at })), loops, W, H, wires));
 
   const size = (cv: HTMLCanvasElement) => { const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; const g = cv.getContext("2d")!; g.setTransform(d, 0, 0, d, 0, 0); return g; };
   let ink: Ink | undefined;

@@ -7,7 +7,7 @@
   import { ICONS } from "../lib/icons.ts";
   import { valueText } from "../board/geometry.ts";
   import Chip from "./Chip.svelte";
-  let { blocked, session: s, text, names, column, nudge, onplay, onresults, onrestart }: { blocked: boolean; session: Session; text: LevelText; names: (id: string) => string; column: number; nudge: boolean; onplay: () => void; onresults: () => void; onrestart: () => void } = $props();
+  let { covered, blocked, session: s, text, names, column, nudge, onplay, onresults, onrestart }: { /** A message lies over the lower part. */ covered: boolean; blocked: boolean; session: Session; text: LevelText; names: (id: string) => string; column: number; nudge: boolean; onplay: () => void; onresults: () => void; onrestart: () => void } = $props();
 
   const SIDE = 176, RIGHT = 98, AXIS = 22, TOP = 24;
   let W = $state(0), H = $state(0);
@@ -16,9 +16,9 @@
   const compare = $derived(s.done && s.others.length > 0);
   // A lever has no causes on the board, so its lanes show what it sets in motion instead, nearest first.
   const after = $derived.by(() => { const seen = [p.id]; for (let i = 0; i < seen.length; i++) for (const l of s.links) if (l.from === seen[i] && !seen.includes(l.to)) seen.push(l.to); return seen.slice(1); });
-  const lanes = $derived((causes.length ? causes : after).slice(0, compare ? 1 : H > 206 ? 3 : 2).map((id) => s.byId[id]));
+  const lanes = $derived((causes.length ? causes : after).slice(0, covered ? 0 : compare ? 1 : H > 206 ? 3 : 2).map((id) => s.byId[id]));
   /** After the end, the runs to compare need a row of buttons, so there is room for one cause only. */
-  const row = 32, bigH = $derived(Math.max(40, H - AXIS - TOP - lanes.length * row - (compare ? 44 : 6)));
+  const row = 32, bigH = $derived(Math.max(40, H - AXIS - TOP - lanes.length * row - (covered ? 82 : compare ? 44 : 6)));
   const main = $derived(s.shownSnaps), others = $derived(s.done ? s.others.filter((o) => o.id !== s.shown) : []), mineToo = $derived(s.done && s.shown !== "you" ? s.snaps : null);
   const goals = $derived(s.round.goals.filter((g) => g.metric === p.metric));
 
@@ -119,7 +119,7 @@
 
 <style>
   section { display: flex; height: 100%; padding: 6px 0 4px; background: var(--panel); border-top: 1.5px solid var(--line); user-select: none; -webkit-user-select: none; }
-  .time { flex: none; display: flex; flex-direction: column; gap: 9px; padding: 8px 0 0 10px; margin-right: 14px; } time { font: 700 21px/1.1 var(--title); font-variant-numeric: tabular-nums; } .keys { display: flex; gap: 6px; } .keys .key { flex: 1; height: 54px; display: grid; place-items: center; } .keys svg { width: 25px; } .fast { background: var(--key-edge); border-bottom-color: var(--key-dim); } .time .btn { padding: 4px; min-height: 42px; }
+  .time { flex: none; display: flex; flex-direction: column; gap: 9px; padding: 8px 0 0 10px; margin-right: 14px; } time { font: 700 21px/1.1 var(--title); font-variant-numeric: tabular-nums; } .keys { display: flex; gap: 6px; } .keys .key { flex: 1; height: 54px; display: grid; place-items: center; } .keys svg { width: 25px; } .fast { background: var(--key-ink); color: var(--key); border-bottom-color: var(--key-edge); box-shadow: inset 0 0 0 2px var(--key); } .time .btn { padding: 4px; min-height: 42px; }
   .blocked .time, .blocked .side, .blocked .chart { opacity: 0.4; }
   .nudge { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { box-shadow: 0 0 0 8px #ece6d833; } }
   .side { position: relative; flex: none; } .me { display: flex; gap: 8px; padding-top: 14px; line-height: 1.15; } .me svg { width: 25px; height: 25px; flex: none; } .me b { display: block; font: 700 18px/1.15 var(--title); } .me span { font: 500 16px/1.25 var(--title); color: var(--dim); font-variant-numeric: tabular-nums; }

@@ -86,14 +86,15 @@ export function wires(links: Link[], all: Box[]): Wire[] {
 }
 
 /** Finds a free place for each label: a tag may slide along its link, and a loop's name may move away from the middle of its loop. */
-export function labels(cards: Box[], tags: { id: string; text: string; at: (t: number) => P }[], loops: { id: string; text: string; x: number; y: number }[], W: number, H: number): Record<string, P> {
+export function labels(cards: Box[], tags: { id: string; text: string; at: (t: number) => P }[], loops: { id: string; text: string; x: number; y: number }[], W: number, H: number, wires: Wire[] = []): Record<string, P> {
+  const dots = wires.flatMap((w) => Array.from({ length: 21 }, (_, i) => w.at(i / 20)));
   const taken = cards.map((b) => [b.x, b.y, b.x + b.w, b.y + b.h]), out: Record<string, P> = {};
-  const put = (id: string, text: string, tries: P[]) => {
+  const put = (id: string, text: string, tries: P[], clear = false) => {
     const w = (text.length * 7.2 + 42) / 2, h = 16;
     let best = tries[0], least = Infinity;
     for (const [x0, y0] of tries) {
       const x = Math.max(w + 4, Math.min(W - w - 4, x0)), y = Math.max(h + 4, Math.min(H - h - 4, y0));
-      const over = taken.reduce((a, r) => a + Math.max(0, Math.min(x + w, r[2]) - Math.max(x - w, r[0])) * Math.max(0, Math.min(y + h, r[3]) - Math.max(y - h, r[1])), 0);
+      const over = taken.reduce((a, r) => a + Math.max(0, Math.min(x + w, r[2]) - Math.max(x - w, r[0])) * Math.max(0, Math.min(y + h, r[3]) - Math.max(y - h, r[1])), 0) + (clear ? 60 * dots.filter(([a, b]) => Math.abs(a - x) < w + 8 && Math.abs(b - y) < h + 8).length : 0);
       if (over < least - 1) { least = over; best = [x, y]; }
       if (!over) break;
     }
@@ -101,6 +102,6 @@ export function labels(cards: Box[], tags: { id: string; text: string; at: (t: n
     taken.push([best[0] - w, best[1] - h, best[0] + w, best[1] + h]);
   };
   for (const t of tags) put(t.id, t.text, [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].map(t.at));
-  for (const l of loops) put(l.id, l.text, [0, 24, 48, 72, 96, 120].flatMap((d) => (d ? [0, 1, 2, 3, 4, 5, 6, 7].map((i): P => [l.x + Math.cos((i * Math.PI) / 4) * d, l.y + Math.sin((i * Math.PI) / 4) * d]) : [[l.x, l.y] as P])));
+  for (const l of loops) put(l.id, l.text, [0, 24, 48, 72, 96, 120].flatMap((d) => (d ? [0, 1, 2, 3, 4, 5, 6, 7].map((i): P => [l.x + Math.cos((i * Math.PI) / 4) * d, l.y + Math.sin((i * Math.PI) / 4) * d]) : [[l.x, l.y] as P])), true);
   return out;
 }

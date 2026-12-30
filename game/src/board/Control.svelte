@@ -40,7 +40,7 @@
     {#snippet button(d: 1 | -1)}<button class="step" disabled={locked || (d < 0 ? v <= limits[0] : v >= limits[1])} aria-label="{name}: {t(d < 0 ? 'lower' : 'higher')}" onclick={() => nudge(d)}>{d < 0 ? "\u2212" : "+"}</button>{/snippet}
     {#if box.big}
       <div class="face">{@render knob()}<span>{num(p.range[0], 0)}</span><span>{num(p.range[1], 0)}</span></div>
-      <div class="row">{@render button(-1)}<b class="v">{text}{#if auto}<small>{t("auto")}</small>{/if}</b>{@render button(1)}</div>
+      <div class="row">{@render button(-1)}<b class="v" class:tight={text.length > 5}>{text}{#if auto}<small>{t("auto")}</small>{/if}</b>{@render button(1)}</div>
     {:else}
       <div class="row">{@render button(-1)}{@render knob()}{@render button(1)}</div><b class="v low">{text}{#if auto}<small>{t("auto")}</small>{/if}</b>
     {/if}
@@ -54,6 +54,7 @@
   .row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
   .step { flex: none; width: 50px; height: 50px; border-radius: 9px; background: var(--key-top); border-bottom: 3px solid var(--key-edge); font: 600 30px/1 var(--title); } .step:active { border-bottom-width: 0; transform: translateY(2px); } .step:disabled { opacity: 0.4; }
   .v { font-size: 23px; white-space: nowrap; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; } .v small { display: block; font-size: 14px; color: var(--key-dim); } .low { font-size: 20px; margin-top: 3px; } .low small { display: inline; margin-left: 6px; }
+  .tight { font-size: 18.5px; letter-spacing: -0.01em; }
   .face { position: relative; display: grid; place-items: center; flex: 1; min-height: 0; } .face span { position: absolute; bottom: 0; left: 2px; font: 600 14px/1 var(--title); color: var(--key-dim); } .face span + span { left: auto; right: 2px; }
   .knob { flex: none; cursor: grab; touch-action: none; border-radius: 50%; } .turning { cursor: grabbing; } .knob:hover, .turning { filter: brightness(1.12); }
   .switch { display: flex; align-items: center; justify-content: space-between; flex: 1; width: 100%; } .switch b { font-size: 19px; } .switch i { display: block; width: 66px; height: 34px; padding: 4px; border-radius: 17px; background: var(--key-edge); transition: background 160ms; } .switch u { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--key-top); transition: transform 160ms; } .switch .on { background: var(--key-ink); } .switch .on u { transform: translateX(32px); }

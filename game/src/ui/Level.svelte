@@ -82,7 +82,7 @@
                 {#if !s.watching}<p><Rich text={(s.won ? words.won : words.lost) ?? ""} /></p>{#if !s.won && misses > 1 && words.hint}<p><b>{t("hint")}</b> <Rich text={words.hint} /></p>{/if}{/if}
                 {#each questions as x, i}{#if guesses[i] !== undefined}<h3>{t("your-guess")}</h3><p>{guesses[i] === x.answer ? t("guess-right") : t("guess-wrong", { a: x.options[guesses[i]], b: x.options[x.answer] })} <Rich text={x.why} /></p>{/if}{/each}
               </div>
-              {#if last}<div><h3>{t("why")}</h3><p><Rich text={text.why} /></p>{#if text.real}<details><summary>{t("real")}</summary><p><Rich text={text.real} /></p></details>{/if}{#if text.leftOut}<details><summary>{t("left-out")}</summary><p><Rich text={text.leftOut} /></p></details>{/if}</div>{/if}</div>
+              {#if last}<div><details open={s.won || s.watching}><summary>{t("why")}</summary><p><Rich text={text.why} /></p></details>{#if text.real}<details><summary>{t("real")}</summary><p><Rich text={text.real} /></p></details>{/if}{#if text.leftOut}<details><summary>{t("left-out")}</summary><p><Rich text={text.leftOut} /></p></details>{/if}</div>{/if}</div>
               <div class="acts"><button class="btn" onclick={() => { step = "play"; }}>{t("look-back")}</button>{#if !s.watching}<button class="btn" class:main={!s.won} onclick={restart}>{t("try-again")}</button>{/if}
                 {#if !last}<button class="btn" class:main={s.won || s.watching} onclick={nextRound}>{t("next-round", { name: text.rounds[level.rounds[index + 1].id].name ?? "" })}</button>{:else if onnext}<button class="btn" class:main={s.won || s.watching} onclick={onnext}>{t("next-level")}</button>{:else}<button class="btn" class:main={s.won} onclick={onhome}>{t("all-done")}</button>{/if}</div>
             {/if}
@@ -92,7 +92,7 @@
     </div>
     <Panel session={s} {text} {names} />
   </div>
-  <Dock blocked={step !== "play"} session={s} {text} {names} {column} nudge={step === "play" && !s.playing && !s.done && !s.news && (coach === 2 || (!coach && s.now === s.playMonth))} onplay={press} onresults={() => (step = "results")} onrestart={restart} />
+  <Dock covered={step === "play" && !!(s.news || s.missed || coach)} blocked={step !== "play"} session={s} {text} {names} {column} nudge={step === "play" && !s.playing && !s.done && !s.news && (coach === 2 || (!coach && s.now === s.playMonth))} onplay={press} onresults={() => (step = "results")} onrestart={restart} />
   {#if step === "play"}
     {#if s.news}<div class="bar" role="status"><Icon name="event" size={30} /><p>{text.news[s.news]}</p><button class="btn main" onclick={read}>{t("go-on")}</button></div>
     {:else if s.missed}<div class="bar" role="status"><p>{t("goal-missed", { goal: `${names(CONCEPT[s.missed.metric as Metric]!)} ${goalWords(s.missed, round)}` })}</p><button class="btn main" onclick={() => s.goBack()}>{t("go-back")}</button><button class="btn" onclick={() => s.play()}>{t("play-on")}</button></div>

@@ -61,7 +61,7 @@
 
 <style>
   aside { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 30px; mask-image: linear-gradient(#000 calc(100% - 30px), #0000); background: var(--panel); border-left: 1.5px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-  header { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; } header svg { width: 29px; flex: none; } h2 { font-size: 22px; } .long { font-size: clamp(18px, 1.55vw, 22px); }
+  header { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; } header svg { width: 29px; flex: none; } h2 { font-size: 22px; } .long { font-size: clamp(17px, 1.48vw, 22px); }
   .q { position: relative; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--dim); border-radius: 50%; font: 700 14px/1 var(--title); }
   .q::after { content: ""; position: absolute; inset: -13px; }
   .q.small { width: 23px; height: 23px; font-size: 14px; }
