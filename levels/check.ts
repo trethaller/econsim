@@ -1,0 +1,93 @@
+// Checks play.ts against the engine: every goal can be met, the tempting mistakes miss it, and the text files are complete.
+//   node check.ts      add -v for the figures
+import { existsSync, readFileSync } from "node:fs";
+import { run } from "../engine/src/index.ts";
+import type { Level, Point } from "../engine/src/index.ts";
+import { levels, played } from "./play.ts";
+import type { Goal, Metric, Round } from "./play.ts";
+
+const verbose = process.argv.includes("-v"), problems: string[] = [];
+const expect = (ok: boolean, problem: string) => { if (!ok) problems.push(problem); };
+const value = (r: Point[], g: Pick<Goal, "metric" | "stat" | "from" | "to">) => {
+  const v = r.filter((p) => p.year >= g.from - 1e-6 && p.year <= g.to + 1e-6).map((p) => p[g.metric]);
+  return g.stat === "end" ? v.at(-1)! : g.stat === "max" ? Math.max(...v) : Math.min(...v);
+};
+const met = (r: Point[], g: Goal) => { const v = value(r, g); return v > (g.above ?? -Infinity) && v < (g.below ?? Infinity); };
+const round = (key: string): Round => { const [l, r] = key.split("/"); return levels.find((x) => x.id === l)!.rounds.find((x) => x.id === (r ?? "main"))!; };
+const compared = (key: string, id: string): Level => round(key).compare.find((c) => c.id === id)!.level;
+const crisis = round("crisis-2008").level, slow = round("slow-tap").level, seventies = round("seventies").level, japan = round("japan/admit").level, dep = round("depression").level;
+const late = (l: Level, t: number, cash: number, rescue: number) => played(l, null, { from: t, to: t + 2, emergencyCash: cash }, { from: t, to: t + 1, rescue });
+
+/** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
+const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
+  "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [0.4, 0], [3.5, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
+  "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]])] },
+  "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]])] },
+  "bad-harvest": { win: ["wait"], miss: ["fight", played(round("bad-harvest").level, [[0, 4], [1, 0]])] },
+  promise: { win: ["act"], miss: ["wait", played(round("promise").level, [[0, 4], [1, 1]])] },
+  seventies: { win: ["history", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1982.5, 8], [1985, 5]])], miss: ["timid", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1981, 8]])] },
+  "surge/shortages": { win: ["late"], miss: ["early", played(round("surge/shortages").level, [[2020, 0]])] },
+  "surge/shoppers": { win: ["late", "early"], miss: [played(round("surge/shoppers").level, [[2020, 0]])] },
+  floor: { win: ["spending"], miss: ["rates", "tax-rise", played(round("floor").level, [[0, 3], [0.5, 0]], { from: 0.75, to: 8, spending: 3 })] },
+  "bond-desk/calm": { win: ["down"], miss: ["up"] },
+  "bond-desk/doubt": { win: ["act"], miss: ["wait", "cut"] },
+  "falling-prices/goods": { win: ["leave"], miss: ["help"] },
+  "falling-prices/spending": { win: ["help"], miss: ["leave", played(round("falling-prices/spending").level, [[0, 2], [1, 0]])] },
+  "borrowed-houses": { win: ["spending"], miss: ["leave"] },
+  cushion: { win: ["refill"], miss: ["rates", played(round("cushion").level, [[0, "auto"], [6.5, 0]])] },
+  "queue/sound": { win: ["cash", "both"], miss: ["nothing", late(round("queue/sound").level, 2, 0.8, 0), late(round("queue/sound").level, 0.25, 0, 4)] },
+  "queue/broke": { win: ["both"], miss: ["nothing", "cash", late(round("queue/broke").level, 0.25, 0, 4)] },
+  "london-1866": { win: ["history", played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 })], miss: ["nothing", "rate-only"] },
+  "crisis-2008": { win: [played(crisis, null, { from: 2007, to: 2008, rescue: 2 }, { from: 2008.7, to: 2020, guarantee: 0.9 })],
+    miss: ["nothing", "history", played(crisis, null, { from: 2008.7, to: 2020, guarantee: 0.9 }), played(crisis, [[1998, "auto"], [2008.7, 0]]), played(crisis, [[1998, "auto"], [2007, 0]]), played(crisis, [[1998, "auto"], [2007, 0], [2009, "auto"]])] },
+  depression: { win: ["help-1930"], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 })] },
+  "japan/admit": { win: ["refill"], miss: [japan] },
+};
+
+for (const l of levels) for (const r of l.rounds) {
+  const key = r.id === "main" ? l.id : `${l.id}/${r.id}`, p = plays[key];
+  if (!r.goals.length) { expect(!r.levers.length, `${key}: levers but no goal`); if (verbose) console.log(key, "watch only"); continue; }
+  if (!p) { expect(false, `${key}: no plays to test`); continue; }
+  for (const kind of ["win", "miss"] as const) p[kind].forEach((s, i) => {
+    const points = run(typeof s === "string" ? compared(key, s) : s, { perYear: 24 }), won = r.goals.every((g) => met(points, g)), name = typeof s === "string" ? s : `other ${i}`;
+    expect(won === (kind === "win"), `${key}: "${name}" should ${kind}`);
+    if (verbose) console.log(key.padEnd(24), kind.padEnd(5), name.padEnd(10), r.goals.map((g) => `${g.metric} ${g.stat} ${value(points, g).toFixed(2)} (${g.above ? "above " + g.above : "below " + g.below})`).join(", "));
+  });
+}
+
+/** The engine must agree with what the predictions and explanations say. */
+const top = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "max", from, to: 1e9 }), low = (l: Level, metric: Metric, from = -1e9) => value(run(l, { perYear: 24 }), { metric, stat: "min", from, to: 1e9 }), last = (l: Level, metric: Metric) => run(l).at(-1)![metric];
+const facts: Record<string, boolean> = {
+  "slow-tap: jobless still rises half a year after a cut at year 1": (() => { const r = run(played(slow, [[0, 4], [1, 0]]), { perYear: 24 }), u = (t: number) => r[Math.round(t * 24)].unemployment; return u(1.25) > u(1); })(),
+  "too-hot: extra jobs come with inflation that keeps climbing": last(compared("too-hot", "jobs"), "inflation") > 8,
+  "is-5-high: 5% cools the first town and heats the second": last(played(round("is-5-high/calm").level, [[0, 5]]), "unemployment") > 5.3 && last(compared("is-5-high/restless", "five"), "unemployment") < 4.5,
+};
+for (const [f, ok] of Object.entries(facts)) expect(ok, `not true in the engine: ${f}`);
+export { facts, top, low, last, compared, round };
+
+/** Text: same shape in both languages, and one entry for every id used in play.ts. */
+const files = ["en", "fr"].map((x) => new URL(`./text/${x}.json`, import.meta.url)).filter((f) => existsSync(f));
+const texts = files.map((f) => JSON.parse(readFileSync(f, "utf8")));
+const shape = (x: unknown): unknown => (Array.isArray(x) ? x.map(shape) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, shape(v)])) : typeof x === "number" ? x : typeof x);
+if (texts.length === 2) for (const id of new Set([...Object.keys(texts[0]), ...Object.keys(texts[1])])) expect(JSON.stringify(shape(texts[0][id])) === JSON.stringify(shape(texts[1][id])), `text: ${id} differs in shape between the languages`);
+for (const [i, t] of texts.entries()) for (const l of levels) {
+  const x = t[l.id], where = `${["en", "fr"][i]}: ${l.id}`;
+  if (!x) { if (process.argv.includes("--all")) problems.push(`${where}: no text`); continue; }
+  for (const k of ["title", "situation", "why", "leftOut"]) expect(!!x[k]?.trim(), `${where}: no ${k}`);
+  const same = (what: string, have: object | undefined, want: string[]) => expect([...Object.keys(have ?? {})].sort().join() === [...new Set(want)].sort().join(), `${where}: ${what} has ${Object.keys(have ?? {})}, needs ${[...new Set(want)]}`);
+  same("rounds", x.rounds, l.rounds.map((r) => r.id)); same("shocks", x.shocks, l.rounds.flatMap((r) => r.shocks.map((s) => s.id))); same("news", x.news, l.rounds.flatMap((r) => r.news.map((n) => n.id)));
+  same("compare", x.compare, l.rounds.flatMap((r) => r.compare.map((c) => c.id))); same("who", x.who, l.rounds.flatMap((r) => r.levers));
+  for (const r of l.rounds) {
+    const y = x.rounds?.[r.id] ?? {};
+    expect(!!y.goal?.trim(), `${where}/${r.id}: no goal`);
+    expect(!!y.won === !!r.goals.length && !!y.lost === !!r.goals.length, `${where}/${r.id}: won and lost go with goals`);
+    for (const g of r.goals) { const n = String(g.above ?? g.below); expect(y.goal.includes(i ? n.replace(".", ",") : n), `${where}/${r.id}: the goal does not say ${n}`); }
+    for (const q of y.predict ?? []) expect(q.options?.length >= 2 && q.options.length <= 4 && q.answer >= 0 && q.answer < q.options.length && !!q.why, `${where}/${r.id}: bad prediction`);
+  }
+  const all = JSON.stringify(x);
+  expect(!/—|'/.test(all), `${where}: long dash or straight apostrophe`);
+  if (i === 1) expect(!/[^\u00a0\u202f"][:;?!%»](?=[\s"])|«[^\u00a0\u202f]/.test(all.replace(/":/g, "")), `${where}: needs a non-breaking space`);
+}
+for (const p of problems) console.log(p);
+console.log(problems.length ? `${problems.length} problems` : `OK: ${levels.length} levels, text for ${texts.map((t) => Object.keys(t).length).join(" and ")}`);
+process.exitCode = problems.length ? 1 : 0;

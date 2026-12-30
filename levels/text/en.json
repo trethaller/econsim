@@ -1,0 +1,138 @@
+{
+  "slow-tap": {
+    "title": "The slow tap",
+    "situation": "You run the [[central-bank]] of a town. Its biggest factory is about to pay out less in wages, so the whole town will have less to spend. Your one tool is the [[interest-rate]]. A lower rate makes borrowing cheaper, so people and companies spend more.",
+    "rounds": {
+      "main": {
+        "goal": "Keep [[unemployment]] below 5.9% the whole time, about half the damage of doing nothing. Finish above 4.5%, or shops can no longer find people to hire.",
+        "predict": [
+          {
+            "question": "Suppose you wait until unemployment is clearly rising, then cut the rate to 0%. What happens over the next few months?",
+            "options": [
+              "Unemployment falls right away",
+              "Unemployment stops rising right away",
+              "Unemployment keeps rising for a while"
+            ],
+            "answer": 2,
+            "why": "Lower rates take about a year to change spending, and companies wait about six months more before they hire or fire. For a while, unemployment still follows what happened before your cut."
+          }
+        ],
+        "won": "You acted while unemployment still looked fine, and you put the rate back once the town had recovered.",
+        "lost": "Look at when you moved the rate, and when unemployment answered. If it went too high, move earlier. If it ended too low, put the rate back sooner."
+      }
+    },
+    "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait for unemployment to look bad, the worst is already on its way. That is why central banks act on forecasts and accept that they will sometimes be wrong. Look at [[gdp-growth]] too: it can be strong while many people are still out of work, because growth is a speed and unemployment depends on how far the town has fallen.",
+    "leftOut": "You were told when the factory would cut back and when it would recover. Real central banks have to guess. Prices are switched off here, so keeping the rate at 0% looks almost free. The next level shows what it costs.",
+    "shocks": {
+      "employer": {
+        "name": "Main employer",
+        "link": "When it pays less in wages, the town has less to spend."
+      }
+    },
+    "news": {
+      "cutback": "The factory has lost a big customer. It is cutting hours and wages.",
+      "recovery": "The factory has new orders. Wages are back to normal."
+    },
+    "compare": {
+      "nothing": "Doing nothing",
+      "early": "Cutting early"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  },
+  "too-hot": {
+    "title": "Too hot",
+    "situation": "A building boom has started and it is not going to stop soon. Everyone is hiring, and people spend more than the town can produce. Prices are now part of the game, so you also watch [[inflation]].",
+    "rounds": {
+      "main": {
+        "goal": "Bring inflation below 2.5% by the end of year 12, and keep [[unemployment]] below 6% along the way.",
+        "predict": [
+          {
+            "question": "Suppose you cut the rate to 1% to create even more jobs, and leave it there. What does inflation do?",
+            "options": [
+              "It rises a little, then settles",
+              "It keeps climbing, year after year",
+              "It rises, then comes back to 2% by itself"
+            ],
+            "answer": 1,
+            "why": "When companies can’t find workers, they raise wages and then prices. People start to expect higher prices, so the next raises are bigger still."
+          }
+        ],
+        "won": "You cooled the town early and gently. Unemployment went back to normal, and inflation went back to about 2%.",
+        "lost": "If inflation ended too high, the rate was too low for too long. If unemployment went too high, the rate was too high. Here, somewhere around 7% is enough."
+      }
+    },
+    "why": "Extra [[spending]] creates jobs at first, but the town can only produce so much. After that, more spending mostly means higher prices. The bargain does not last either: once people get used to rising prices, keeping unemployment that low takes more inflation every year. Most economists agree that this trade works for a while and not forever.",
+    "leftOut": "In this model, normal unemployment is 5% and you know it. In real life nobody can measure that number well, and it changes over time. That makes it hard to tell a healthy boom from one that is too hot.",
+    "shocks": {
+      "boom": {
+        "name": "Building boom",
+        "link": "Building sites hire and pay well, so the town spends more."
+      }
+    },
+    "news": {
+      "boom": "Cranes are going up all over town. Builders say they have work for years."
+    },
+    "compare": {
+      "jobs": "Chasing jobs, 1% rate",
+      "cool": "Cooling early, 7% rate"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  },
+  "is-5-high": {
+    "title": "Is 5% high?",
+    "situation": "Two towns are alike in every way but one. In Calmwater, people expect prices to rise by 2% a year. In Restless, they expect 8%, because that is what they have been living with. Both central banks charge 5%.",
+    "rounds": {
+      "calm": {
+        "name": "Calmwater",
+        "situation": "People here expect [[inflation]] of 2%. The rate stays at 5%. Just watch.",
+        "goal": "Watch what a 5% rate does to this town.",
+        "predict": [
+          {
+            "question": "People in Calmwater expect prices to rise by 2% a year. What does a 5% rate do?",
+            "options": [
+              "It slows the town down",
+              "It heats the town up",
+              "Nothing much"
+            ],
+            "answer": 0,
+            "why": "Borrowing costs 5% and prices rise by about 2%, so a loan really costs about 3% a year. That is a little more than normal here, so people borrow and spend less."
+          }
+        ]
+      },
+      "restless": {
+        "name": "Restless",
+        "situation": "People here expect inflation of 8%. The rate starts at the same 5%, and now you can change it.",
+        "goal": "Bring [[inflation]] below 5% by the end of year 4.",
+        "predict": [
+          {
+            "question": "In Restless, people expect prices to rise by 8% a year. What does the same 5% rate do?",
+            "options": [
+              "It slows the town down",
+              "It heats the town up",
+              "Nothing much"
+            ],
+            "answer": 1,
+            "why": "If prices and wages rise by 8% and a loan costs 5%, borrowing leaves you better off. So people borrow and buy now, and prices rise even faster."
+          }
+        ],
+        "won": "You set the rate well above the inflation people expected, so borrowing had a real cost again.",
+        "lost": "Compare your rate with the inflation people expect. As long as the rate is lower, borrowing pays, and people keep buying. Here it takes about 12%, set early."
+      }
+    },
+    "why": "What matters is the [[real-interest-rate]]: the rate minus the inflation people expect. The same 5% was strict in one town and generous in the other. So a rate is never high or low by itself. This is also why a central bank has to raise its rate by more than inflation rises. If it raises by less, borrowing gets cheaper in real terms, even though the number on the news goes up.",
+    "leftOut": "Here everyone in a town expects the same thing. Real people disagree, and surveys and markets often give different answers. The people of Restless also expect whatever inflation has been lately. Level 5 shows what changes when they trust the central bank.",
+    "shocks": {},
+    "news": {},
+    "compare": {
+      "five": "Rate kept at 5%",
+      "twelve": "Rate raised to 12%"
+    },
+    "who": {
+      "rate": "Central bank"
+    }
+  }
+}
