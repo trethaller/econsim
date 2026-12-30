@@ -272,7 +272,7 @@
     },
     "savers": {
       "name": "savers",
-      "short": "The people and companies who keep their money in a bank. The game shows how many are leaving it there.",
+      "short": "The people and companies who keep their money in a bank. The game shows how many still keep it there.",
       "more": "They usually leave it alone. If they think the bank may fail, they take it out, and seeing others leave makes more of them nervous. When many leave at once, it is a [[bank-run]].",
       "jargon": [
         {
