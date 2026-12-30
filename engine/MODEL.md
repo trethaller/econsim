@@ -35,7 +35,7 @@ A bank can look doomed for two separate reasons:
 - **It has lost money.** Its cushion is thin. Only refilling it (`rescue`) fixes this.
 - **It is out of cash.** More people want their money than it can pay out today, even if every loan is good. Lending it cash (`emergencyCash`) fixes this, and still helps when it comes late.
 
-So a big enough scare can break a healthy bank, and a rumour can break a weak one. Lending to a bank that has lost its money only buys time.
+So a big enough scare can break a healthy bank, and a rumour can break a weak one. Lending to a bank that has lost its money only buys time. Emergency cash is a loan that must be repaid, so levels should end it: the engine doesn't force that, and cash that never ends would cure any run.
 A `guarantee` works on people instead of banks: they stop caring whether the bank is sound.
 No threshold is written in the code. With no guarantee, tipping points come out at about a fifth of the cushion gone, or about 30% of people already leaving a healthy bank that keeps 10% in cash.
 A bank with no cash stops lending and sells assets cheaply, which eats its cushion. It also keeps repaid loans as cash, so an untreated panic burns itself out, but only after a decade or so. By then a bank that was only short of cash has often lost its money too, so late help needs both.
@@ -86,7 +86,7 @@ A level is plain data (`Level` in `src/level.ts`), so it can be a `.json` file.
 - **Playing:** `new Simulation(level)`, set `playerRate` and `playerLevers`, call `advance(years)`, read `point()`. `spendingFrom` and `inflationFrom` say why those numbers are where they are.
 - Misspelled names are refused with an error.
 
-**Slumps and the budget.** In a slump tax income falls by itself, which cushions the slump and widens the `deficit`. That cushioning is already inside the engine's normal strength of slumps and recoveries, so there is no separate rule for it. `taxes` is only for changes a government chooses.
+**Slumps and the budget.** In a slump tax income falls by itself, which cushions the slump and widens the `deficit`. That cushioning is already inside the engine's normal strength of slumps and recoveries, so there is no separate rule for it. `taxes` is only for changes a government chooses. That people cut spending by half of a tax change is a middle value for an average household over the short run. Real estimates of what tax changes do to GDP differ widely.
 
 ## Rules for changing the model
 
