@@ -27,7 +27,7 @@ export class Simulation {
   /** Set by a player. Overrides the level's own policy while it is not null. */
   playerRate: number | null = null;
   /** Set by a player. Added to the level's events. */
-  playerLevers: Partial<Pick<Inputs, "spending" | "rescue" | "guarantee" | "emergencyCash">> = {};
+  playerLevers: Partial<Pick<Inputs, "spending" | "taxes" | "rescue" | "guarantee" | "emergencyCash">> = {};
   private ticks = 0;
   private coupon: number;
 

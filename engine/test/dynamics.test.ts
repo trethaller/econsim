@@ -90,7 +90,7 @@ test("a big enough scare breaks a bank that has lost nothing, a small one passes
   assert.ok(calm(run_(4.9, {}, 2)));
   const ps = run_(4.9, {});
   assert.ok(at(ps, 0.6).weakness < 0.01 && at(ps, 0.6).cashShort > 0.3);
-  assert.ok(!calm(ps) && ps.at(-1)!.unemployment > 8);
+  assert.ok(!calm(ps) && top(ps, (p) => p.unemployment).unemployment > 8);
 });
 test("a bank short of cash needs cash: lending stops the run, refilling the cushion does not", () => {
   const lent = run_(4.9, { emergencyCash: 0.9 });
@@ -121,4 +121,29 @@ test("GDP growth matches the change in GDP", () => {
   const ps = run(small({ events: [{ from: 1, to: 4, demand: 3 }] }));
   close(ps[0]!.gdpGrowth, 2, 1e-9);
   close((at(ps, 3).gdp / at(ps, 2).gdp - 1) * 100, (at(ps, 2).gdpGrowth + 4 * at(ps, 2.5).gdpGrowth + at(ps, 3).gdpGrowth) / 6, 0.2);
+});
+test("jobs react to a rate rise before prices do", () => {
+  const half = (trust: boolean, gap: (p: Point) => number) => {
+    const ps = run(small({ years: 11, parts: { trust }, policy: [{ from: 0, rate: 4 }, { from: 1, rate: 5 }] }), { perYear: 48 });
+    const most = gap(top(ps, gap));
+    return when(ps, (p) => gap(p) >= most / 2);
+  };
+  for (const trust of [true, false]) assert.ok(half(trust, (p) => p.unemployment - 5) <= half(trust, (p) => 2 - p.inflation));
+});
+test("lending late still helps, but less than lending at once", () => {
+  const lend = (from: number) => run(small({ parts: all, events: [{ from: 0.5, to: 0.6, scare: 6 }, { from, to: from + 3, emergencyCash: 0.9 }] }));
+  const jobs = (ps: Point[]) => top(ps, (p) => p.unemployment).unemployment;
+  const early = lend(0.75), late = lend(2.5), never = lend(9);
+  assert.ok(jobs(early) < jobs(late) - 0.5 && jobs(late) < jobs(never));
+});
+test("an untreated panic burns itself out, but takes years", () => {
+  const ps = run(small({ years: 25, parts: all, events: [{ from: 0.5, to: 0.6, scare: 6 }] }));
+  assert.ok(at(ps, 4).fear > 0.5 && ps.at(-1)!.fear < 0.05 && ps.at(-1)!.unemployment < 5.5);
+});
+test("raising taxes in a slump to close the deficit makes the slump worse, and spending does more than a tax cut", () => {
+  const go = (help: object) => run(small({ years: 5, events: [{ from: 1, to: 5, demand: -5 }, { from: 2, to: 5, ...help }], policy: [{ from: 0, rate: 4 }] })).at(-2)!;
+  const nothing = go({}), rise = go({ taxes: 2 }), cut = go({ taxes: -2 }), spend = go({ spending: 2 });
+  assert.ok(nothing.deficit > 2.5); // 1.6 in normal times
+  assert.ok(rise.unemployment > nothing.unemployment + 0.3 && rise.deficit < nothing.deficit);
+  assert.ok(spend.unemployment < cut.unemployment && cut.unemployment < nothing.unemployment);
 });

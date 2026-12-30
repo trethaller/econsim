@@ -17,6 +17,7 @@ export const stories: { key: string; level: Level; checks: Check[]; knownGaps: C
     key: "inflation1979", level: cases.inflation1979,
     checks: [
       ["inflation climbs and trust is lost before the turn", (ps) => at(ps, 1978.9).inflation > 4 && at(ps, 1978.9).trust < 0.5],
+      ["the first oil shock brings high inflation and lost jobs together", (ps) => ps.some((p) => p.year > 1974.5 && p.year < 1976.5 && p.inflation > 4.5 && p.unemployment > 5.5)],
       ["real rates rise, then output falls, then jobs", (ps) => {
         const t = turn(ps), r = when(t, (p) => p.realRate > 4), y = when(t, (p) => p.output < -1), u = when(t, (p) => p.unemployment > 6);
         return r < y && y < u && u < Infinity;
@@ -37,11 +38,11 @@ export const stories: { key: string; level: Level; checks: Check[]; knownGaps: C
       ["households pay debt back", (ps) => Math.min(...bust(ps).map((p) => p.borrowing)) < -2],
       ["the central bank cuts most of the way to zero", (ps) => Math.min(...bust(ps).map((p) => p.rate)) < 1.5],
       ["prices never spiral down", (ps) => Math.min(...ps.map((p) => p.inflation)) > -2],
+      ["Lehman's failure sets off a panic, and the rescue ends it", (ps) => top(bust(ps), (p) => p.fear).fear > 0.2 && at(ps, 2010).fear < 0.05],
       ["the economy recovers", (ps) => ps.at(-1)!.unemployment < 5.5],
     ],
     knownGaps: [
       ["unemployment gets near 10%", (ps) => top(bust(ps), (p) => p.unemployment).unemployment > 8],
-      ["a visible panic in autumn 2008, before the rescue stops it", (ps) => top(bust(ps), (p) => p.fear).fear > 0.2],
     ],
   },
   {

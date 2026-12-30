@@ -10,7 +10,7 @@ export const SHARED = {
   jobsPerOutput: 0.5, // 1% less output costs half a point of unemployment. Above normal, the last jobless are the hardest to hire
   jobsSpeed: 2.0, // jobs follow output about 6 months later
   // Inflation and trust
-  overheating: 0.4, // 1% too much spending adds 0.4 points to inflation
+  overheating: 0.4, // half a point less unemployment (1% more output) adds 0.4 points to inflation
   wageStickiness: 0.2, // in a slump that effect fades to a fifth as expected inflation nears zero
   supplyTax: 0.5, // each point of supply shock also takes 0.5% off spending
   expectationSpeed: 1.0, // expectations adjust over about a year
@@ -37,12 +37,15 @@ export const SHARED = {
   panicSpread: 12.0, // how fast fear passes on when banks look doomed, per year
   panicFade: 3.0, // fear fades over about 4 months when banks look sound
   panicSeed: 0.01, // a few people always check first
+  hoarding: 0.1, // a bank that can't pay stops lending and turns repaid loans into cash, closing about 10% of the gap a year
+  relending: 0.5, // once people calm down, banks lend that cash out again over about 2 years
   panicCost: 6.0, // extra borrowing cost, in points, when banks have no cash at all
   fireSale: 0.02, // share of loan value lost each year through forced sales when banks have no cash at all
   // Readouts: nothing in the economy above reacts to these
   growth: 2.0, // how fast the economy's capacity normally grows
   zombieDrag: 0.1, // points of growth lost for each 1% of GDP in bad loans that banks keep hidden (part: banks)
   bondHorizon: 3.0, // savers expect rates to drift back to normal over about 3 years
+  taxesFelt: 0.5, // people cut spending by half of a tax rise and save less for the rest
   automaticBudget: 0.35, // 1% less output adds this much to the yearly deficit
 };
 export type Shared = typeof SHARED;
@@ -95,6 +98,7 @@ export interface State {
   cushion: number; // bank capital, % of GDP
   hiddenLosses: number; // bad loans banks have not admitted yet, % of GDP
   fear: number; // 0 to 1: share of depositors and lenders who have fled
+  hoard: number; // extra cash banks have built up, as a share of deposits (part: panic)
   publicDebt: number; // % of GDP, a readout
   capacity: number; // what the economy can produce at normal effort, 100 at the start, a readout
 }
@@ -104,7 +108,7 @@ export function normalState(c: Config): State {
   return {
     output: 0, unemployment: s.normalUnemployment, expectedInflation: s.inflationTarget, trust: 1,
     rate: s.neutralRate + s.inflationTarget, housePrice: 1, houseTrend: 0,
-    debt: c.parts.debt ? s.normalDebt : 0, cushion: c.parts.banks ? healthyCushion(c) : 0, hiddenLosses: 0, fear: 0, publicDebt: 40, capacity: 100,
+    debt: c.parts.debt ? s.normalDebt : 0, cushion: c.parts.banks ? healthyCushion(c) : 0, hiddenLosses: 0, fear: 0, hoard: 0, publicDebt: 40, capacity: 100,
   };
 }
 const healthyCushion = (c: Config) => c.shared.cushionShare * c.settings.normalDebt;
@@ -121,6 +125,7 @@ export const STANDARD_RULE: RateRule = { onInflation: 1.5, onOutput: 0.5, bias: 
 export const INPUTS = {
   // Levers
   spending: 0, // extra government spending, % of GDP
+  taxes: 0, // tax rise above normal, % of GDP. Negative is a tax cut
   rescue: 0, // public money put into banks, % of GDP per year
   guarantee: 0, // promises depositors their money: raises the backstop to at least this level
   emergencyCash: 0, // lends banks cash to pay this extra share of deposits. A loan, so it refills no cushion
@@ -139,10 +144,11 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x
 /** Everything that follows from the state right now, including why spending and inflation are where they are. */
 export function readings(s: State, x: Inputs, c: Config) {
   const { shared: k, settings: e, parts } = c;
-  // Inflation = what people expect + pressure from spending + cost shocks
-  const slope = s.output > 0 ? 1 : k.wageStickiness + (1 - k.wageStickiness) * clamp(s.expectedInflation / 2, 0, 1);
+  // Inflation = what people expect + pressure from the job market + cost shocks. Prices follow jobs, so they move last.
+  const jobsGap = (e.normalUnemployment - s.unemployment) / k.jobsPerOutput; // as % of output
+  const slope = jobsGap > 0 ? 1 : k.wageStickiness + (1 - k.wageStickiness) * clamp(s.expectedInflation / 2, 0, 1);
   const live = parts.inflation ? 1 : 0;
-  const inflationFrom = { expectations: s.expectedInflation, overheating: live * k.overheating * slope * s.output, supply: live * x.supply };
+  const inflationFrom = { expectations: s.expectedInflation, overheating: live * k.overheating * slope * jobsGap, supply: live * x.supply };
   const inflation = inflationFrom.expectations + inflationFrom.overheating + inflationFrom.supply;
   // Banks: weak banks make borrowing dearer. Weakness counts the losses people can already see coming, so hiding them works, for a while.
   const borrowing = parts.debt ? k.borrowSpeed * (e.normalDebt * s.housePrice - s.debt) : 0;
@@ -151,8 +157,9 @@ export function readings(s: State, x: Inputs, c: Config) {
   const weakness = parts.banks ? clamp(1 - (s.cushion - k.foresight * e.honesty * uncovered) / healthy, 0, 1) : 0;
   const backstop = Math.max(e.backstop, x.guarantee);
   // Withdrawals beyond the cash at hand leave banks unable to pay, even banks that have lost nothing.
-  const cash = Math.min(1, e.cashShare + x.emergencyCash);
-  const cashShort = parts.panic && s.fear > cash ? (s.fear - cash) / (1 - cash) : 0;
+  // cashShort is the share of all deposits that people want back and can't get.
+  const cash = Math.min(1, e.cashShare + s.hoard + x.emergencyCash);
+  const cashShort = parts.panic ? Math.max(0, s.fear - cash) : 0;
   // The danger depositors see: banks look doomed for either reason, and their own money isn't guaranteed.
   const danger = (1 - (1 - weakness) * (1 - cashShort)) * (1 - backstop);
   const strainCost = k.strainCost * weakness;
@@ -165,19 +172,21 @@ export function readings(s: State, x: Inputs, c: Config) {
     panic: -k.rateEffect * reliance * panicCost,
     borrowing: k.spentShare * borrowing,
     government: x.spending,
+    taxes: -k.taxesFelt * x.taxes,
     demand: x.demand,
     supply: -k.supplyTax * x.supply,
   };
   const spendingTarget = Object.values(spendingFrom).reduce((a, b) => a + b, 0);
   const outputTarget = spendingTarget > 0 ? k.overtime * Math.tanh(spendingTarget / k.overtime) : spendingTarget;
   // Readouts
+  const deficit = x.spending - x.taxes + x.rescue - k.automaticBudget * s.output + (s.publicDebt * s.rate) / 100;
   const capacityGrowth = k.growth - (parts.banks ? k.zombieDrag * s.hiddenLosses : 0);
   const gdp = s.capacity * (1 + s.output / 100);
   const gdpGrowth = capacityGrowth + k.spendingSpeed * (outputTarget - s.output);
   // A 10-year yield is the average short rate savers expect: today's, drifting back to normal.
   const normalRate = e.neutralRate + s.trust * e.inflationTarget + (1 - s.trust) * s.expectedInflation;
   const bondYield = normalRate + (s.rate - normalRate) * (k.bondHorizon / 10) * (1 - Math.exp(-10 / k.bondHorizon));
-  return { gdp, gdpGrowth, capacityGrowth, bondYield, outputTarget, cashShort, danger, inflation, inflationFrom, realRate, borrowing, uncovered, weakness, backstop, strainCost, panicCost, borrowingRate: s.rate + strainCost + panicCost, spendingTarget, spendingFrom };
+  return { deficit, gdp, gdpGrowth, capacityGrowth, bondYield, outputTarget, cashShort, danger, inflation, inflationFrom, realRate, borrowing, uncovered, weakness, backstop, strainCost, panicCost, borrowingRate: s.rate + strainCost + panicCost, spendingTarget, spendingFrom };
 }
 export type Readings = ReturnType<typeof readings>;
 
@@ -220,10 +229,11 @@ export function step(state: State, x: Inputs, policy: Policy, c: Config, dt: num
     }
     if (parts.panic) {
       const catching = k.panicSpread * r.danger * (k.panicSeed + s.fear) + x.scare;
+      n.hoard += dt * (k.hoarding * r.cashShort - k.relending * (1 - s.fear) * s.hoard);
       n.fear = clamp(s.fear + dt * (catching * (1 - s.fear) - k.panicFade * (1 - r.danger) * s.fear), 0, 1);
     }
   }
-  n.publicDebt += dt * (x.spending + x.rescue - k.automaticBudget * s.output + (s.publicDebt * (s.rate - r.inflation - r.capacityGrowth)) / 100);
+  n.publicDebt += dt * (r.deficit - (s.publicDebt * (r.inflation + r.capacityGrowth)) / 100);
   n.capacity += (dt * s.capacity * r.capacityGrowth) / 100;
   return n;
 }

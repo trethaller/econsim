@@ -8,8 +8,9 @@ const TIMID = { onInflation: 0.8, onOutput: 0, bias: -0.9 };
 export const inflation1979: Level = {
   name: "The 1970s inflation and the 1979 turn", startYear: 1965, years: 25, parts: { trust: true },
   events: [
-    { from: 1966, to: 1979.75, demand: 2.5, note: "years of overheating" },
-    { from: 1973.5, to: 1974.5, supply: 4, note: "first oil shock" },
+    { from: 1966, to: 1973.75, demand: 3, note: "years of overheating" },
+    { from: 1973.75, to: 1975, supply: 6, note: "first oil shock" },
+    { from: 1975.5, to: 1979.75, demand: 3, note: "overheating again" },
     { from: 1979, to: 1980.5, supply: 4, note: "second oil shock" },
   ],
   policy: [{ from: 1965, rate: TIMID }, { from: 1979.75, rate: { onInflation: 2 } }],
@@ -19,6 +20,7 @@ export const crisis2008: Level = {
   settings: { normalDebt: 70, backstop: 0.5 }, // deposits were insured, short-term funding for shadow banks was not
   events: [
     { from: 2002, to: 2006.5, optimism: 0.22, note: "housing boom" },
+    { from: 2008.7, to: 2008.9, scare: 4, note: "Lehman Brothers fails" },
     { from: 2008.75, to: 2020, guarantee: 0.9, note: "government stands behind banks" },
     { from: 2008.75, to: 2009.75, rescue: 2, note: "bank rescue" },
     { from: 2009, to: 2011, spending: 2, note: "stimulus" },
