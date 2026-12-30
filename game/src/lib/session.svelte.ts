@@ -256,8 +256,11 @@ export class Session {
     }
     if (this.done) { this.pause(); this.onfinish(); }
   }
-  /** Far enough back for another choice to make a difference. */
-  goBack() { this.look(Math.max(this.playMonth, this.now - Math.max(24, this.total * 0.2))); }
+  /** Far enough back for another choice to make a difference, and at a piece of news if there is one, to skip the calm before it. */
+  goBack() {
+    const least = Math.max(this.playMonth, this.now - Math.max(24, this.total * 0.2)), news = this.round.news.map((n) => this.monthOf(n.at)).filter((m) => m >= least && m <= this.now - 9);
+    this.look(news.length ? Math.min(...news) : least);
+  }
   look(month: number) {
     this.pause();
     this.news = this.missed = null;

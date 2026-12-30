@@ -20,9 +20,9 @@
   "off": "Arrêté",
   "auto": "auto",
   "prices": "Prix",
-  "key.up": "hausse, au-dessus de la normale",
-  "key.down": "baisse, sous la normale",
-  "key.coin": "1 % du revenu, ou manquant",
+  "key.up": "au-dessus de la normale",
+  "key.down": "sous la normale",
+  "key.coin": "1 % des revenus en plus",
   "unit.vs-normal": "/ normale",
   "unit.of-workers": "des actifs",
   "unit.of-normal": "du normal",
@@ -160,5 +160,8 @@
   "go-back": "Revenir en arrière",
   "play-on": "Continuer",
   "hint": "Indice :",
-  "outside-short": "extérieur"
+  "outside-short": "extérieur",
+  "key.gone": "1 % des revenus en moins",
+  "coach.auto": "« Auto » veut dire que la banque centrale règle le taux toute seule. Appuyez sur moins ou plus quand vous voulez prendre la main.",
+  "coach.busy": "Il y a beaucoup de choses sur ce tableau. Touchez une carte pour n’éclairer que ses liens. Touchez un endroit vide pour tout éclairer."
 }

@@ -22,7 +22,7 @@
   "prices": "Prices",
   "key.up": "up, above normal",
   "key.down": "down, below normal",
-  "key.coin": "1% of income, or missing",
+  "key.coin": "1% of all income added",
   "unit.vs-normal": "vs normal",
   "unit.of-workers": "of workers",
   "unit.of-normal": "of normal",
@@ -160,5 +160,8 @@
   "go-back": "Go back",
   "play-on": "Play on",
   "hint": "Hint:",
-  "outside-short": "outside"
+  "outside-short": "outside",
+  "key.gone": "1% of all income missing",
+  "coach.auto": "“Auto” means that the central bank sets the rate by itself. Press minus or plus whenever you want to take over.",
+  "coach.busy": "There is a lot on this board. Tap a card to light up only its links. Tap an empty spot to light up everything."
 }

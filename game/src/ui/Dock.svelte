@@ -18,7 +18,7 @@
   const after = $derived.by(() => { const seen = [p.id]; for (let i = 0; i < seen.length; i++) for (const l of s.links) if (l.from === seen[i] && !seen.includes(l.to)) seen.push(l.to); return seen.slice(1); });
   const lanes = $derived((causes.length ? causes : after).slice(0, covered ? 0 : compare ? 1 : H > 206 ? 3 : 2).map((id) => s.byId[id]));
   /** After the end, the runs to compare need a row of buttons, so there is room for one cause only. */
-  const row = 32, bigH = $derived(Math.max(40, H - AXIS - TOP - lanes.length * row - (covered ? 82 : compare ? 44 : 6)));
+  const row = 32, bigH = $derived(Math.max(40, H - AXIS - TOP - lanes.length * row - (covered ? 100 : compare ? 44 : 6)));
   const main = $derived(s.shownSnaps), others = $derived(s.done ? s.others.filter((o) => o.id !== s.shown) : []), mineToo = $derived(s.done && s.shown !== "you" ? s.snaps : null);
   const goals = $derived(s.round.goals.filter((g) => g.metric === p.metric));
 
@@ -71,8 +71,8 @@
   </div>
   <div class="side" style="width:{SIDE}px">
     <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
-    {#if lanes.length}<div class="head" style="top:{TOP + bigH - 14}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
-    {#each lanes as c, i (c.id)}<div class="cause" style="top:{TOP + bigH + 4 + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
+    {#if lanes.length}<div class="head" style="top:{Math.max(TOP + bigH - 14, 54)}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
+    {#each lanes as c, i (c.id)}<div class="cause" style="top:{Math.max(TOP + bigH + 4, 70) + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
   </div>
   <div class="chart" bind:clientWidth={W} bind:clientHeight={H} role="slider" tabindex="0" aria-label={t("time")} aria-valuemin={0} aria-valuemax={s.now} aria-valuenow={s.view}
     onpointerdown={(e) => { dragging = true; e.currentTarget.setPointerCapture(e.pointerId); seek(e); }} onpointermove={(e) => dragging && seek(e)} onpointerup={() => (dragging = false)} onpointercancel={() => (dragging = false)} onkeydown={key}>
