@@ -47,3 +47,17 @@ test("Japan: hiding losses saves jobs now and costs growth later; admitting them
   assert.ok(jobs(hide) < jobs(rescued) && jobs(rescued) < jobs(alone) - 2);
   assert.ok(rescued.at(-1)!.gdp > 1.02 * hide.at(-1)!.gdp);
 });
+
+// See "Why 2008 has a sharp divide" in MODEL.md.
+const zeroFrom = (year: number, parts = {}, until?: number) => {
+  const none = without(crisis2008, "rescue", "spending", "guarantee");
+  const policy = [{ from: 1998, rate: {} }, { from: year, rate: 0 }, ...(until ? [{ from: until, rate: {} }] : [])];
+  return top(after(run({ ...none, years: 22, parts: { ...none.parts, ...parts }, policy }), 2006.5), (p) => p.unemployment).unemployment;
+};
+test("2008: the sharp divide between early and late rate cuts comes from the panic", () => {
+  assert.ok(zeroFrom(2007.5) - zeroFrom(2007) > 3);
+  assert.ok(zeroFrom(2007.5, { panic: false }) - zeroFrom(2007, { panic: false }) < 1);
+});
+test("2008: an early rate cut that is later reversed only postpones the slump", () => {
+  assert.ok(zeroFrom(2007, {}, 2009) > 9);
+});

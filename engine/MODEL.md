@@ -94,12 +94,24 @@ A level is plain data (`Level` in `src/level.ts`), so it can be a `.json` file.
 - Every rule must be explainable in a sentence or two.
 - A level that needs something new gets a part that is off by default.
 
+## Why 2008 has a sharp divide
+
+With no rescue, stimulus or guarantee, holding the rate at 0% from January 2007 keeps unemployment under 5% through 2013. The same cut three months later ends at 9.4%. This is how the panic rule works, not a flaw:
+
+- **A panic has a tipping point.** Fear either fades or feeds itself, so two banks in nearly the same state can end far apart. With the panic part off, the cliff disappears: cutting later costs a little more each time, from 4.9% to 6.9%.
+- **The date is not a lesson.** It depends on how hard Lehman's failure frightens people, which the level sets by hand. A bigger scare catches January too, and a scare a quarter as large spares July. Never teach "January 2007 was the deadline".
+- **Any help for banks removes most of the cliff.** With a guarantee from autumn 2008, a cut in July 2007 peaks at 5.4% instead of 9.5%.
+- **The early cut mostly buys time.** The debt is still there. Hand the rate back to the standard rule in 2009 and unemployment still reaches 9.8%, in 2014 instead of 2013. In 2010, it reaches 9.0% in 2016. Keep zero for good and there is no slump, but a new housing bubble and inflation near 8% by 2020. Raising the rate very slowly from 2010, by half a point a year, does escape (5.7%), because inflation and time shrink the debt. That needs hindsight nobody had in 2007.
+- **The rate isn't too powerful.** One point more for two years lowers house prices by 9% and output by 2% here. [Seventeen countries since 1870](https://www.frbsf.org/research-and-insights/publications/economic-letter/2015/08/measuring-monetary-policy-effect-on-house-prices-speech/) show over 6% and nearly 2%, with a stronger house effect since 1945.
+
+A level that stops before about 2016, or doesn't show inflation and house prices, will make the early cut look like a free win.
+
 ## Known gaps
 
 The tests list these as `todo`, so they stay visible.
 
 - **Slumps are too mild.** Unemployment peaks at 7.4% for 1979 and 6.7% for 2008 (really just under 11% and 10%), and near 12% for 1929 (really 25%). The slump of 1975 reaches about 6% (really 9%).
-- **2008 needs a push.** The autumn 2008 panic starts because the level says Lehman Brothers failed, as 1866 does with Overend Gurney. Without that event, the rescue arrives before fear takes off.
+- **2008 needs a push.** The autumn 2008 panic starts because the level says Lehman Brothers failed, as 1866 does with Overend Gurney. Without that event, the rescue arrives before fear takes off. The scare is equally strong however healthy the banks are, so its size decides exactly when a rate cut comes too late.
 - **Public debt, guarantees and rescues have no cost.** Really, heavy debt can raise borrowing costs, though how much is debated, and guarantees can encourage banks to take risks. Levels that use them should say so.
 - **How fast a panic burns out is a guess.** The model takes about 12 years, far too long. A faster setting would let a bank out of cash recover from a refilled cushion alone, which would blur the difference between the two problems. The wider economy recovered from the panic of 1907 in little over a year.
 - **Prices don't fall enough.** Japan has low inflation but no lasting fall in prices, and 1929 sees prices fall by about 2% a year at worst. Rule 3 is why, and removing the weak-pressure part made prices collapse without end in earlier tests.
@@ -115,4 +127,6 @@ The tests list these as `todo`, so they stay visible.
 ## Not in the model
 
 Trade and exchange rates, gold or silver money (which mattered in 1866 and the 1930s), what drives long-run growth, population, how income splits between workers and owners.
+A limit on lending is not in the model either, but it would be one general lever: cut the loan a home can support by a share. Tried on a copy, a lasting 10% cut from 2002 lowered the unhelped 2008 peak from 9.9% to 6.3%. House prices would not cool, because in this model they don't depend on how much people can borrow.
+
 Pre-1900 cases that turn on any of these need a new part or a different model.
