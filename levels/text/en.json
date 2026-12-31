@@ -526,7 +526,7 @@
         "hint": "When families start to save, cut the rate to 0% and add 5% of public spending. Leave both on."
       }
     },
-    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. History has both. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
+    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Don’t trust [[gdp-growth]] alone, because growth is a speed. If you leave the worried savers alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
     "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
     "shocks": {
       "machines": {

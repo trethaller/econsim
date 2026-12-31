@@ -17,7 +17,7 @@
             "why": "Une baisse des taux met environ un an à changer les dépenses, et les entreprises attendent encore environ six mois avant d’embaucher ou de licencier. Pendant un temps, le chômage dépend encore de ce qui s’est passé avant votre baisse."
           }
         ],
-        "won": "Vous avez agi avant que le chômage monte trop, donc la baisse du taux a eu le temps d’agir. Pourquoi ne pas garder le taux à 0 % pour toujours ? Les prix finiraient par monter. Ce niveau ne le montre pas, mais le suivant oui.",
+        "won": "Vous avez agi avant que le chômage monte trop, donc la baisse du taux a eu le temps de faire effet. Pourquoi ne pas garder le taux à 0 % pour toujours ? Les prix finiraient par monter. Ce niveau ne le montre pas, mais le suivant oui.",
         "lost": "Agissez dès que la nouvelle tombe. Chaque mois d’attente retarde l’effet de la baisse.",
         "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe."
       }
@@ -526,7 +526,7 @@
         "hint": "Quand les familles se mettent à épargner, baissez le taux à 0 % et ajoutez 5 % de dépenses publiques. Gardez les deux."
       }
     },
-    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. L’histoire a connu les deux. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
+    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. Ne vous fiez pas à la seule [[gdp-growth]], car c’est une vitesse. Si vous laissez les épargnants inquiets sans aide, elle revient à 2 %, son niveau normal, en quelques années, mais le chômage reste proche de 9 %. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
     "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
     "shocks": {
       "machines": {
