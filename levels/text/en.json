@@ -4,7 +4,7 @@
     "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. All is calm, until the biggest factory gets into trouble.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 6.2% the whole time. If you do nothing, it gets close to 7%. But don’t push it too low either: if it ends below 4.5%, shops can’t find workers.",
+        "goal": "Keep [[unemployment]] below 6.2% the whole time. If you do nothing, it gets close to 7%.",
         "predict": [
           {
             "question": "Suppose you wait until unemployment is clearly rising, then cut the rate to 0%. What happens over the next few months?",
@@ -17,17 +17,18 @@
             "why": "Lower rates take about a year to change spending, and companies wait about six months more before they hire or fire. For a while, unemployment still follows what happened before your cut."
           }
         ],
-        "won": "You acted while unemployment still looked almost normal, and you put the rate back once the town had recovered.",
-        "lost": "If unemployment went too high, act as soon as the news comes: every month of waiting makes the cut arrive later. If it ended too low, put the rate back up when the factory recovers.",
-        "hint": "Cut the rate to 2% or lower when the news comes, and put it back to 4% when the factory recovers."
+        "won": "You acted while unemployment still looked almost normal, so the lower rate had time to work. Why not keep the rate at 0% forever? Prices are switched off in this town, so you can’t see what that costs. The next level shows it.",
+        "lost": "Act as soon as the news comes. Every month of waiting makes the cut arrive later.",
+        "hint": "Cut the rate to 2% or lower when the news comes."
       }
     },
     "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait until unemployment looks bad, the worst is already on its way. So central banks act on forecasts, and are sometimes wrong. Look at [[gdp-growth]] too: growth is a speed. It can be high while many people are still out of work.",
-    "leftOut": "Real central banks find out late too, and they also have to guess how long the trouble will last. Prices are switched off here, so keeping the rate at 0% looks almost free. The next level shows what it costs.",
+    "leftOut": "Real central banks find out late too, and they also have to guess how long the trouble will last.",
     "shocks": {
       "employer": {
-        "name": "Main employer",
-        "link": "When it pays less in wages, the town has less to spend."
+        "name": "The factory",
+        "link": "When the factory pays less in wages, the town has less to spend.",
+        "about": "The biggest employer in town. When it pays less in wages, its workers spend less in the shops. The shops then sell less and cut jobs too."
       }
     },
     "news": {
@@ -70,7 +71,8 @@
     "shocks": {
       "boom": {
         "name": "Building boom",
-        "link": "Building sites hire and pay well, so the town spends more."
+        "link": "Building sites hire and pay well, so the town spends more.",
+        "about": "Many buildings go up at once. Building workers earn more and spend more, so every shop in town sells more."
       }
     },
     "news": {
@@ -167,7 +169,8 @@
     "shocks": {
       "harvest": {
         "name": "Harvest",
-        "link": "When it fails, food costs more and people have less left for the rest."
+        "link": "When it fails, food costs more and people have less left for the rest.",
+        "about": "How good the harvest is. After a bad one, food costs more. People then have less money left for everything else."
       }
     },
     "news": {
@@ -210,7 +213,8 @@
     "shocks": {
       "harvest": {
         "name": "Harvest",
-        "link": "When it fails, food costs more and people have less left for the rest."
+        "link": "When it fails, food costs more and people have less left for the rest.",
+        "about": "How good the harvest is. After a bad one, food costs more. People then have less money left for everything else."
       }
     },
     "news": {
@@ -254,11 +258,13 @@
     "shocks": {
       "overheating": {
         "name": "High spending",
-        "link": "The country tries to buy more than it can produce, so prices rise."
+        "link": "The country tries to buy more than it can produce, so prices rise.",
+        "about": "Families, companies and the government all want to buy more than the country can produce. Sellers can raise their prices."
       },
       "oil": {
         "name": "Oil",
-        "link": "When it costs more, so does almost everything made or moved with it."
+        "link": "When it costs more, so does almost everything made or moved with it.",
+        "about": "Oil runs cars, heating and factories. When it gets expensive, so does almost everything else."
       }
     },
     "news": {
@@ -325,11 +331,13 @@
     "shocks": {
       "reopening": {
         "name": "Reopening",
-        "link": "People spend their savings and government cheques all at once."
+        "link": "People spend their savings and government cheques all at once.",
+        "about": "Shops open again after the lockdowns. People have savings and money from the government, and they all spend at once."
       },
       "shortages": {
         "name": "Shortages",
-        "link": "Missing parts and expensive energy make most things cost more."
+        "link": "Missing parts and expensive energy make most things cost more.",
+        "about": "Factories lack parts, ships are late and energy is expensive. Things cost more to make, so they cost more to buy."
       }
     },
     "news": {
@@ -384,7 +392,8 @@
     "shocks": {
       "slump": {
         "name": "Worried buyers",
-        "link": "They put money aside instead of spending it."
+        "link": "They put money aside instead of spending it.",
+        "about": "People are afraid of losing their job, so they save instead of buying. The shops then sell less and cut jobs."
       }
     },
     "news": {
@@ -453,7 +462,8 @@
     "shocks": {
       "harvest": {
         "name": "Harvest",
-        "link": "When it fails, food costs more and people have less left for the rest."
+        "link": "When it fails, food costs more and people have less left for the rest.",
+        "about": "How good the harvest is. After a bad one, food costs more. People then have less money left for everything else."
       }
     },
     "news": {
@@ -521,11 +531,13 @@
     "shocks": {
       "machines": {
         "name": "New machines",
-        "link": "They make things cheaper to produce, so prices fall."
+        "link": "They make things cheaper to produce, so prices fall.",
+        "about": "Better machines make the same things for less money. Sellers can lower their prices without losing anything."
       },
       "savers": {
         "name": "Worried families",
-        "link": "They save instead of spending, so shops sell less."
+        "link": "They save instead of spending, so shops sell less.",
+        "about": "Families worry about the future and save instead of buying. The shops sell less, then cut prices and jobs."
       }
     },
     "news": {
@@ -569,7 +581,8 @@
     "shocks": {
       "optimism": {
         "name": "House fever",
-        "link": "People expect prices to keep rising, so they borrow and buy."
+        "link": "People expect prices to keep rising, so they borrow and buy.",
+        "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up."
       }
     },
     "news": {
@@ -614,7 +627,8 @@
     "shocks": {
       "optimism": {
         "name": "House fever",
-        "link": "People expect prices to keep rising, so they borrow and buy."
+        "link": "People expect prices to keep rising, so they borrow and buy.",
+        "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up."
       }
     },
     "news": {
@@ -678,7 +692,8 @@
     "shocks": {
       "rumour": {
         "name": "Rumour",
-        "link": "Savers fear for their money and rush to take it out."
+        "link": "Savers fear for their money and rush to take it out.",
+        "about": "People hear that a bank may be in trouble. True or not, some rush to take their money out, and others follow."
       }
     },
     "news": {
@@ -723,7 +738,8 @@
     "shocks": {
       "overend": {
         "name": "Overend Gurney",
-        "link": "Its failure makes people fear for every other bank."
+        "link": "Its failure makes people fear for every other bank.",
+        "about": "A big London bank that lent to other banks. When it closes its doors, people fear that their own bank will be next."
       }
     },
     "news": {
@@ -768,11 +784,13 @@
     "shocks": {
       "optimism": {
         "name": "Housing boom",
-        "link": "People expect prices to keep rising, so they borrow and buy."
+        "link": "People expect prices to keep rising, so they borrow and buy.",
+        "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up."
       },
       "lehman": {
         "name": "Lehman Brothers",
-        "link": "Its failure makes lenders fear for every other bank."
+        "link": "Its failure makes lenders fear for every other bank.",
+        "about": "A big American bank. When it fails, nobody knows which bank is still safe, so lenders and savers pull their money out."
       }
     },
     "news": {
@@ -820,7 +838,8 @@
     "shocks": {
       "optimism": {
         "name": "Twenties boom",
-        "link": "People expect prices to keep rising, so they borrow and buy."
+        "link": "People expect prices to keep rising, so they borrow and buy.",
+        "about": "In the 1920s, people believed that prices could only go up. They borrowed to buy homes, and that pushed prices higher."
       }
     },
     "news": {
@@ -887,7 +906,8 @@
     "shocks": {
       "optimism": {
         "name": "Land boom",
-        "link": "People expect prices to keep rising, so they borrow and buy."
+        "link": "People expect prices to keep rising, so they borrow and buy.",
+        "about": "In the 1980s, buyers believed that land in Japan could only get more expensive. They borrowed to buy it, and that pushed prices higher."
       }
     },
     "news": {

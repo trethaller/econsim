@@ -15,7 +15,7 @@ export interface RoundText { name?: string; situation?: string; goal: string; pr
 export interface LevelText {
   title: string; situation: string; why: string; leftOut?: string; real?: string;
   rounds: Record<string, RoundText>;
-  shocks: Record<string, { name: string; link: string }>;
+  shocks: Record<string, { name: string; link: string; about: string }>;
   news: Record<string, string>;
   compare: Record<string, string>;
   who: Partial<Record<LeverKey, string>>;

@@ -29,23 +29,24 @@
 <aside>
   <header>
     <svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><h2 class:long={names(p.id).length > 11}>{names(p.id)}</h2>
-    {#if e || p.id === "gdp" || p.id === "cash-shortage"}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, e ? p.id : p.id === "gdp" ? "gdp-growth" : "cash-or-broke", e ? "" : t(`about.${p.id}`))}>?</button>{/if}
+    {#if e || p.id === "gdp" || p.id === "cash-shortage"}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, e ? p.id : p.id === "gdp" ? "gdp-growth" : "cash-or-broke", e ? "" : t(`about.${p.id}`))}>?</button>
+    {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", [t("about.shock"), p.unit ? t(p.shock === "demand" ? "about.demand" : "about.supply") : ""].join(" ").trim())}>?</button>{/if}
   </header>
+  {#if p.shock}<p class="about">{text.shocks[p.id].about}</p>{/if}
   <dl>
     <div><dt>{t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
-    {#if p.kind !== "switch"}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
+    {#if p.kind !== "switch" && !p.shock}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
     {#if p.aim}<div><dt>{t("heading")}</dt><dd>{show(p.aim(snap))}</dd></div>{/if}
     {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)}</dd></div>
-    {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>
-    {:else}<div><dt>{t("cause")}</dt><dd>{t("outside")}</dd></div>{/if}
+    {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>{/if}
   </dl>
   {#if p.lever}
     {@const lim = s.goalLimits[p.lever]}
-    <div class="notes"><p>{t("you-decide")}</p>
+    {#if lim?.years || p.lever === "rescue" || (p.lever === "rate" && s.round.rate === "auto" && s.shown === "you")}<div class="notes">
       {#if lim?.years}<p>{t(lim.years === 1 ? "then-1" : "then", { n: lim.years })}</p>{/if}
       {#if p.lever === "rescue"}<p>{t("rescue-size", { v: pct(lim?.value ?? 0, 0) })}</p>{/if}
       {#if p.lever === "rate" && s.round.rate === "auto" && s.shown === "you"}{#if snap.controls.rate === null}<p>{t("auto-on")}</p>{:else}<button class="btn" onclick={() => s.set("rate", null)}>{t("auto-back")}</button>{/if}{/if}
-    </div>
+    </div>{/if}
   {/if}
   {#if by.length}
     <h3>{t("affected-by")}</h3>
@@ -53,7 +54,7 @@
   {/if}
   {#if to.length}
     <h3>{t("affects")}</h3>
-    {#each to as l (l.to)}<div class="row"><Chip name={names(l.to)} icon={s.byId[l.to].icon} onclick={() => (s.selected = l.to)} />{@render arrows(l)}</div>{#if !by.length}<p class="why"><Rich text={why(l)} /></p>{/if}{/each}
+    {#each to as l (l.to)}<div class="row"><Chip name={names(l.to)} icon={s.byId[l.to].icon} onclick={() => (s.selected = l.to)} />{@render arrows(l)}</div>{#if !by.length && !p.shock}<p class="why"><Rich text={why(l)} /></p>{/if}{/each}
   {/if}
   {#if e?.jargon?.length}<h3 class="jt">{t("jargon")}</h3>{#each e.jargon as j}<p class="why"><b>{cap(j.term.replace(/\[\[(?:[^|\]]*\|)?|\]\]/g, "").replace(/-/g, j.term.includes("[[") ? " " : "-"))}</b>{t("colon")} <Rich text={j.means} /></p>{/each}{/if}
   {#if s.parts.length > 5}<h3>{t("key")}</h3><Key session={s} />{/if}
@@ -71,5 +72,6 @@
   h3 { font-size: 16px; margin: 11px 0 6px; padding-top: 9px; border-top: 1.5px solid var(--line); }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-bottom: 5px; } .row small { color: var(--dim); font: 600 13px/1 var(--title); }
   .arr { display: flex; gap: 3px; margin-left: auto; flex: none; color: var(--dim); font: 600 13px/1 var(--title); } .arr.u { color: var(--up); } .arr.d { color: var(--down); } .arr svg { width: 12px; } .none { font-size: 17px; color: var(--dim); }
+  .about { font-size: 16px; line-height: 1.38; margin: 0 0 8px; }
   .why { font-size: 15px; line-height: 1.32; color: var(--dim); margin: -1px 0 9px; } .why b { color: var(--ink); }
 </style>

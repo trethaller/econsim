@@ -4,7 +4,7 @@
     "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Tout est calme, jusqu’au jour où la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 6,2 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %. Mais ne le poussez pas trop bas non plus : s’il finit sous 4,5 %, les commerces ne trouvent plus personne à embaucher.",
+        "goal": "Gardez le [[unemployment]] sous 6,2 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %.",
         "predict": [
           {
             "question": "Imaginez que vous attendez que le chômage monte nettement, puis que vous baissez le taux à 0 %. Que se passe-t-il dans les mois qui suivent ?",
@@ -17,17 +17,18 @@
             "why": "Une baisse des taux met environ un an à changer les dépenses, et les entreprises attendent encore environ six mois avant d’embaucher ou de licencier. Pendant un temps, le chômage dépend encore de ce qui s’est passé avant votre baisse."
           }
         ],
-        "won": "Vous avez agi alors que le chômage semblait encore presque normal, et vous avez remonté le taux une fois la ville remise.",
-        "lost": "Si le chômage est monté trop haut, agissez dès que la nouvelle tombe : chaque mois d’attente retarde l’effet de la baisse. S’il a fini trop bas, remontez le taux quand l’usine se rétablit.",
-        "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe, et remettez-le à 4 % quand l’usine se rétablit."
+        "won": "Vous avez agi alors que le chômage semblait encore presque normal, donc la baisse du taux a eu le temps d’agir. Pourquoi ne pas garder le taux à 0 % pour toujours ? Les prix sont désactivés dans cette ville, donc on ne voit pas ce que cela coûte. Le niveau suivant le montre.",
+        "lost": "Agissez dès que la nouvelle tombe. Chaque mois d’attente retarde l’effet de la baisse.",
+        "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe."
       }
     },
     "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit mauvais, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
-    "leftOut": "Les vraies banques centrales l’apprennent tard elles aussi, et elles doivent en plus deviner combien de temps cela va durer. Les prix sont désactivés ici, donc garder le taux à 0 % semble presque gratuit. Le niveau suivant montre ce que cela coûte.",
+    "leftOut": "Les vraies banques centrales l’apprennent tard elles aussi, et elles doivent en plus deviner combien de temps cela va durer.",
     "shocks": {
       "employer": {
-        "name": "Principal employeur",
-        "link": "Quand il verse moins de salaires, la ville a moins à dépenser."
+        "name": "L’usine",
+        "link": "Quand l’usine verse moins de salaires, la ville a moins à dépenser.",
+        "about": "Le plus gros employeur de la ville. Quand elle verse moins de salaires, ses ouvriers dépensent moins dans les commerces. Les commerces vendent moins et suppriment des emplois à leur tour."
       }
     },
     "news": {
@@ -70,7 +71,8 @@
     "shocks": {
       "boom": {
         "name": "Boom du bâtiment",
-        "link": "Les chantiers embauchent et paient bien, donc la ville dépense plus."
+        "link": "Les chantiers embauchent et paient bien, donc la ville dépense plus.",
+        "about": "Beaucoup de chantiers démarrent en même temps. Les ouvriers gagnent plus et dépensent plus, donc tous les commerces vendent plus."
       }
     },
     "news": {
@@ -167,7 +169,8 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
       }
     },
     "news": {
@@ -210,7 +213,8 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
       }
     },
     "news": {
@@ -254,11 +258,13 @@
     "shocks": {
       "overheating": {
         "name": "Fortes dépenses",
-        "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent."
+        "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent.",
+        "about": "Les familles, les entreprises et l’État veulent acheter plus que le pays ne peut produire. Les vendeurs peuvent augmenter leurs prix."
       },
       "oil": {
         "name": "Pétrole",
-        "link": "Quand il coûte plus cher, presque tout ce qui en dépend aussi."
+        "link": "Quand il coûte plus cher, presque tout ce qui en dépend aussi.",
+        "about": "Le pétrole fait tourner les voitures, le chauffage et les usines. Quand il devient cher, presque tout le reste aussi."
       }
     },
     "news": {
@@ -325,11 +331,13 @@
     "shocks": {
       "reopening": {
         "name": "Réouverture",
-        "link": "Les gens dépensent d’un coup leur épargne et les chèques de l’État."
+        "link": "Les gens dépensent d’un coup leur épargne et les chèques de l’État.",
+        "about": "Les commerces rouvrent après les confinements. Les gens ont de l’épargne et des aides de l’État, et ils dépensent tous en même temps."
       },
       "shortages": {
         "name": "Pénuries",
-        "link": "Les pièces manquantes et l’énergie chère renchérissent presque tout."
+        "link": "Les pièces manquantes et l’énergie chère renchérissent presque tout.",
+        "about": "Les usines manquent de pièces, les bateaux ont du retard et l’énergie est chère. Tout coûte plus cher à produire, donc à acheter."
       }
     },
     "news": {
@@ -384,7 +392,8 @@
     "shocks": {
       "slump": {
         "name": "Acheteurs inquiets",
-        "link": "Ils mettent de l’argent de côté au lieu de le dépenser."
+        "link": "Ils mettent de l’argent de côté au lieu de le dépenser.",
+        "about": "Les gens ont peur de perdre leur emploi, donc ils épargnent au lieu d’acheter. Les commerces vendent moins et suppriment des emplois."
       }
     },
     "news": {
@@ -453,7 +462,8 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste."
+        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
       }
     },
     "news": {
@@ -521,11 +531,13 @@
     "shocks": {
       "machines": {
         "name": "Nouvelles machines",
-        "link": "Elles rendent les choses moins chères à produire, donc les prix baissent."
+        "link": "Elles rendent les choses moins chères à produire, donc les prix baissent.",
+        "about": "De meilleures machines fabriquent les mêmes choses pour moins cher. Les vendeurs peuvent baisser leurs prix sans rien perdre."
       },
       "savers": {
         "name": "Familles inquiètes",
-        "link": "Elles épargnent au lieu de dépenser, donc les commerces vendent moins."
+        "link": "Elles épargnent au lieu de dépenser, donc les commerces vendent moins.",
+        "about": "Les familles s’inquiètent pour l’avenir et épargnent au lieu d’acheter. Les commerces vendent moins, puis baissent leurs prix et suppriment des emplois."
       }
     },
     "news": {
@@ -569,7 +581,8 @@
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
-        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
       }
     },
     "news": {
@@ -614,7 +627,8 @@
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
-        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
       }
     },
     "news": {
@@ -678,7 +692,8 @@
     "shocks": {
       "rumour": {
         "name": "Rumeur",
-        "link": "Les épargnants craignent pour leur argent et courent le retirer."
+        "link": "Les épargnants craignent pour leur argent et courent le retirer.",
+        "about": "On raconte qu’une banque a des ennuis. Vrai ou faux, certains courent retirer leur argent, et d’autres les suivent."
       }
     },
     "news": {
@@ -723,7 +738,8 @@
     "shocks": {
       "overend": {
         "name": "Overend Gurney",
-        "link": "Sa faillite fait craindre pour toutes les autres banques."
+        "link": "Sa faillite fait craindre pour toutes les autres banques.",
+        "about": "Une grande banque de Londres, qui prêtait aux autres banques. Quand elle ferme ses portes, chacun craint que sa propre banque soit la suivante."
       }
     },
     "news": {
@@ -768,11 +784,13 @@
     "shocks": {
       "optimism": {
         "name": "Boom immobilier",
-        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
       },
       "lehman": {
         "name": "Lehman Brothers",
-        "link": "Sa faillite fait craindre pour toutes les autres banques."
+        "link": "Sa faillite fait craindre pour toutes les autres banques.",
+        "about": "Une grande banque américaine. Quand elle fait faillite, plus personne ne sait quelle banque est encore sûre. Prêteurs et épargnants retirent leur argent."
       }
     },
     "news": {
@@ -820,7 +838,8 @@
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",
-        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
+        "about": "Dans les années 20, les gens pensaient que les prix ne pouvaient que monter. Ils empruntaient pour acheter des logements, ce qui poussait les prix plus haut."
       }
     },
     "news": {
@@ -887,7 +906,8 @@
     "shocks": {
       "optimism": {
         "name": "Boom immobilier",
-        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
+        "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
+        "about": "Dans les années 80, les acheteurs pensaient que les terrains au Japon ne pouvaient que devenir plus chers. Ils empruntaient pour en acheter, ce qui poussait les prix plus haut."
       }
     },
     "news": {

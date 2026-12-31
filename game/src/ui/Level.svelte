@@ -82,7 +82,6 @@
             {:else if step === "guess"}
               <p class="kick">{t("first-guess")}</p><h2 class="ask"><Rich text={questions[q].question} /></h2>
               <div class="options">{#each questions[q].options as o, i}<button aria-pressed={guesses[q] === i} onclick={() => guess(i)}>{o}</button>{/each}</div>
-              <p class="dim">{t("guess-note")}</p>
               <div class="acts"><button class="btn" onclick={() => (q ? q-- : (step = "brief"))}>{t("back")}</button><button class="btn main" disabled={guesses[q] === undefined} onclick={onward}>{t(q < questions.length - 1 ? "next" : s.watching ? "begin-watch" : "begin")}</button></div>
             {:else}
               <h2>{t(s.watching ? "watched" : s.won ? "won" : "lost")}</h2>
@@ -125,7 +124,7 @@
   .quiet { left: calc(var(--column) + (100% - var(--column)) / 2); right: auto; bottom: 12px; min-height: 0; width: max-content; max-width: calc(100% - var(--column) - 40px); transform: translateX(-50%); background: var(--panel); color: var(--ink); font-size: 16px; padding: 9px 16px; pointer-events: none; animation: gone 0.4s 8s forwards; } @keyframes gone { to { opacity: 0; visibility: hidden; } }
   .over { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 14px; background: color-mix(in srgb, var(--panel) 66%, transparent); overflow: auto; }
   .card { width: min(620px, 100%); max-height: 100%; overflow: auto; padding: 22px 28px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; font-size: 18px; line-height: 1.45; } .wide { width: min(980px, 100%); }
-  .card h2 { font-size: 32px; margin-bottom: 8px; } .card .ask { font-size: 24px; line-height: 1.25; } .card h3 { font-size: 18px; margin-bottom: 2px; } .card p + p, .card h3:not(:first-child) { margin-top: 10px; } .kick, .dim { color: var(--dim); font-size: 16px; }
+  .card h2 { font-size: 32px; margin-bottom: 8px; } .card .ask { font-size: 24px; line-height: 1.25; } .card h3 { font-size: 18px; margin-bottom: 2px; } .card p + p, .card h3:not(:first-child) { margin-top: 10px; } .kick { color: var(--dim); font-size: 16px; }
   .aim { margin-top: 14px; padding: 12px 16px; background: var(--bg); border-left: 5px solid var(--zone); border-radius: 6px; }
   .options { display: grid; gap: 8px; margin: 14px 0 10px; } .options button { min-height: 50px; padding: 9px 16px; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius); font-weight: 600; background: var(--card); } .options button:hover { border-color: var(--dim); } .options [aria-pressed="true"] { background: var(--ink); color: var(--key-ink); border-color: var(--ink); }
   .acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; position: sticky; bottom: -22px; margin: 24px 0 -22px; padding: 10px 0 20px; background: var(--panel); } .acts::before { content: ""; position: absolute; inset: -24px 0 auto; height: 24px; background: linear-gradient(transparent, var(--panel)); pointer-events: none; }

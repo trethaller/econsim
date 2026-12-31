@@ -35,8 +35,8 @@
   }
   const cut = $derived(s.done ? s.total : s.now);
   const big = $derived(lane(p, TOP, bigH, [...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined), ...others.flatMap((o) => o.snaps.map(p.value)), ...(s.previous ?? []).map(p.value)], cut, 0.35));
-  /** The highest line of text that no goal or normal line runs through. */
-  const noteY = $derived([10, 26, 42, 58].map((d) => TOP + d).find((y) => [big.mid, ...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined).map(big.y)].every((v) => Math.abs(v - y + 5) > 11)) ?? TOP + 10);
+  /** Next to the end of the dotted line, but not on a goal line or the normal line. */
+  const noteY = $derived.by(() => { const end = future.length ? big.y(p.value(future.at(-1)!)) : TOP, lines = [big.mid, ...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined).map(big.y)]; return [0, -14, 14, -22, 22, -32, 32].map((d) => Math.max(TOP + 8, end + d)).find((y) => lines.every((v) => Math.abs(v - y) > 11)) ?? end; });
   const y0 = $derived(s.round.level.startYear), real = $derived(y0 > 100);
   const years = $derived.by(() => { const n = s.round.level.years, every = [1, 2, 5, 10].find((e) => (w / n) * e > (real ? 50 : 68)) ?? 10; return Array.from({ length: Math.floor(n / every) + 1 }, (_, i) => i * every); });
   const flags = $derived.by(() => {
@@ -74,7 +74,7 @@
     {#if s.done}<button class="btn" onclick={onresults}>{t("results")}</button>{:else if s.view < s.now}<button class="btn" onclick={() => s.look(s.now)}>{t("to-now")}</button>{/if}
   </div>
   <div class="side" style="width:{SIDE}px">
-    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
+    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit && !(p.shock && Math.abs(p.value(s.snap)) < 0.05) ? t(`unit.${p.unit}`) : ""}</span></div></div>
     {#if lanes.length}<div class="head" style="top:{Math.max(TOP + bigH - 14, 54)}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
     {#each lanes as c, i (c.id)}<div class="cause" style="top:{Math.max(TOP + bigH + 4, 70) + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
   </div>
@@ -109,7 +109,7 @@
         {/each}
         {#if s.playMonth}<rect width={X(s.playMonth)} height={H - AXIS} fill="var(--panel)" opacity=".45" /><path d="M{X(s.playMonth)} 4V{H - AXIS}" stroke="var(--dim)" stroke-dasharray="3 3" />{/if}
         {#each flags as f}<path d="M{X(f.m)} 19V{H - AXIS}" stroke="var(--dim)" stroke-width="1.4" opacity=".7" /><path transform="translate({X(f.m) - 8} 2) scale(.031)" d={ICONS.event} fill="var(--dim)" />{/each}
-        {#if lasting && !covered && w - X(s.now + future.length) > 290}<text x={w - 6} y={noteY} text-anchor="end" class="note">{t("if-lasting", { name: names(lasting) })}</text>{/if}
+        {#if lasting && !covered && w - X(s.now + future.length) > 90}<text x={X(s.now + future.length) + 8} y={noteY + 5} class="note">{t("if-lasting")}</text>{/if}
         {#each labelled as a}<path d="M{a.x} 16V{H - AXIS}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="1 3" />{#if a.show}<path transform="translate({a.x + a.shift} {TOP - 15}) scale(.027)" d={ICONS[a.id]} fill="var(--ink)" /><text x={a.x + a.shift + 16} y={TOP - 4} class="act">{said(a)}</text>{/if}{/each}
         {#each years as y}<path d="M{X(y * 12)} {H - AXIS}V{H - 3}" stroke="var(--line)" stroke-width="1.5" />{#if y < s.round.level.years}<text x={X(y * 12) + 5} y={H - 5} fill="var(--dim)">{real ? y0 + y : t("year", { n: y + 1 })}</text>{/if}{/each}
         <path d="M{X(s.view)} 6V{H - AXIS}" stroke="var(--ink)" stroke-width="3" /><g transform="translate({X(s.view)} 11)"><rect x="-22" y="-11" width="44" height="24" rx="12" fill="var(--key)" stroke="var(--panel)" stroke-width="2" /><path d="M-9 -5l-7 6 7 6zM9 -5l7 6-7 6zM-3 -5v12M3 -5v12" fill="var(--key-ink)" stroke="var(--key-ink)" stroke-width="1.6" /></g>

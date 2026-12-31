@@ -14,7 +14,7 @@
   const column = $derived(s.parts.some((p) => p.lever) ? wide : 0);
   let W = $state(0), H = $state(0), el: HTMLDivElement, still: HTMLCanvasElement, moving: HTMLCanvasElement;
   const shocks = $derived(s.round.shocks), outside = $derived(new Set(shocks.map((x) => x.id)));
-  const map = $derived(W && H ? boxes(s.parts, shocks, W, H, column) : { boxes: [], zoom: 1 }), nodes = $derived(map.boxes), first = $derived(nodes.find((n) => n.control));
+  const map = $derived(W && H ? boxes(s.parts, shocks, W, H, column) : { boxes: [], zoom: 1 }), nodes = $derived(map.boxes);
   const wires = $derived(nodes.length ? route(s.links, nodes) : []), k = $derived(Math.max(0.72, nodes.find((n) => !n.control)?.k ?? 1)), busy = $derived(s.parts.length > 8);
   let lit = $state(false);
   $effect(() => { void s.selected; lit = false; });
@@ -42,7 +42,6 @@
 <!-- Tapping the empty board lights every link again. -->
 <div class="board" bind:this={el} bind:clientWidth={W} bind:clientHeight={H} onclick={() => (lit = true)} role="presentation">
   <canvas bind:this={still}></canvas><canvas bind:this={moving}></canvas>
-  {#if first}<h2 style="left:{first.x}px;top:{first.y - 26 * map.zoom}px">{t("you-control")}</h2>{/if}
   {#each loops as l (l.id)}<button class="loop" data-tip aria-label={t("explain", { name: l.text })} onclick={(e) => { e.stopPropagation(); openTip(e.currentTarget, "", t(`loop-about.${l.id}`)); }} class:hot={heat[l.id] > 0.25} style="left:{spots[l.id][0]}px;top:{spots[l.id][1]}px"><i style="animation-duration:{heat[l.id] > 0.6 ? 1.6 : heat[l.id] > 0.25 ? 3 : 6}s"></i>{l.text}</button>{/each}
   {#each wires.filter((w) => w.link.change) as w (w.link.from + w.link.to)}
     {@const [x, y] = spots[w.link.from + ">" + w.link.to]}
@@ -57,7 +56,6 @@
 <style>
   .board { position: relative; overflow: hidden; background: var(--bg); height: 100%; user-select: none; -webkit-user-select: none; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  h2 { position: absolute; font-size: 17px; }
   .tag, .loop { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; font: 600 14px/1 var(--title); white-space: nowrap; pointer-events: none; }
   .tag { padding: 5px 8px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 6px; } .tag svg { width: 16px; } .faint { color: var(--tick); }
   .loop { pointer-events: auto; } .loop::after { content: ""; position: absolute; inset: -8px; } .loop:hover { color: var(--ink); } .loop.hot:hover { color: var(--key-ink); }

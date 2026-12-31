@@ -20,7 +20,7 @@ const late = (l: Level, t: number, cash: number, rescue: number) => played(l, nu
 
 /** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
 const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
-  "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 2.5], [3, 4]]), played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [1, 0], [3, 4]])], miss: ["nothing", played(slow, [[0, 4], [0.5, 0]]), played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
+  "slow-tap": { win: ["early", played(slow, [[0, 4], [0.75, 2.5], [3, 4]]), played(slow, [[0, 4], [0.75, 1], [3, 4]]), played(slow, [[0, 4], [1, 0], [3, 4]]), played(slow, [[0, 4], [0.75, 0]])], miss: ["nothing", played(slow, [[0, 4], [1.75, 0], [3, 4]])] },
   "too-hot": { win: ["cool"], miss: ["jobs", played(round("too-hot").level, [[0, 4]]), played(round("too-hot").level, [[0, 4], [1, 12]]), played(round("too-hot").level, [[0, 4], [1, 7], [3, 4]])] },
   "is-5-high/restless": { win: ["twelve"], miss: ["five", played(round("is-5-high/restless").level, [[0, 8]]), played(round("is-5-high/restless").level, [[0, 15]])] },
   "bad-harvest": { win: ["wait"], miss: ["fight", played(round("bad-harvest").level, [[0, 4], [1, 0]])] },

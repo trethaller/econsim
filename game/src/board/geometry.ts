@@ -9,10 +9,11 @@ export interface Box { id: string; part: Part; control: boolean; x: number; y: n
 type P = [number, number];
 export interface Wire { link: Link; curve: [P, P, P, P]; len: number; at: (t: number) => P }
 
-export const valueText = (p: Part, s: Snap) => (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign));
+/** An outside event says "normal" at rest. Hopes and fears have no unit anyone could read, so they only say whether they are going on. */
+export const valueText = (p: Part, s: Snap) => (p.shock && Math.abs(p.value(s)) < 0.05 ? (p.unit ? t("shock-normal") : "–") : p.shock && !p.unit ? t("shock-active") : p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign));
 
 /** Heights of a control in the left column: a switch, a compact knob, and a large knob. */
-const SWITCH = 80, KNOB = 142, BIG = 216, HUGE = 274, TITLE = 30, GAP = 7;
+const SWITCH = 80, KNOB = 142, BIG = 216, HUGE = 274, TITLE = 8, GAP = 7;
 
 export function boxes(parts: Part[], shocks: Shock[], W: number, H: number, column: number): { boxes: Box[]; zoom: number } {
   const keys = ORDER.filter((k) => parts.some((p) => p.lever === k)), few = keys.length === 1;

@@ -15,9 +15,9 @@
 </script>
 
 {#each groups as g}
-  <button class={g.state} style="--n:{groups.length}" onclick={() => (s.selected = g.id)}>
+  <button class={g.state} title={t(`goal-state.${g.state}`)} style="--n:{groups.length}" onclick={() => (s.selected = g.id)}>
     <span class="t"><svg viewBox="0 0 20 20" aria-hidden="true">{#if g.state === "met"}<path d="M3 10.5l5 5L17 5" />{:else if g.state === "failed"}<path d="M4 4l12 12M16 4L4 16" />{:else}<path d="M4 1V19" /><path d="M5 2H18L14 7L18 12H5Z" fill="currentColor" stroke="none" />{/if}</svg><span class="w"><b>{names(g.id)}</b> {g.goals.map((x) => goalWords(x.goal, s.round)).join(t("comma")).replace(/-/g, "-\u2060")}</span></span>
-    {#if meters}<span class="m"><i class="track"><i class="zone" style="left:{g.X(g.a)}%;right:{100 - g.X(g.b)}%"></i>{#each g.limits as v}<i class="limit" style="left:{g.X(v)}%"></i>{/each}{#each g.worst as v}<i class="worst" style="left:{Math.max(2, Math.min(98, g.X(v)))}%"></i>{/each}<i class="dot" class:out={!g.worst.length} style="left:{Math.max(3, Math.min(97, g.X(g.now)))}%"></i></i><small>{t(`goal-state.${g.state}`)}</small></span>{/if}
+    {#if meters}<span class="m"><i class="track"><i class="zone" style="left:{g.X(g.a)}%;right:{100 - g.X(g.b)}%"></i>{#each g.limits as v}<i class="limit" style="left:{g.X(v)}%"></i>{/each}{#each g.worst as v}<i class="worst" style="left:{Math.max(2, Math.min(98, g.X(v)))}%"></i>{/each}<i class="dot" class:out={!g.worst.length} style="left:{Math.max(3, Math.min(97, g.X(g.now)))}%"></i></i>{#if g.state === "risk"}<small>{t("goal-state.risk")}</small>{/if}</span>{/if}
   </button>
 {/each}
 

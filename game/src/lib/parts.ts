@@ -26,6 +26,8 @@ export interface Part {
   reacts?: 1 | 2 | 3 | 4;
   lever?: LeverKey;
   metric?: Metric;
+  /** What an outside event pushes on. */
+  shock?: "demand" | "supply" | "optimism" | "scare";
   step?: number;
   /** How far the player may turn it. */
   limits?: [number, number];
@@ -82,7 +84,7 @@ export function leverPart(l: Exclude<LeverKey, "rate">, limit?: Limit): Part {
 export function shockPart(id: string, input: "demand" | "supply" | "optimism" | "scare", icon: string): Part {
   icon = { spending: "slump", house: "boom", shipping: "shortage", machine: "goods" }[icon] ?? icon;
   const f = input === "optimism" ? 100 : 1, r = { demand: 8, supply: 8, optimism: 40, scare: 5 }[input];
-  return { id, icon, kind: "needle", value: (s) => f * s.x[input], normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, unit: { demand: "on-spending", supply: "on-prices", optimism: undefined, scare: undefined }[input] };
+  return { id, icon, kind: "needle", value: (s) => f * s.x[input], normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, shock: input, unit: { demand: "on-spending", supply: "on-prices", optimism: undefined, scare: undefined }[input] };
 }
 
 /** Position on a scale from -1 (low end) to 1 (high end), with normal in the middle. Stretched near normal so small moves stay visible. */

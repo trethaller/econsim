@@ -78,8 +78,8 @@ export const levels: PlayLevel[] = [
   { id: "slow-tap", act: 1, rounds: [{ id: "main", level: slowTap, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "gdpGrowth"],
     shocks: [{ id: "employer", input: "demand", icon: "employer" }], news: [{ id: "cutback", at: 0.75 }, { id: "recovery", at: 3 }],
     // The factory starts paying less at 0.25 and the news comes at 0.75: cutting at the very start would cancel the shock and hide the delay.
-    // Prices are switched off here, so the second goal is what makes an endless 0% cost something.
-    goals: [goal("unemployment", "max", 0, 8, { below: 6.2 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
+    // Prices are switched off here, so an endless 0% also wins. The next level shows what it costs. A goal against it could not be explained on this board.
+    goals: [goal("unemployment", "max", 0, 8, { below: 6.2 })],
     compare: [{ id: "nothing", level: played(slowTap, [[0, 4]]) }, { id: "early", level: played(slowTap, [[0, 4], [0.75, 0], [3, 4]]) }] }] },
   { id: "too-hot", act: 1, rounds: [{ id: "main", level: tooHot, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation"],
     shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }, { id: "mayor", at: 3 }], speed: 4,
