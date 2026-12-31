@@ -22,13 +22,13 @@
         "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe."
       }
     },
-    "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit mauvais, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
+    "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit élevé, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
     "leftOut": "Les vraies banques centrales l’apprennent tard elles aussi, et elles doivent en plus deviner combien de temps cela va durer.",
     "shocks": {
       "employer": {
         "name": "L’usine",
         "link": "Quand l’usine verse moins de salaires, la ville a moins à dépenser.",
-        "about": "Le plus gros employeur de la ville. Quand elle verse moins de salaires, ses ouvriers dépensent moins dans les commerces. Les commerces vendent moins et suppriment des emplois à leur tour."
+        "about": "Le plus gros employeur de la ville. Quand l’usine verse moins de salaires, ses ouvriers dépensent moins dans les commerces. Les commerces vendent moins et suppriment des emplois à leur tour."
       }
     },
     "news": {
