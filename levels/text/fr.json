@@ -171,6 +171,7 @@
       }
     },
     "why": "Le taux change ce que les gens dépensent, pas la quantité de nourriture. Quand une hausse du taux agit enfin, environ un an plus tard, la récolte est déjà redevenue bonne. Le conseil habituel est donc de laisser passer un choc court, tant que les gens s’attendent à voir l’inflation redescendre. Attention : une inflation plus basse ne veut pas dire des prix plus bas. Dans ce modèle, les prix restent plus élevés qu’avant, ils montent seulement moins vite.",
+    "real": "Une histoire semblable s’est produite en 2011. Le pétrole et la nourriture étaient devenus chers, l’inflation dans la zone euro dépassait 2 %, et la Banque centrale européenne a relevé son taux deux fois, en avril et en juillet. Elle a annulé ces deux hausses avant la fin de l’année, alors que l’économie glissait vers une [[recession]]. La zone euro traversait en même temps une crise de la dette, donc le taux n’explique pas tout, mais beaucoup d’économistes voient dans ces hausses une erreur.",
     "leftOut": "Vous saviez que ce choc durerait un an. Les vraies banques centrales ne le savent pas, et un choc qui dure peut finir par pousser les salaires à la hausse. Dans la réalité, les prix de la nourriture baissent souvent après une bonne récolte, mais pas la plupart des autres prix.",
     "shocks": {
       "harvest": {
@@ -519,15 +520,15 @@
   },
   "falling-prices": {
     "title": "Les prix baissent",
-    "situation": "Dans deux villes, les prix baissent lentement, ou vont bientôt baisser. C’est la [[deflation]]. Elle est sans danger dans une ville et c’est un signal d’alarme dans l’autre : laquelle a besoin de votre aide ?",
+    "situation": "Dans deux villes, les prix vont baisser lentement. C’est la [[deflation]]. Elle est sans danger dans une ville et c’est un signal d’alarme dans l’autre : laquelle a besoin de votre aide ?",
     "rounds": {
       "goods": {
         "name": "Nouvelles machines",
-        "situation": "De nouvelles machines ont rendu beaucoup de choses moins chères à produire, et les prix ont commencé à baisser. La banque centrale a pris peur et a baissé le taux de 2 % à 0 %. C’est maintenant à vous de le régler.",
-        "goal": "Gardez le [[unemployment]] sous 6 % et au-dessus de 4 % tout au long de la partie. Sous 4 %, les commerces ne trouvent plus personne à embaucher.",
+        "situation": "De nouvelles machines vont rendre beaucoup de choses moins chères à produire. Le taux reste à 2 %, ce qui est normal dans cette ville. Observez, tout simplement.",
+        "goal": "Voyez si la baisse des prix fait du tort à cette ville.",
         "predict": [
           {
-            "question": "Grâce aux nouvelles machines, les prix baissent de presque 1 % par an. Si vous ramenez le taux à 2 %, que devient le chômage ?",
+            "question": "Grâce aux nouvelles machines, les prix baissent de presque 1 % par an, et personne n’intervient. Que devient le chômage ?",
             "options": [
               "Il monte beaucoup",
               "Il change à peine",
@@ -536,10 +537,7 @@
             "answer": 1,
             "why": "Les choses coûtent moins cher car il faut moins de travail et de matériaux pour les faire. Avec le même argent, les gens achètent un peu plus, donc les ventes tiennent, et l’emploi aussi."
           }
-        ],
-        "won": "Vous avez vu que cette ville allait bien, et vous avez retiré une aide dont elle n’avait pas besoin.",
-        "lost": "Cette ville n’avait pas besoin d’aide. Si le chômage est tombé trop bas, le taux est resté trop bas, ou vous avez ajouté des dépenses publiques, et les commerces ne trouvaient plus assez de monde à embaucher. S’il est monté trop haut, vous avez trop relevé le taux et freiné une ville qui allait bien.",
-        "hint": "Ramenez le taux à 2 %, n’ajoutez pas de dépenses publiques, et regardez le chômage."
+        ]
       },
       "spending": {
         "name": "Familles inquiètes",
@@ -562,7 +560,7 @@
         "hint": "Quand les familles se mettent à épargner, baissez le taux à 0 % et ajoutez 5 % de dépenses publiques. Gardez les deux."
       }
     },
-    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. Ne vous fiez pas à la seule [[gdp-growth]]. Elle dit à quel rythme la production augmente, pas s’il y en a assez. Si vous laissez les familles inquiètes sans aide, la croissance revient à 2 %, son rythme normal, en quelques années, mais le chômage reste proche de 9 % : le terrain perdu n’est pas rattrapé. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
+    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. La première ville aurait-elle quand même dû baisser son taux à 0 % ? C’était possible : la comparaison montre des prix stables et plus de gens au travail. La Réserve fédérale a penché de ce côté à la fin des années 1990. Des progrès rapides gardaient l’inflation basse, donc elle a laissé le chômage descendre vers 4 % avant de beaucoup relever son taux. Mais c’est un choix, pas un sauvetage, et il ne reste alors plus de marge pour baisser le taux quand une vraie crise arrive. Ne vous fiez pas à la seule [[gdp-growth]]. Elle dit à quel rythme la production augmente, pas s’il y en a assez. Si vous laissez les familles inquiètes sans aide, la croissance revient à 2 %, son rythme normal, en quelques années, mais le chômage reste proche de 9 % : le terrain perdu n’est pas rattrapé. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
     "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
     "shocks": {
       "machines": {
@@ -588,8 +586,7 @@
       "savers": "Ici, les familles sont inquiètes. Elles mettent de l’argent de côté au lieu de le dépenser."
     },
     "compare": {
-      "keep": "Garder le taux à 0 %",
-      "undo": "Retour à 2 % tout de suite",
+      "cut": "Taux baissé à 0 %",
       "leave": "Sans intervenir",
       "help": "Taux à 0 % et dépenses publiques"
     },
@@ -600,7 +597,7 @@
   },
   "borrowed-houses": {
     "title": "Maisons à crédit",
-    "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques.",
+    "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques, mais le Parlement ne les paiera qu’une fois, pendant cinq ans.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 8 % pendant les douze années, et l’[[inflation]] sous 4 %. Presque tout ce qui tourne mal commence avec le boom.",
@@ -617,12 +614,12 @@
           }
         ],
         "won": "Vous avez empêché la crise d’être aussi profonde qu’elle aurait pu l’être, et les gens l’ont quand même sentie pendant des années.",
-        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années.",
-        "hint": "Ajoutez 3 % de dépenses publiques quand les acheteurs s’inquiètent, et gardez-les."
+        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années. Si vous les avez utilisées pendant le boom, elles se sont arrêtées au moment où il les fallait le plus.",
+        "hint": "Ajoutez 3 % de dépenses publiques quand les acheteurs s’inquiètent, en année 6, et gardez-les."
       }
     },
-    "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix.",
-    "leftOut": "Ici aussi, les banques perdent de l’argent, et les prêts deviennent plus chers. Ce tableau ne le montre pas, car c’est le sujet du niveau suivant. Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
+    "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix. Pour les dépenses publiques aussi, le moment compte. Pendant un boom, la ville tourne déjà à plein régime, donc dépenser plus fait surtout monter les prix et le taux de la banque centrale. Pendant une crise, des travailleurs et des commerces sont à l’arrêt, et le même argent les remet au travail.",
+    "leftOut": "Ici aussi, les banques perdent de l’argent, et les prêts deviennent plus chers. Ce tableau ne le montre pas, car c’est le sujet du niveau suivant. En vrai, un État peut voter d’autres dépenses plus tard, même si c’est rarement rapide ou facile. Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
@@ -837,7 +834,7 @@
     },
     "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et la plupart des emplois ont disparu en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter après un an ou deux ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
     "real": "Dans la réalité, le chômage a culminé à 10 % en octobre 2009. Le prix des logements a baissé d’environ 30 % entre 2006 et 2009. La Réserve fédérale a baissé son taux de 5,25 % en septembre 2007 à presque 0 % en décembre 2008. L’État a apporté des fonds propres aux banques à partir d’octobre 2008, a garanti une grande partie de leurs emprunts, et a voté de grands plans de dépenses et de baisses d’impôts.",
-    "leftOut": "La crise est trop légère : quand le modèle suit l’histoire, il culmine à 6,7 %, alors que le vrai pic a atteint 10 %. Vos décisions semblent aussi plus faciles qu’elles ne l’étaient. En 2007, peu de gens voyaient la gravité de la situation, et le Congrès n’aurait guère payé pour des banques qui semblaient aller bien. Ici, les sauvetages ne coûtent rien de plus, mais ils peuvent encourager de nouveaux risques : c’est l’[[moral-hazard]]. Beaucoup de gens sont encore en colère que l’on ait sauvé des banques alors que des familles perdaient leur maison.",
+    "leftOut": "La crise est trop légère : quand le modèle suit l’histoire, il culmine à 6,7 %, alors que le vrai pic a atteint 10 %. Vos décisions semblent aussi plus faciles qu’elles ne l’étaient. En 2007, peu de gens voyaient la gravité de la situation, et le Congrès n’aurait guère payé pour des banques qui semblaient aller bien. Ici, les sauvetages ne coûtent que de l’argent public. En vrai, ils peuvent aussi encourager de nouveaux risques : c’est l’[[moral-hazard]]. Beaucoup de gens sont encore en colère que l’on ait sauvé des banques alors que des familles perdaient leur maison.",
     "shocks": {
       "optimism": {
         "name": "Boom immobilier",
@@ -897,7 +894,7 @@
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
     "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
-    "leftOut": "Dans ce modèle, les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il limitait ce que beaucoup de banques centrales pouvaient faire, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "leftOut": "Ce que vous dépensez s’ajoute à la [[public-debt]], mais dans ce modèle personne ne craint de ne pas être remboursé, et personne n’a besoin d’approuver vos plans. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il limitait ce que beaucoup de banques centrales pouvaient faire, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",

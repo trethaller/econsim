@@ -16,7 +16,7 @@ You can read about inflation, interest rates and bonds many times without it sin
 - Accuracy matters more than fun, but make it fun where you can.
 - Start with two or three quantities, then add one at a time. A later level may return to a case with a richer view.
 - Give the player a situation, a problem and some levers. Sliders without a challenge stay abstract.
-- Pressing play and touching nothing never wins a level. Where leaving things alone is the right answer, the level starts with somebody else’s mistake to undo. A game test checks this.
+- Pressing play and touching nothing never wins a level. A game test checks this.
 - Mix small invented exercises with real cases from history.
 - Teach what most economists agree on. Where they are split, show both explanations. Avoid fringe theories.
 - Hide nothing. A player who wants to know more can always dig deeper.
@@ -54,7 +54,9 @@ The owner can change any of these. Some they have seen without objecting, but no
 - The plain dark look. The owner found the four looks they saw "ok" and hasn't picked one.
 - Asking the player to predict before showing where things are heading.
 - The second goal in 2008, inflation below 4%. Without it, holding rates at 0% forever would win.
-- From level 3, the spending panel and the results add up production lost or gained. It is shown, not scored: scoring it alone would reward runaway inflation.
+- Where leaving things alone is right, there are two ways to respect the owner's rule above. If someone could really have made the mistake, start with it (the bad harvest: the rate was raised in a panic). If no choice is clearly a mistake, make it a round to watch (the first town in Falling prices, where 2% and 0% can both be defended). Never add a limit only to have something to lose.
+- From level 3, the results put every run side by side: highest unemployment, final inflation, production in total and public debt. They are shown, not scored. Scoring production alone would reward runaway inflation, and economists don't agree on a level where public debt becomes dangerous.
+- Giving all the help at once in the first month wins only where acting fast and fully is the lesson. A game test lists those rounds with the reason for each. In Borrowed houses, public spending comes once, for five years, so it has to be saved for the slump.
 - Leaving the rate at 0% wins level 1. Level 2 shows what that costs.
 
 ## How the parts fit
@@ -90,7 +92,7 @@ A push to `main` runs every check, then puts the game online if they pass.
 **The economics**
 - Slumps are milder than in history. Unemployment peaks near 12% in the 1929 case, against 25% in reality.
 - Prices don't fall enough in the 1929 and Japan levels. `node levels.ts` prints FAIL for these known gaps.
-- Rescues, guarantees and public debt cost nothing, so using every tool at once can look like a free win.
+- Rescues and spending add to public debt, which the results show, but heavy debt has no consequence and guarantees never tempt banks into new risks.
 - An untreated bank panic lasts about 12 years, which is far too long.
 - The rules were reviewed twice by Claude acting as an economist, using published sources. No human economist has checked them.
 
@@ -99,7 +101,7 @@ A push to `main` runs every check, then puts the game online if they pass.
 - It was tested with touch at tablet sizes, never on a real tablet.
 - Levels 6, 11, 15 and 16 are the hardest, with busy boards or tricky timing.
 - In level 2, raising the rate straight away stops the boom before you see it.
-- In level 16, setting everything to maximum in the first month still wins.
+- In level 16, every tool in the first month plus a 0% rate wins. That is left on purpose: most economists think help came far too late in the 1930s.
 
 ## Ideas not built
 

@@ -30,9 +30,8 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "floor/main": [[0.5, { rate: 0 }], [0.75, { spending: 3 }], [4.5, { spending: 0, rate: 3 }]],
   "bond-desk/calm": [[0.5, { rate: 0 }]],
   "bond-desk/doubt": [[0.5, { rate: 7 }]],
-  "falling-prices/goods": [[0.75, { rate: 2 }]],
   "falling-prices/spending": [[0.5, { spending: 5 }]],
-  "borrowed-houses/main": [[0, { spending: 3 }]],
+  "borrowed-houses/main": [[5.25, { spending: 3 }]],
   "cushion/main": [[6.3, { rescue: 2 }]],
   "queue/sound": [[0.33, { emergencyCash: 0.8 }]],
   "queue/broke": [[0.4, { rescue: 4 }], [0.6, { emergencyCash: 0.8 }]],
@@ -42,7 +41,21 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "japan/admit": [[1992, { rescue: 3 }]],
 };
 
+/** Rounds where giving all the help at once, in the first month, is the right answer. Anywhere else it would teach that help is always free. */
+const ALL_IN = [
+  "falling-prices/spending", // a lasting lack of spending needs lasting help
+  "queue/sound", "queue/broke", "london-1866/main", // a panic is stopped by acting at once
+  "depression/main", "japan/admit", // most economists think that help came too late and too small
+];
+const HELP: Partial<Controls> = { spending: 5, taxes: -5, rescue: 5, guarantee: 0.9, emergencyCash: 0.8 };
+function allIn(r: Round, n: number, rate?: number) {
+  const set = Object.fromEntries(r.levers.filter((l) => l !== "rate").map((l) => [l, l === "taxes" ? r.leverLimits?.[l]?.min : r.leverLimits?.[l]?.value ?? HELP[l]]));
+  return wins(r, n, [[r.playFrom, rate === undefined ? set : { ...set, rate }]]);
+}
+
 describe("levels", () => {
+  test.each(rounds.filter(({ r }) => r.levers.some((l) => l !== "rate")))("$name: all the help in the first month only wins where that is the lesson", ({ l, r, n }) =>
+    expect(allIn(r, n) || (r.levers.includes("rate") && allIn(r, n, 0))).toBe(ALL_IN.includes(`${l.id}/${r.id}`)));
   test.each(rounds.filter(({ r }) => r.goals.length))("$name can be won", ({ l, r, n }) => expect(wins(r, n, PLANS[`${l.id}/${r.id}`])).toBe(true));
   test.each(rounds.filter(({ r }) => r.goals.length))("$name: pressing play and touching nothing never wins", ({ r, n }) => expect(wins(r, n, [])).toBe(false));
 });

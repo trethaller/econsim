@@ -194,6 +194,14 @@ export class Session {
   /** The first two levels stay simple. After that, any board with spending can count what a slump costs. */
   get counts() { return this.levelNumber > 2 && !!this.byId.spending; }
   private growth() { return this.runner.sim.config.shared.growth; }
+  /** What each run came to, side by side: the player's own first. A cost means little until you see what the other choices cost. */
+  get bill() {
+    const paid = this.round.levers.some((l) => l === "spending" || l === "taxes" || l === "rescue");
+    return [{ id: "you", snaps: this.snaps }, ...this.others].map(({ id, snaps }) => {
+      const mine = snaps.slice(this.playMonth), end = mine.at(-1)!;
+      return { id, jobless: Math.max(...mine.map((x) => x.unemployment)), inflation: end.inflation, production: produced(snaps, this.playMonth, snaps.length - 1, this.growth()), debt: paid ? end.publicDebt - mine[0].publicDebt : undefined };
+    });
+  }
   /** Production gained or lost up to the shown month, on the shown run. */
   get production() { return produced(this.shownSnaps, this.playMonth, this.view, this.growth()); }
   /** The same for the player's own run, up to now. */

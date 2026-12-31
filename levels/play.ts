@@ -60,8 +60,7 @@ const floor = town("The floor", { parts: { trust: true }, settings: { neutralRat
 const calmBonds = town("The bond desk", { years: 4, parts: { trust: true } });
 const doubtedBonds = { ...promise, name: "The bond desk, when trust goes" };
 const falling = (name: string, e: Partial<Event>) => town(name, { settings: { inflationTarget: 0 }, events: [{ from: 0.5, to: 99, ...e }] });
-// As in the bad harvest: this town needs no help, so it starts with help to take away.
-const cheaperGoods: Level = { ...falling("Cheaper goods", { supply: -1 }), policy: [{ from: 0, rate: 2 }, { from: 0.6, rate: 0 }] }, weakSpending = falling("Weak spending", { demand: -8 });
+const cheaperGoods = falling("Cheaper goods", { supply: -1 }), weakSpending = falling("Weak spending", { demand: -8 });
 
 // Act 4: banks and debt
 const ALL = { trust: true, debt: true, banks: true, panic: true };
@@ -125,14 +124,15 @@ export const levels: PlayLevel[] = [
       shocks: [{ id: "harvest", input: "supply", icon: "harvest" }], news: [{ id: "harvest", at: 0.5 }, { id: "better", at: 1.5 }],
       goals: [goal("bondPrice", "end", 8, 8, { above: 95 })], compare: [{ id: "wait", level: played(doubtedBonds, [[0, 4]]) }, { id: "cut", level: played(doubtedBonds, [[0, 4], [1, 1]]) }, { id: "act", level: played(doubtedBonds, [[0, 4], [0.6, 8], [2.6, 5], [4, 4]]) }] }] },
   { id: "falling-prices", act: 3, rounds: [
-    { id: "goods", level: cheaperGoods, playFrom: 0.75, rate: "hold", startRate: 0, levers: ["rate", "spending"], leverLimits: { spending: { value: 5 } }, gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "machines", input: "supply", icon: "machine" }], news: [{ id: "machines", at: 0.5 }],
-      goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("unemployment", "min", 0, 8, { above: 4 })],
-      compare: [{ id: "keep", level: cheaperGoods }, { id: "undo", level: played(cheaperGoods, [[0, 2], [0.6, 0], [0.75, 2]]) }] },
+    // Only to watch. This town is fine at 2%, and 0% would be a fair choice too: prices stand still and more people work. So no move here is a mistake to score.
+    { id: "goods", level: cheaperGoods, playFrom: 0, rate: "hold", startRate: 2, levers: [], gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "machines", input: "supply", icon: "machine" }], news: [{ id: "machines", at: 0.5 }],
+      goals: [], compare: [{ id: "cut", level: played(cheaperGoods, [[0, 2], [0.75, 0]]) }] },
     { id: "spending", level: weakSpending, playFrom: 0, rate: "hold", startRate: 2, levers: ["rate", "spending"], leverLimits: { spending: { value: 5 } }, gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "savers", input: "demand", icon: "spending" }], news: [{ id: "savers", at: 0.5 }],
       goals: [goal("unemployment", "max", 0, 8, { below: 6.5 })],
       compare: [{ id: "leave", level: played(weakSpending, [[0, 2]]) }, { id: "help", level: played(weakSpending, [[0, 2], [1, 0]], { from: 1, to: 99, spending: 5 }) }] }] },
 
-  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 0, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3 } }, gauges: ["unemployment", "inflation", "housePrice", "debt"],
+  // Spending comes once, for five years, so it has to be saved for the slump. Without the limit, spending 3% from the first day to the last won by itself.
+  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 1, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3, years: 5 } }, gauges: ["unemployment", "inflation", "housePrice", "debt"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "boom", at: 1 }, { id: "end", at: 5 }],
     goals: [goal("unemployment", "max", 0, 12, { below: 8 }), goal("inflation", "max", 0, 12, { below: 4 })],
     compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }] }] },

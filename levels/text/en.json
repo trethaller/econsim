@@ -171,6 +171,7 @@
       }
     },
     "why": "The rate changes how much people spend, not how much food there is. By the time a higher rate works, about a year later, the harvest has already recovered. So the usual advice is to let a short shock pass, as long as people still expect inflation to come back down. Note that lower inflation doesn’t mean lower prices. In this model prices stay higher than before, and only stop rising so fast.",
+    "real": "Something like this happened in 2011. Oil and food had become expensive, inflation in the euro area was above 2%, and the European Central Bank raised its rate twice, in April and July. It took both rises back before the end of the year, as the economy slid into a [[recession]]. The euro area had a debt crisis at the same time, so the rate was only part of the trouble, but many economists call those rises a mistake.",
     "leftOut": "You knew this shock would last a year. Real central banks don’t, and a shock that lasts can start pushing wages up. In real life food prices often do fall back after a good harvest, while most other prices don’t.",
     "shocks": {
       "harvest": {
@@ -519,15 +520,15 @@
   },
   "falling-prices": {
     "title": "Falling prices",
-    "situation": "In two towns, prices are falling slowly, or about to. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
+    "situation": "In two towns, prices are about to fall slowly. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
     "rounds": {
       "goods": {
         "name": "New machines",
-        "situation": "New machines have made many things cheaper to produce, and prices have started to fall. The central bank took fright and cut the rate from 2% to 0%. The rate is now yours.",
-        "goal": "Keep [[unemployment]] below 6% and above 4% the whole time. Below 4%, shops can’t find people to hire.",
+        "situation": "New machines are about to make many things cheaper to produce. The rate stays at 2%, which is normal in this town. Just watch.",
+        "goal": "See whether falling prices hurt this town.",
         "predict": [
           {
-            "question": "New machines make prices fall by almost 1% a year. If you put the rate back to 2%, what happens to unemployment?",
+            "question": "New machines make prices fall by almost 1% a year, and nobody steps in. What happens to unemployment?",
             "options": [
               "It rises a lot",
               "It hardly changes",
@@ -536,10 +537,7 @@
             "answer": 1,
             "why": "Things cost less because they take less work and material to make. People can buy a little more with the same money, so sales hold up and so do jobs."
           }
-        ],
-        "won": "You saw that this town was fine, and took away help it didn’t need.",
-        "lost": "This town needed no help. If unemployment fell too low, the rate stayed too low, or you added public spending, and shops couldn’t find enough workers. If it rose too high, you raised the rate too far and slowed down a town that was doing fine.",
-        "hint": "Put the rate back to 2%, add no public spending, and watch unemployment."
+        ]
       },
       "spending": {
         "name": "Worried families",
@@ -562,7 +560,7 @@
         "hint": "When families start to save, cut the rate to 0% and add 5% of public spending. Leave both on."
       }
     },
-    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Don’t trust [[gdp-growth]] alone. It says how fast production is rising, not whether there is enough of it. If you leave the worried families alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%: the lost ground is not made up. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
+    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Should the first town have cut its rate to 0% anyway? It could: the comparison shows prices standing still and more people at work. The Federal Reserve leaned that way in the late 1990s. Fast progress kept inflation low, so it let unemployment fall to about 4% before raising its rate much. But that is a choice, not a rescue, and it leaves no room to cut when a real slump comes. Don’t trust [[gdp-growth]] alone. It says how fast production is rising, not whether there is enough of it. If you leave the worried families alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%: the lost ground is not made up. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
     "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
     "shocks": {
       "machines": {
@@ -588,8 +586,7 @@
       "savers": "Families here are worried. They are putting money aside instead of spending it."
     },
     "compare": {
-      "keep": "Keeping the rate at 0%",
-      "undo": "Rate back to 2% at once",
+      "cut": "Rate cut to 0%",
       "leave": "Left alone",
       "help": "Rate to 0% and public spending"
     },
@@ -600,7 +597,7 @@
   },
   "borrowed-houses": {
     "title": "Borrowed houses",
-    "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending.",
+    "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending, but Parliament will pay for it only once, for five years.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 8% and [[inflation]] below 4% for all twelve years. Nearly everything that goes wrong starts with the boom.",
@@ -617,12 +614,12 @@
           }
         ],
         "won": "You kept the slump from getting as deep as it could have, and people still felt it for years.",
-        "lost": "Watch what happens after house prices turn. The rate soon reaches zero while families are still paying back debt, so public spending has to help, and for several years.",
-        "hint": "Add 3% of public spending when buyers get nervous, and leave it on."
+        "lost": "Watch what happens after house prices turn. The rate soon reaches zero while families are still paying back debt, so public spending has to help, and for several years. If you used it during the boom, it ran out when it was needed most.",
+        "hint": "Add 3% of public spending when buyers get nervous, in year 6, and leave it on."
       }
     },
-    "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and that pushes prices up again. When prices fall, the same loop runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices.",
-    "leftOut": "The banks are losing money here too, and that makes loans dearer. This board doesn’t show it, because it is the subject of the next level. Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
+    "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and that pushes prices up again. When prices fall, the same loop runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices. Timing matters for public spending too. During a boom the town is already at full stretch, so extra spending mostly pushes up prices and the central bank’s rate. In a slump, workers and shops stand idle, and the same money puts them back to work.",
+    "leftOut": "The banks are losing money here too, and that makes loans dearer. This board doesn’t show it, because it is the subject of the next level. Real governments can vote more spending later, though it is rarely quick or easy. Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
     "shocks": {
       "optimism": {
         "name": "House fever",
@@ -837,7 +834,7 @@
     },
     "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and most of the jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up after a year or two mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
     "real": "In reality, unemployment peaked at 10% in October 2009. House prices fell by about 30% from 2006 to 2009. The Federal Reserve cut its rate from 5.25% in September 2007 to almost 0% in December 2008. The government put capital into banks from October 2008, stood behind much of their borrowing, and passed large spending and tax packages.",
-    "leftOut": "The slump is too mild: when the model follows history it peaks at 6.7%, and the real one reached 10%. Your actions also look easier than they were. In 2007 few people saw how bad it would be, and Congress would hardly have paid for banks that still looked fine. Rescues cost nothing extra here, but they can encourage new risks, which is called [[moral-hazard]]. Many people are still angry that banks were saved while families lost their homes.",
+    "leftOut": "The slump is too mild: when the model follows history it peaks at 6.7%, and the real one reached 10%. Your actions also look easier than they were. In 2007 few people saw how bad it would be, and Congress would hardly have paid for banks that still looked fine. Rescues cost only public money here. In real life they can also encourage new risks, which is called [[moral-hazard]]. Many people are still angry that banks were saved while families lost their homes.",
     "shocks": {
       "optimism": {
         "name": "Housing boom",
@@ -897,7 +894,7 @@
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
     "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
-    "leftOut": "In this model rescues are free, and nobody has to agree to them. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It limited what many central banks could do, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "leftOut": "What you spend is added to the [[public-debt]], but nobody in this model worries about being repaid, and nobody has to agree to your plans. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It limited what many central banks could do, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
     "shocks": {
       "optimism": {
         "name": "Twenties boom",

@@ -56,6 +56,12 @@
   const key = (e: KeyboardEvent) => { if (e.key === " " && step === "play" && !(e.target as Element).closest("button, input, [role=switch]")) { e.preventDefault(); press(); } };
 </script>
 
+{#snippet bill()}
+  {#if s.counts && s.others.length}{@const runs = s.bill}{@const debt = runs[0].debt !== undefined}{@const prices = !!s.byId.inflation}<h3>{t("bill")}</h3>
+  <table><thead><tr><td></td><th>{t("bill.jobless")}</th>{#if prices}<th>{t("bill.inflation")}</th>{/if}<th>{t("bill.production")}</th>{#if debt}<th>{t("bill.debt")}</th>{/if}</tr></thead>
+    <tbody>{#each runs as r}<tr class:mine={r.id === "you"}><th>{r.id === "you" ? t(s.watching ? "bill.this" : "you") : text.compare[r.id]}</th><td>{pct(r.jobless)}</td>{#if prices}<td>{pct(r.inflation)}</td>{/if}<td>{pct(r.production, 0, true)}</td>{#if debt}<td>{pct(r.debt!, 0, true)}</td>{/if}</tr>{/each}</tbody></table>
+  <p class="note">{t("bill.about")}{#if debt}{" " + t("bill.about-debt")}{/if}</p>{/if}
+{/snippet}
 {#snippet run()}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor" /></svg>{t("go-on")}{/snippet}
 
 <svelte:window bind:innerWidth={width} onkeydown={key} />
@@ -91,10 +97,10 @@
               <div class="cols"><div>
                 {#if !s.watching && !s.won}<div class="goals"><Goals session={s} {names} meters={false} /></div>{/if}
                 {#if !s.watching}<p><Rich text={(s.won ? words.won : words.lost) ?? ""} /></p>{#if !s.won && misses > 1 && words.hint}<p><b>{t("hint")}</b> <Rich text={words.hint} /></p>{/if}{/if}
-                {#if s.counts}{@const made = s.ownProduction}<h3>{t("production-total")}</h3><p>{t(made <= -0.5 ? "production.less" : made >= 0.5 ? "production.more" : "production.same", { v: pct(Math.abs(made), 0) })}</p>{/if}
+                {#if !last}{@render bill()}{/if}
                 {#each questions as x, i}{#if guesses[i] !== undefined}<h3>{t("your-guess")}</h3><p>{guesses[i] === x.answer ? t("guess-right") : t("guess-wrong", { a: x.options[guesses[i]], b: x.options[x.answer] })} <Rich text={x.why} /></p>{/if}{/each}
               </div>
-              {#if last}<div><details open={s.won || s.watching}><summary>{t("why")}</summary><p><Rich text={text.why} /></p></details>{#if text.real}<details><summary>{t("real")}</summary><p><Rich text={text.real} /></p></details>{/if}{#if text.leftOut}<details><summary>{t("left-out")}</summary><p><Rich text={text.leftOut} /></p></details>{/if}</div>{/if}</div>
+              {#if last}<div>{@render bill()}<details open={s.won || s.watching}><summary>{t("why")}</summary><p><Rich text={text.why} /></p></details>{#if text.real}<details><summary>{t("real")}</summary><p><Rich text={text.real} /></p></details>{/if}{#if text.leftOut}<details><summary>{t("left-out")}</summary><p><Rich text={text.leftOut} /></p></details>{/if}</div>{/if}</div>
               <div class="acts"><button class="btn" onclick={() => { step = "play"; }}>{t("look-back")}</button>{#if !s.watching}<button class="btn" class:main={!s.won} onclick={restart}>{t("try-again")}</button>{/if}
                 {#if !last}<button class="btn" class:main={s.won || s.watching} onclick={nextRound}>{t("next-round", { name: text.rounds[level.rounds[index + 1].id].name ?? "" })}</button>{:else if onnext}<button class="btn" class:main={s.won || s.watching} onclick={onnext}>{t("next-level")}</button>{:else}<button class="btn" class:main={s.won} onclick={onhome}>{t("all-done")}</button>{/if}</div>
             {/if}
@@ -133,5 +139,6 @@
   .options { display: grid; gap: 8px; margin: 14px 0 10px; } .options button { min-height: 50px; padding: 9px 16px; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius); font-weight: 600; background: var(--card); } .options button:hover { border-color: var(--dim); } .options [aria-pressed="true"] { background: var(--ink); color: var(--key-ink); border-color: var(--ink); }
   .acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; position: sticky; bottom: -22px; margin: 24px 0 -22px; padding: 10px 0 20px; background: var(--panel); } .acts::before { content: ""; position: absolute; inset: -24px 0 auto; height: 24px; background: linear-gradient(transparent, var(--panel)); pointer-events: none; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 6px 32px; font-size: 16.5px; } .cols .goals { flex-direction: column; margin-bottom: 8px; gap: 0; } .cols .goals :global(button) { min-height: 34px; } details { margin-top: 10px; } summary { min-height: 34px; font: 700 17px/2 var(--title); cursor: pointer; }
+  table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 15px; line-height: 1.2; } thead th { font: 600 14px/1.15 var(--title); color: var(--dim); text-align: right; vertical-align: bottom; } th, td { padding: 5px 0 5px 10px; } td { text-align: right; white-space: nowrap; } tbody th { padding-left: 0; font-weight: 400; text-align: left; } tbody tr { border-top: 1px solid var(--line); } .mine th, .mine td { font-weight: 700; } .note { font-size: 14.5px; color: var(--dim); }
   @media (max-height: 760px) { .card { padding: 14px 24px; font-size: 16.5px; line-height: 1.4; } .card h2 { font-size: 27px; margin-bottom: 4px; } .card .ask { font-size: 21px; } .aim { margin-top: 10px; padding: 9px 14px; } .options { margin: 10px 0 6px; } .cols { font-size: 15.5px; } .acts { margin: 18px 0 -14px; bottom: -14px; padding: 6px 0 14px; } .acts::before { inset: -18px 0 auto; height: 18px; } }
 </style>

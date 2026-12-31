@@ -15,7 +15,7 @@ const value = (r: Point[], g: Pick<Goal, "metric" | "stat" | "from" | "to">) => 
 const met = (r: Point[], g: Goal) => { const v = value(r, g); return v > (g.above ?? -Infinity) && v < (g.below ?? Infinity); };
 const round = (key: string): Round => { const [l, r] = key.split("/"); return levels.find((x) => x.id === l)!.rounds.find((x) => x.id === (r ?? "main"))!; };
 const compared = (key: string, id: string): Level => round(key).compare.find((c) => c.id === id)!.level;
-const crisis = round("crisis-2008").level, slow = round("slow-tap").level, seventies = round("seventies").level, japan = round("japan/admit").level, dep = round("depression").level;
+const crisis = round("crisis-2008").level, slow = round("slow-tap").level, seventies = round("seventies").level, japan = round("japan/admit").level, dep = round("depression").level, houses = round("borrowed-houses").level;
 const late = (l: Level, t: number, cash: number, rescue: number) => played(l, null, { from: t, to: t + 2, emergencyCash: cash }, { from: t, to: t + 1, rescue });
 
 /** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
@@ -31,9 +31,8 @@ const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] 
   floor: { win: ["spending"], miss: ["rates", "tax-rise", played(round("floor").level, [[0, 3], [0.5, 0]], { from: 0.75, to: 8, spending: 3 })] },
   "bond-desk/calm": { win: ["down"], miss: ["up"] },
   "bond-desk/doubt": { win: ["act"], miss: ["wait", "cut"] },
-  "falling-prices/goods": { win: ["undo", played(round("falling-prices/goods").level, [[0, 2], [0.6, 0], [1.5, 2]])], miss: ["keep", played(round("falling-prices/goods").level, [[0, 2], [0.6, 0], [0.75, 5]]), played(round("falling-prices/goods").level, [[0, 2], [0.6, 0], [0.75, 2]], { from: 1, to: 99, spending: 5 })] },
   "falling-prices/spending": { win: ["help"], miss: ["leave", played(round("falling-prices/spending").level, [[0, 2], [1, 0]])] },
-  "borrowed-houses": { win: ["spending"], miss: ["leave"] },
+  "borrowed-houses": { win: ["spending", ...[5, 5.5, 7].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))], miss: ["leave", ...[1, 2, 3, 4].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))] },
   cushion: { win: ["refill"], miss: ["rates", ...[4.5, 4.75, 7.5].map((t) => played(round("cushion").level, null, { from: t, to: t + 1, rescue: 2 }))] },
   "queue/sound": { win: ["cash", "both"], miss: ["nothing", late(round("queue/sound").level, 2, 0.8, 0), late(round("queue/sound").level, 0.25, 0, 4)] },
   "queue/broke": { win: ["both"], miss: ["nothing", "cash", late(round("queue/broke").level, 0.25, 0, 4)] },
@@ -74,7 +73,8 @@ const facts: Record<string, boolean> = {
   "floor: 0% helps, but not enough": top(played(round("floor").level, [[0, 3]]), "unemployment") > top(compared("floor", "rates"), "unemployment") + 0.3,
   "floor: spending beats a tax cut, and adds less debt than it costs": top(played(round("floor").level, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: -3 }), "unemployment") > top(compared("floor", "spending"), "unemployment") + 0.1 && last(compared("floor", "spending"), "publicDebt") - last(compared("floor", "rates"), "publicDebt") < 0.7 * 3 * 3.75,
   "bond-desk: a cut without trust lifts the price for a moment, then lowers it": at(compared("bond-desk/doubt", "cut"), 1.1, "bondPrice") > at(compared("bond-desk/doubt", "wait"), 1.1, "bondPrice") + 2 && last(compared("bond-desk/doubt", "cut"), "bondPrice") < last(compared("bond-desk/doubt", "wait"), "bondPrice") - 5,
-  "falling-prices: prices fall in both, a little more slowly in the second": at(compared("falling-prices/goods", "undo"), 4, "inflation") < at(compared("falling-prices/spending", "leave"), 4, "inflation") && at(compared("falling-prices/spending", "leave"), 4, "inflation") < -0.4,
+  "falling-prices: prices fall in both, a little more slowly in the second": at(played(round("falling-prices/goods").level, [[0, 2]]), 4, "inflation") < at(compared("falling-prices/spending", "leave"), 4, "inflation") && at(compared("falling-prices/spending", "leave"), 4, "inflation") < -0.4,
+  "falling-prices: in the first town jobs hardly move, and at 0% prices stand still and unemployment is about 4%": Math.abs(last(played(round("falling-prices/goods").level, [[0, 2]]), "unemployment") - 5) < 0.4 && Math.abs(last(compared("falling-prices/goods", "cut"), "inflation")) < 0.2 && Math.abs(last(compared("falling-prices/goods", "cut"), "unemployment") - 4) < 0.2,
   "falling-prices: left alone, the worried town grows normally again while unemployment stays near 9%": Math.abs(last(compared("falling-prices/spending", "leave"), "gdpGrowth") - 2) < 0.1 && Math.abs(last(compared("falling-prices/spending", "leave"), "unemployment") - 9) < 0.15,
   "falling-prices: even all the help at once can't push the worried town below 4%": low(played(round("falling-prices/spending").level, [[0, 0]], { from: 0, to: 99, spending: 5 }), "unemployment") > 4,
   "borrowed-houses: house prices rise by about half while inflation stays near 3%": Math.abs(top(compared("borrowed-houses", "leave"), "housePrice") - 1.5) < 0.1 && Math.abs(top(compared("borrowed-houses", "leave"), "inflation") - 3) < 0.4,
