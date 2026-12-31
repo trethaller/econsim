@@ -501,14 +501,14 @@
             "why": "Things cost less because they take less work and material to make. People can buy a little more with the same money, so sales hold up and so do jobs."
           }
         ],
-        "won": "You saw that this town was fine, and mostly left it alone.",
-        "lost": "This town didn’t need much help. If unemployment fell too low, there was more spending than people to do the work.",
+        "won": "You saw that this town was fine, and left it alone, or nearly.",
+        "lost": "This town needed no help. If unemployment fell too low, you added so much spending that shops couldn’t find enough workers. If it rose too high, you slowed down a town that was doing fine.",
         "hint": "Change nothing, and watch unemployment."
       },
       "spending": {
-        "name": "Worried savers",
+        "name": "Worried families",
         "situation": "People here are about to spend a lot less, for a long time.",
-        "goal": "Keep [[unemployment]] below 6.5% the whole time.",
+        "goal": "Keep [[unemployment]] below 6.5% the whole time. There is no lower limit here, because even all your help can’t push it that low.",
         "predict": [
           {
             "question": "Prices fall here too, a little more slowly than in the first town. If you do nothing, what happens to unemployment?",
@@ -526,22 +526,22 @@
         "hint": "When families start to save, cut the rate to 0% and add 5% of public spending. Leave both on."
       }
     },
-    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Don’t trust [[gdp-growth]] alone, because growth is a speed. If you leave the worried savers alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
+    "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Don’t trust [[gdp-growth]] alone. It says how fast production is rising, not whether there is enough of it. If you leave the worried families alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%: the lost ground is not made up. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
     "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
     "shocks": {
       "machines": {
         "name": "New machines",
         "link": "They make things cheaper to produce, so prices fall.",
-        "about": "Better machines make the same things for less money. Sellers can lower their prices without losing anything."
+        "about": "Better machines make the same things for less money, so sellers can lower their prices. The same pay then buys more, and people do buy a little more."
       },
       "savers": {
         "name": "Worried families",
         "link": "They save instead of spending, so shops sell less.",
-        "about": "Families worry about the future and save instead of buying. The shops sell less, then cut prices and jobs."
+        "about": "Families worry about the future, so they save instead of buying. The shops then sell less."
       }
     },
     "news": {
-      "machines": "The workshops have new machines. They make the same goods with less work.",
+      "machines": "The workshops have new machines. The same goods now cost less to make.",
       "savers": "Families here are worried. They are putting money aside instead of spending it."
     },
     "compare": {

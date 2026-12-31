@@ -501,14 +501,14 @@
             "why": "Les choses coûtent moins cher car il faut moins de travail et de matériaux pour les faire. Avec le même argent, les gens achètent un peu plus, donc les ventes tiennent, et l’emploi aussi."
           }
         ],
-        "won": "Vous avez vu que cette ville allait bien, et vous l’avez presque laissée tranquille.",
-        "lost": "Cette ville n’avait pas besoin de beaucoup d’aide. Si le chômage est tombé trop bas, il y avait plus de dépenses que de bras pour y répondre.",
+        "won": "Vous avez vu que cette ville allait bien, et vous l’avez laissée tranquille, ou presque.",
+        "lost": "Cette ville n’avait pas besoin d’aide. Si le chômage est tombé trop bas, vous avez ajouté tant de dépenses que les commerces ne trouvaient plus assez de monde à embaucher. S’il est monté trop haut, vous avez freiné une ville qui allait bien.",
         "hint": "Ne changez rien, et regardez le chômage."
       },
       "spending": {
-        "name": "Épargnants inquiets",
+        "name": "Familles inquiètes",
         "situation": "Ici, les gens vont dépenser beaucoup moins, et pour longtemps.",
-        "goal": "Gardez le [[unemployment]] sous 6,5 % tout au long de la partie.",
+        "goal": "Gardez le [[unemployment]] sous 6,5 % tout au long de la partie. Il n’y a pas de limite basse ici, car même avec toute votre aide, il ne peut pas descendre si bas.",
         "predict": [
           {
             "question": "Ici aussi, les prix baissent, un peu plus lentement que dans la première ville. Si vous ne faites rien, que devient le chômage ?",
@@ -526,22 +526,22 @@
         "hint": "Quand les familles se mettent à épargner, baissez le taux à 0 % et ajoutez 5 % de dépenses publiques. Gardez les deux."
       }
     },
-    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. Ne vous fiez pas à la seule [[gdp-growth]], car c’est une vitesse. Si vous laissez les épargnants inquiets sans aide, elle revient à 2 %, son niveau normal, en quelques années, mais le chômage reste proche de 9 %. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
+    "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. Ne vous fiez pas à la seule [[gdp-growth]]. Elle dit à quel rythme la production augmente, pas s’il y en a assez. Si vous laissez les familles inquiètes sans aide, la croissance revient à 2 %, son rythme normal, en quelques années, mais le chômage reste proche de 9 % : le terrain perdu n’est pas rattrapé. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
     "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
     "shocks": {
       "machines": {
         "name": "Nouvelles machines",
         "link": "Elles rendent les choses moins chères à produire, donc les prix baissent.",
-        "about": "De meilleures machines fabriquent les mêmes choses pour moins cher. Les vendeurs peuvent baisser leurs prix sans rien perdre."
+        "about": "De meilleures machines fabriquent les mêmes choses pour moins cher, donc les vendeurs peuvent baisser leurs prix. Avec la même paie, les gens peuvent alors acheter plus, et ils achètent un peu plus."
       },
       "savers": {
         "name": "Familles inquiètes",
         "link": "Elles épargnent au lieu de dépenser, donc les commerces vendent moins.",
-        "about": "Les familles s’inquiètent pour l’avenir et épargnent au lieu d’acheter. Les commerces vendent moins, puis baissent leurs prix et suppriment des emplois."
+        "about": "Les familles s’inquiètent pour l’avenir, donc elles épargnent au lieu d’acheter. Les commerces vendent alors moins."
       }
     },
     "news": {
-      "machines": "Les ateliers ont de nouvelles machines. Elles font les mêmes produits avec moins de travail.",
+      "machines": "Les ateliers ont de nouvelles machines. Les mêmes produits coûtent maintenant moins cher à fabriquer.",
       "savers": "Ici, les familles sont inquiètes. Elles mettent de l’argent de côté au lieu de le dépenser."
     },
     "compare": {
