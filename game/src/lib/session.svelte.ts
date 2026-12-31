@@ -173,8 +173,11 @@ export class Session {
     this.publish();
   }
   private fresh(actions: Action[]) {
-    const { level, rate, startRate } = this.round;
-    return new Runner(level, { rate: rate === "hold" ? startRate ?? 4 : null }, this.goalLimits, actions);
+    const { level, rate, startRate = 4 } = this.round;
+    if (rate === "auto") return new Runner(level, {}, this.goalLimits, actions);
+    // A level with its own policy shows what others did with the rate before the player took over.
+    if (level.policy) return new Runner(level, {}, this.goalLimits, [{ month: this.playMonth, set: { rate: startRate } }, ...actions]);
+    return new Runner(level, { rate: startRate }, this.goalLimits, actions);
   }
   private publish() {
     this.outlook = this.done ? [] : forecast(this.runner, this.total - this.runner.month, this.goalLimits);

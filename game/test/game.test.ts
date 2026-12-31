@@ -6,17 +6,15 @@ import { boxes, wires } from "../src/board/geometry.ts";
 import { i18n } from "../src/lib/i18n.svelte.ts";
 import { linkText } from "../src/lib/lexicon.ts";
 import { levelText } from "../src/lib/content.ts";
-import { judge, produced, Runner, Session } from "../src/lib/session.svelte.ts";
+import { produced, Runner, Session } from "../src/lib/session.svelte.ts";
 import type { Action } from "../src/lib/session.svelte.ts";
 import type { Controls, Round } from "../src/lib/types.ts";
 
 const rounds = levels.flatMap((l, i) => l.rounds.map((r) => ({ name: `${i + 1} ${l.id}/${r.id}`, l, r, n: i + 1 })));
 /** Plays a round with levers changed at given years, and says whether every goal is met. */
 function wins(r: Round, n: number, plan: [number, Partial<Controls>][]) {
-  const s = new Session(r, n), at = (y: number) => Math.round((y - r.level.startYear) * 12);
-  const actions: Action[] = plan.map(([y, set]) => ({ month: at(y), set }));
-  const snaps = new Runner(r.level, { rate: r.rate === "hold" ? r.startRate ?? 4 : null }, r.leverLimits ?? {}, actions).runTo(s.total).snaps.slice(s.playMonth);
-  return r.goals.every((g) => judge(g, snaps, s.partOf, true).state === "met");
+  const actions: Action[] = plan.map(([y, set]) => ({ month: Math.round((y - r.level.startYear) * 12), set }));
+  return new Session(r, n, { actions, month: r.level.years * 12 }).won;
 }
 
 /** One way to win each round that has goals. If a change to the engine or a level breaks one, look at the level again. */
@@ -24,7 +22,7 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "slow-tap/main": [[0.75, { rate: 1 }], [2.5, { rate: 4 }]],
   "too-hot/main": [[0.5, { rate: 7 }]],
   "is-5-high/restless": [[0.5, { rate: 12 }]],
-  "bad-harvest/main": [],
+  "bad-harvest/main": [[0.75, { rate: 4 }]],
   "promise/main": [[0.75, { rate: 6 }]],
   "seventies/main": [[1980, { rate: 13 }], [1984, { rate: 7 }]],
   "surge/shortages": [[2022.25, { rate: 4 }]],
@@ -32,7 +30,7 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "floor/main": [[0.5, { rate: 0 }], [0.75, { spending: 3 }], [4.5, { spending: 0, rate: 3 }]],
   "bond-desk/calm": [[0.5, { rate: 0 }]],
   "bond-desk/doubt": [[0.5, { rate: 7 }]],
-  "falling-prices/goods": [],
+  "falling-prices/goods": [[0.75, { rate: 2 }]],
   "falling-prices/spending": [[0.5, { spending: 5 }]],
   "borrowed-houses/main": [[0, { spending: 3 }]],
   "cushion/main": [[6.3, { rescue: 2 }]],
@@ -43,11 +41,10 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "depression/main": [[1930.5, { rescue: 2, guarantee: 0.9, spending: 3 }]],
   "japan/admit": [[1992, { rescue: 3 }]],
 };
-const NOTHING_WINS = ["bad-harvest/main", "falling-prices/goods"];
 
 describe("levels", () => {
   test.each(rounds.filter(({ r }) => r.goals.length))("$name can be won", ({ l, r, n }) => expect(wins(r, n, PLANS[`${l.id}/${r.id}`])).toBe(true));
-  test.each(rounds.filter(({ r }) => r.goals.length))("$name: doing nothing teaches something", ({ l, r, n }) => expect(wins(r, n, [])).toBe(NOTHING_WINS.includes(`${l.id}/${r.id}`)));
+  test.each(rounds.filter(({ r }) => r.goals.length))("$name: pressing play and touching nothing never wins", ({ r, n }) => expect(wins(r, n, [])).toBe(false));
 });
 
 describe("production", () => {

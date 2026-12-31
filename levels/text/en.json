@@ -149,25 +149,25 @@
   },
   "bad-harvest": {
     "title": "The bad harvest",
-    "situation": "Prices here have been steady for years, and people trust you to keep them that way. Then a harvest fails and food becomes scarce. This is a [[supply-shock]]: nobody is spending too much.",
+    "situation": "Prices have been steady for years, and people trust the bank to keep them that way. This spring the harvest failed: food is scarce and [[inflation]] jumped to 6%, a [[supply-shock]]. The governor before you raised the rate from 4% to 8% at once, then retired: it’s your turn.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 6% the whole time, and finish with [[inflation]] below 3%.",
         "predict": [
           {
-            "question": "The harvest fails and you leave the rate alone. What happens in the first year?",
+            "question": "You put the rate back to 4% right away, while inflation is still at 6%. What does inflation do over the next two years?",
             "options": [
-              "Inflation rises and unemployment falls",
-              "Inflation and unemployment both rise",
-              "Inflation rises and unemployment doesn’t move"
+              "It climbs further, because borrowing is cheap again",
+              "It stays near 6%",
+              "It comes back down close to 2%"
             ],
-            "answer": 1,
-            "why": "Food takes a bigger share of what people earn, so they buy less of everything else, and some shops and workshops cut jobs. In the building boom, prices and jobs rose together. Here they don’t, and that is how you can tell the two apart."
+            "answer": 2,
+            "why": "Food got dearer because there is less of it, not because people spend too much. Once a normal harvest is in, that push is gone. In the building boom, prices and jobs rose together. Here prices rise while jobs are lost, and that is how you can tell the two apart."
           }
         ],
-        "won": "The next harvest was good, inflation came down mostly by itself, and few people lost their jobs. A big rise in the rate would only have added to the damage.",
-        "lost": "If unemployment went too high, you fought the harvest with the rate. That can’t grow food. It only makes people buy less of everything. If inflation ended too high, the rate was too low.",
-        "hint": "Leave the rate at 4%, and watch what inflation does by itself."
+        "won": "The next harvest was good, inflation came down mostly by itself, and few people lost their jobs. You undid the rise before most of its damage arrived.",
+        "lost": "If unemployment went too high, the rate stayed up too long. It can’t grow food. It only makes people buy less of everything, and most of that comes months later. If inflation ended too high, you cut the rate too far, for too long.",
+        "hint": "Put the rate back to 4% straight away, even though inflation is still high. Then leave it there."
       }
     },
     "why": "The rate changes how much people spend, not how much food there is. By the time a higher rate works, about a year later, the harvest has already recovered. So the usual advice is to let a short shock pass, as long as people still expect inflation to come back down. Note that lower inflation doesn’t mean lower prices. In this model prices stay higher than before, and only stop rising so fast.",
@@ -188,8 +188,9 @@
       "better": "This year’s harvest is good. Food is no longer scarce."
     },
     "compare": {
-      "wait": "Waiting",
-      "fight": "Fighting it with a rate of 8%"
+      "keep": "Keeping the rate at 8%",
+      "back": "Back to 4% at once",
+      "late": "Back to 4% after the good harvest"
     },
     "who": {
       "rate": "Central bank"
@@ -203,7 +204,7 @@
         "goal": "Finish with inflation below 3%, and keep [[unemployment]] below 6.5% along the way.",
         "predict": [
           {
-            "question": "You leave the rate alone, as in the last level. The next harvest is good. What does inflation do in the years after?",
+            "question": "You keep the rate at 4%, which worked in the last level. The next harvest is good. What does inflation do in the years after?",
             "options": [
               "It returns to 2%, as before",
               "It stops rising and stays a little high",
@@ -518,15 +519,15 @@
   },
   "falling-prices": {
     "title": "Falling prices",
-    "situation": "In two towns, prices are about to fall slowly. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
+    "situation": "In two towns, prices are falling slowly, or about to. That is called [[deflation]]. It is harmless in one town and a warning in the other: which one needs your help?",
     "rounds": {
       "goods": {
         "name": "New machines",
-        "situation": "New machines are about to make many things cheaper to produce.",
+        "situation": "New machines have made many things cheaper to produce, and prices have started to fall. The central bank took fright and cut the rate from 2% to 0%. The rate is now yours.",
         "goal": "Keep [[unemployment]] below 6% and above 4% the whole time. Below 4%, shops can’t find people to hire.",
         "predict": [
           {
-            "question": "New machines make prices fall by almost 1% a year. If you do nothing, what happens to unemployment?",
+            "question": "New machines make prices fall by almost 1% a year. If you put the rate back to 2%, what happens to unemployment?",
             "options": [
               "It rises a lot",
               "It hardly changes",
@@ -536,9 +537,9 @@
             "why": "Things cost less because they take less work and material to make. People can buy a little more with the same money, so sales hold up and so do jobs."
           }
         ],
-        "won": "You saw that this town was fine, and left it alone, or nearly.",
-        "lost": "This town needed no help. If unemployment fell too low, you added so much spending that shops couldn’t find enough workers. If it rose too high, you slowed down a town that was doing fine.",
-        "hint": "Change nothing, and watch unemployment."
+        "won": "You saw that this town was fine, and took away help it didn’t need.",
+        "lost": "This town needed no help. If unemployment fell too low, the rate stayed too low, or you added public spending, and shops couldn’t find enough workers. If it rose too high, you raised the rate too far and slowed down a town that was doing fine.",
+        "hint": "Put the rate back to 2%, add no public spending, and watch unemployment."
       },
       "spending": {
         "name": "Worried families",
@@ -587,6 +588,8 @@
       "savers": "Families here are worried. They are putting money aside instead of spending it."
     },
     "compare": {
+      "keep": "Keeping the rate at 0%",
+      "undo": "Rate back to 2% at once",
       "leave": "Left alone",
       "help": "Rate to 0% and public spending"
     },

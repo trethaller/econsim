@@ -12,7 +12,7 @@ export interface Round {
   id: string;
   level: Level;
   playFrom: number;
-  /** hold: the rate stays where the player leaves it, starting at startRate. auto: the level's own central bank steers until the player touches the knob. */
+  /** hold: the rate stays where the player leaves it, starting at startRate. A level with its own policy follows that until playFrom. auto: the level's own central bank steers until the player touches the knob. */
   rate: "hold" | "auto";
   startRate?: number;
   /** No levers and no goals: a round to watch, after the prediction. */
@@ -46,7 +46,8 @@ const expecting = (e: number) => town(`Town expecting ${e}%`, { years: 4, start:
 
 // Act 2: prices and trust
 const harvest = { from: 0.5, to: 1.5, supply: 4, note: "bad harvest" };
-const badHarvest = town("The bad harvest", { parts: { trust: true }, events: [harvest] });
+// Letting the shock pass is the right answer, so someone else has already made the mistake. Otherwise doing nothing would win.
+const badHarvest = town("The bad harvest", { parts: { trust: true }, events: [harvest], policy: [{ from: 0, rate: 4 }, { from: 0.6, rate: 8 }] });
 const promise = town("The promise", { parts: { trust: true }, start: { trust: 0.1 }, events: [harvest] });
 const timid1970s: Level = { ...cases.inflation1979, policy: cases.inflation1979.policy!.slice(0, 1) };
 const surge = (demand: number, supply: number) => town("The 2021 surge", {
@@ -59,7 +60,8 @@ const floor = town("The floor", { parts: { trust: true }, settings: { neutralRat
 const calmBonds = town("The bond desk", { years: 4, parts: { trust: true } });
 const doubtedBonds = { ...promise, name: "The bond desk, when trust goes" };
 const falling = (name: string, e: Partial<Event>) => town(name, { settings: { inflationTarget: 0 }, events: [{ from: 0.5, to: 99, ...e }] });
-const cheaperGoods = falling("Cheaper goods", { supply: -1 }), weakSpending = falling("Weak spending", { demand: -8 });
+// As in the bad harvest: this town needs no help, so it starts with help to take away.
+const cheaperGoods: Level = { ...falling("Cheaper goods", { supply: -1 }), policy: [{ from: 0, rate: 2 }, { from: 0.6, rate: 0 }] }, weakSpending = falling("Weak spending", { demand: -8 });
 
 // Act 4: banks and debt
 const ALL = { trust: true, debt: true, banks: true, panic: true };
@@ -90,10 +92,10 @@ export const levels: PlayLevel[] = [
       goals: [goal("inflation", "end", 4, 4, { below: 7 }), goal("unemployment", "max", 0, 4, { below: 7.5 })],
       compare: [{ id: "five", level: played(expecting(8), [[0, 5]]) }, { id: "twelve", level: played(expecting(8), [[0, 12]]) }] }] },
 
-  { id: "bad-harvest", act: 2, rounds: [{ id: "main", level: badHarvest, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
+  { id: "bad-harvest", act: 2, rounds: [{ id: "main", level: badHarvest, playFrom: 0.75, rate: "hold", startRate: 8, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
     shocks: [{ id: "harvest", input: "supply", icon: "harvest" }], news: [{ id: "harvest", at: 0.5 }, { id: "better", at: 1.5 }],
     goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("inflation", "end", 8, 8, { below: 3 })],
-    compare: [{ id: "wait", level: played(badHarvest, [[0, 4]]) }, { id: "fight", level: played(badHarvest, [[0, 4], [0.6, 8], [2.6, 4]]) }] }] },
+    compare: [{ id: "keep", level: badHarvest }, { id: "back", level: played(badHarvest, [[0, 4], [0.6, 8], [0.75, 4]]) }, { id: "late", level: played(badHarvest, [[0, 4], [0.6, 8], [1.5, 4]]) }] }] },
   { id: "promise", act: 2, rounds: [{ id: "main", level: promise, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation", "trust"],
     shocks: [{ id: "harvest", input: "supply", icon: "harvest" }], news: [{ id: "harvest", at: 0.5 }, { id: "better", at: 1.5 }],
     goals: [goal("inflation", "end", 8, 8, { below: 3 }), goal("unemployment", "max", 0, 8, { below: 6.5 })],
@@ -123,9 +125,9 @@ export const levels: PlayLevel[] = [
       shocks: [{ id: "harvest", input: "supply", icon: "harvest" }], news: [{ id: "harvest", at: 0.5 }, { id: "better", at: 1.5 }],
       goals: [goal("bondPrice", "end", 8, 8, { above: 95 })], compare: [{ id: "wait", level: played(doubtedBonds, [[0, 4]]) }, { id: "cut", level: played(doubtedBonds, [[0, 4], [1, 1]]) }, { id: "act", level: played(doubtedBonds, [[0, 4], [0.6, 8], [2.6, 5], [4, 4]]) }] }] },
   { id: "falling-prices", act: 3, rounds: [
-    { id: "goods", level: cheaperGoods, playFrom: 0, rate: "hold", startRate: 2, levers: ["rate", "spending"], leverLimits: { spending: { value: 5 } }, gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "machines", input: "supply", icon: "machine" }], news: [{ id: "machines", at: 0.5 }],
+    { id: "goods", level: cheaperGoods, playFrom: 0.75, rate: "hold", startRate: 0, levers: ["rate", "spending"], leverLimits: { spending: { value: 5 } }, gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "machines", input: "supply", icon: "machine" }], news: [{ id: "machines", at: 0.5 }],
       goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("unemployment", "min", 0, 8, { above: 4 })],
-      compare: [{ id: "leave", level: played(cheaperGoods, [[0, 2]]) }, { id: "help", level: played(cheaperGoods, [[0, 2], [1, 0]], { from: 1, to: 99, spending: 5 }) }] },
+      compare: [{ id: "keep", level: cheaperGoods }, { id: "undo", level: played(cheaperGoods, [[0, 2], [0.6, 0], [0.75, 2]]) }] },
     { id: "spending", level: weakSpending, playFrom: 0, rate: "hold", startRate: 2, levers: ["rate", "spending"], leverLimits: { spending: { value: 5 } }, gauges: ["unemployment", "inflation", "gdpGrowth"], shocks: [{ id: "savers", input: "demand", icon: "spending" }], news: [{ id: "savers", at: 0.5 }],
       goals: [goal("unemployment", "max", 0, 8, { below: 6.5 })],
       compare: [{ id: "leave", level: played(weakSpending, [[0, 2]]) }, { id: "help", level: played(weakSpending, [[0, 2], [1, 0]], { from: 1, to: 99, spending: 5 }) }] }] },

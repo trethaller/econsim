@@ -149,25 +149,25 @@
   },
   "bad-harvest": {
     "title": "La mauvaise récolte",
-    "situation": "Ici, les prix sont stables depuis des années, et les gens vous font confiance pour que cela dure. Puis une récolte est mauvaise et la nourriture devient rare. C’est un [[supply-shock]] : personne ne dépense trop.",
+    "situation": "Les prix étaient stables depuis des années, et les gens font confiance à la banque pour que cela dure. Ce printemps, la récolte a été mauvaise : la nourriture est rare et l’[[inflation]] a bondi à 6 %, c’est un [[supply-shock]]. Votre prédécesseur a aussitôt relevé le taux de 4 % à 8 %, puis a pris sa retraite : à vous de jouer.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie, et terminez avec une [[inflation]] sous 3 %.",
         "predict": [
           {
-            "question": "La récolte est mauvaise et vous ne touchez pas au taux. Que se passe-t-il la première année ?",
+            "question": "Vous ramenez tout de suite le taux à 4 %, alors que l’inflation est encore à 6 %. Que fait l’inflation pendant les deux années suivantes ?",
             "options": [
-              "L’inflation monte et le chômage baisse",
-              "L’inflation et le chômage montent tous les deux",
-              "L’inflation monte et le chômage ne bouge pas"
+              "Elle monte encore, car emprunter redevient bon marché",
+              "Elle reste proche de 6 %",
+              "Elle redescend près de 2 %"
             ],
-            "answer": 1,
-            "why": "La nourriture prend une plus grande part des revenus, donc les gens achètent moins de tout le reste, et des commerces et des ateliers suppriment des emplois. Pendant le boom de la construction, les prix et l’emploi montaient ensemble. Ici, non, et c’est ce qui permet de distinguer les deux cas."
+            "answer": 2,
+            "why": "La nourriture est plus chère parce qu’il y en a moins, pas parce que les gens dépensent trop. Dès qu’une récolte normale arrive, cette poussée disparaît. Pendant le boom de la construction, les prix et l’emploi montaient ensemble. Ici, les prix montent alors que des emplois disparaissent, et c’est ce qui permet de distinguer les deux cas."
           }
         ],
-        "won": "La récolte suivante a été bonne, l’inflation est redescendue presque toute seule, et peu de gens ont perdu leur emploi. Une forte hausse du taux n’aurait fait qu’aggraver les dégâts.",
-        "lost": "Si le chômage est monté trop haut, vous avez combattu la mauvaise récolte avec le taux. Cela ne fait pas pousser le blé : les gens achètent seulement moins de tout. Si l’inflation a fini trop haut, le taux était trop bas.",
-        "hint": "Laissez le taux à 4 %, et regardez ce que l’inflation fait toute seule."
+        "won": "La récolte suivante a été bonne, l’inflation est redescendue presque toute seule, et peu de gens ont perdu leur emploi. Vous avez annulé la hausse avant que le gros des dégâts n’arrive.",
+        "lost": "Si le chômage est monté trop haut, le taux est resté élevé trop longtemps. Il ne fait pas pousser le blé : les gens achètent seulement moins de tout, et l’essentiel de cet effet arrive des mois plus tard. Si l’inflation a fini trop haut, vous avez trop baissé le taux, pendant trop longtemps.",
+        "hint": "Ramenez tout de suite le taux à 4 %, même si l’inflation est encore élevée. Puis n’y touchez plus."
       }
     },
     "why": "Le taux change ce que les gens dépensent, pas la quantité de nourriture. Quand une hausse du taux agit enfin, environ un an plus tard, la récolte est déjà redevenue bonne. Le conseil habituel est donc de laisser passer un choc court, tant que les gens s’attendent à voir l’inflation redescendre. Attention : une inflation plus basse ne veut pas dire des prix plus bas. Dans ce modèle, les prix restent plus élevés qu’avant, ils montent seulement moins vite.",
@@ -188,8 +188,9 @@
       "better": "Cette année, la récolte est bonne. La nourriture n’est plus rare."
     },
     "compare": {
-      "wait": "Attendre",
-      "fight": "Combattre avec un taux de 8 %"
+      "keep": "Garder le taux à 8 %",
+      "back": "Retour à 4 % tout de suite",
+      "late": "Retour à 4 % après la bonne récolte"
     },
     "who": {
       "rate": "Banque centrale"
@@ -203,7 +204,7 @@
         "goal": "Terminez avec une inflation sous 3 %, en gardant le [[unemployment]] sous 6,5 % en chemin.",
         "predict": [
           {
-            "question": "Vous ne touchez pas au taux, comme au niveau précédent. La récolte suivante est bonne. Que fait l’inflation les années d’après ?",
+            "question": "Vous laissez le taux à 4 %, ce qui a marché au niveau précédent. La récolte suivante est bonne. Que fait l’inflation les années suivantes ?",
             "options": [
               "Elle revient à 2 %, comme avant",
               "Elle cesse de monter et reste un peu élevée",
@@ -518,15 +519,15 @@
   },
   "falling-prices": {
     "title": "Les prix baissent",
-    "situation": "Dans deux villes, les prix vont baisser lentement. C’est la [[deflation]]. Elle est sans danger dans une ville et c’est un signal d’alarme dans l’autre : laquelle a besoin de votre aide ?",
+    "situation": "Dans deux villes, les prix baissent lentement, ou vont bientôt baisser. C’est la [[deflation]]. Elle est sans danger dans une ville et c’est un signal d’alarme dans l’autre : laquelle a besoin de votre aide ?",
     "rounds": {
       "goods": {
         "name": "Nouvelles machines",
-        "situation": "De nouvelles machines vont rendre beaucoup de choses moins chères à produire.",
+        "situation": "De nouvelles machines ont rendu beaucoup de choses moins chères à produire, et les prix ont commencé à baisser. La banque centrale a pris peur et a baissé le taux de 2 % à 0 %. C’est maintenant à vous de le régler.",
         "goal": "Gardez le [[unemployment]] sous 6 % et au-dessus de 4 % tout au long de la partie. Sous 4 %, les commerces ne trouvent plus personne à embaucher.",
         "predict": [
           {
-            "question": "Grâce aux nouvelles machines, les prix baissent de presque 1 % par an. Si vous ne faites rien, que devient le chômage ?",
+            "question": "Grâce aux nouvelles machines, les prix baissent de presque 1 % par an. Si vous ramenez le taux à 2 %, que devient le chômage ?",
             "options": [
               "Il monte beaucoup",
               "Il change à peine",
@@ -536,9 +537,9 @@
             "why": "Les choses coûtent moins cher car il faut moins de travail et de matériaux pour les faire. Avec le même argent, les gens achètent un peu plus, donc les ventes tiennent, et l’emploi aussi."
           }
         ],
-        "won": "Vous avez vu que cette ville allait bien, et vous l’avez laissée tranquille, ou presque.",
-        "lost": "Cette ville n’avait pas besoin d’aide. Si le chômage est tombé trop bas, vous avez ajouté tant de dépenses que les commerces ne trouvaient plus assez de monde à embaucher. S’il est monté trop haut, vous avez freiné une ville qui allait bien.",
-        "hint": "Ne changez rien, et regardez le chômage."
+        "won": "Vous avez vu que cette ville allait bien, et vous avez retiré une aide dont elle n’avait pas besoin.",
+        "lost": "Cette ville n’avait pas besoin d’aide. Si le chômage est tombé trop bas, le taux est resté trop bas, ou vous avez ajouté des dépenses publiques, et les commerces ne trouvaient plus assez de monde à embaucher. S’il est monté trop haut, vous avez trop relevé le taux et freiné une ville qui allait bien.",
+        "hint": "Ramenez le taux à 2 %, n’ajoutez pas de dépenses publiques, et regardez le chômage."
       },
       "spending": {
         "name": "Familles inquiètes",
@@ -587,6 +588,8 @@
       "savers": "Ici, les familles sont inquiètes. Elles mettent de l’argent de côté au lieu de le dépenser."
     },
     "compare": {
+      "keep": "Garder le taux à 0 %",
+      "undo": "Retour à 2 % tout de suite",
       "leave": "Sans intervenir",
       "help": "Taux à 0 % et dépenses publiques"
     },

@@ -16,6 +16,7 @@ You can read about inflation, interest rates and bonds many times without it sin
 - Accuracy matters more than fun, but make it fun where you can.
 - Start with two or three quantities, then add one at a time. A later level may return to a case with a richer view.
 - Give the player a situation, a problem and some levers. Sliders without a challenge stay abstract.
+- Pressing play and touching nothing never wins a level. Where leaving things alone is the right answer, the level starts with somebody else’s mistake to undo. A game test checks this.
 - Mix small invented exercises with real cases from history.
 - Teach what most economists agree on. Where they are split, show both explanations. Avoid fringe theories.
 - Hide nothing. A player who wants to know more can always dig deeper.

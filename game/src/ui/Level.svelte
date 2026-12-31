@@ -41,9 +41,11 @@
   function guess(i: number) { guesses = [...guesses.slice(0, q), i]; }
   function onward() { closeTip(); if (step === "brief") { step = questions.length ? "guess" : "play"; } else if (q < questions.length - 1) q++; else step = "play"; if (step === "play" && s.watching) s.play(); }
   /** Tips shown once ever, at the first level that needs them. */
-  const due = () => (["auto", "busy"] as const).find((k) => !load(`tip-${k}`, false) && (k === "auto" ? s.round.rate === "auto" && s.round.levers.includes("rate") : s.parts.length > 8));
+  const due = () => (["auto", "busy"] as const).find((k) => !load(`tip-${k}`, false) && (k === "auto" ? s.round.rate === "auto" && s.round.levers.includes("rate") : s.parts.length > 8)) ?? (misleading() ? "forecast" : undefined);
   let tip = $state<"auto" | "busy" | "forecast" | undefined>();
-  function tipped() { const was = tip; save(`tip-${tip}`, true); tip = undefined; if (was === "forecast") s.play(); else tip = due(); }
+  function tipped() { const was = tip; save(`tip-${tip}`, true); tip = undefined; if (was === "forecast" && !fresh) s.play(); else tip = due(); }
+  /** Time has not started yet, so closing a tip must not start it. */
+  const fresh = $derived(s.now === s.playMonth);
   /** The first time food or goods run short, the forecast looks worse than what will happen, because it can't know when the event ends. */
   const misleading = () => !load("tip-forecast", false) && s.round.shocks.some((h) => h.input === "supply" && s.byId[h.id] && Math.abs(s.byId[h.id].value(s.snap)) > 0.01);
   $effect(() => { if (step === "play") untrack(() => { if (s.now === s.playMonth) tip = due(); }); });
@@ -106,7 +108,7 @@
   {#if step === "play"}
     {#if s.news}<div class="bar" role="status"><Icon name="event" size={30} /><p>{text.news[s.news]}</p><button class="btn main" onclick={read}>{#if later || misleading() || s.missed}{t("go-on")}{:else}{@render run()}{/if}</button></div>
     {:else if s.missed}<div class="bar" role="status"><p>{t("goal-missed", { goal: `${names(CONCEPT[s.missed.metric as Metric]!)} ${goalWords(s.missed, round)}` })}</p><button class="btn main" onclick={() => s.goBack()}>{t("go-back")}</button><button class="btn" onclick={() => s.play()}>{t("play-on")}</button></div>
-    {:else if tip}<div class="bar"><p>{t(`coach.${tip}`)}</p><button class="btn main" onclick={tipped}>{#if tip === "forecast"}{@render run()}{:else}{t("got-it")}{/if}</button></div>
+    {:else if tip}<div class="bar"><p>{t(`coach.${tip}`)}</p><button class="btn main" onclick={tipped}>{#if tip === "forecast" && !fresh}{@render run()}{:else}{t("got-it")}{/if}</button></div>
     {:else if coach}<div class="bar"><p>{t(`coach.${coach}`)}</p><button class="btn main" onclick={coached}>{#if coach === 3}{@render run()}{:else}{t("got-it")}{/if}</button></div>
     {/if}
   {/if}
