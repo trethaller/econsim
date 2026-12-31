@@ -9,7 +9,7 @@ import type { Goal, Metric, Round } from "./play.ts";
 const verbose = process.argv.includes("-v"), problems: string[] = [];
 const expect = (ok: boolean, problem: string) => { if (!ok) problems.push(problem); };
 const value = (r: Point[], g: Pick<Goal, "metric" | "stat" | "from" | "to">) => {
-  const v = r.filter((p) => p.year >= g.from - 1e-6 && p.year <= g.to + 1e-6).map((p) => p[g.metric]);
+  const v = r.filter((p) => p.year >= g.from - 1e-6 && p.year <= g.to + 1e-6).map((p) => p[g.metric] * (g.metric === "cashShort" ? 100 : 1)); // shown in %
   return g.stat === "end" ? v.at(-1)! : g.stat === "max" ? Math.max(...v) : Math.min(...v);
 };
 const met = (r: Point[], g: Goal) => { const v = value(r, g); return v > (g.above ?? -Infinity) && v < (g.below ?? Infinity); };
@@ -37,7 +37,8 @@ const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] 
   cushion: { win: ["refill"], miss: ["rates", ...[4.5, 4.75, 7.5].map((t) => played(round("cushion").level, null, { from: t, to: t + 1, rescue: 2 }))] },
   "queue/sound": { win: ["cash", "both"], miss: ["nothing", late(round("queue/sound").level, 2, 0.8, 0), late(round("queue/sound").level, 0.25, 0, 4)] },
   "queue/broke": { win: ["both"], miss: ["nothing", "cash", late(round("queue/broke").level, 0.25, 0, 4)] },
-  "london-1866": { win: ["history", played(round("london-1866").level, null, { from: 1866.35, to: 1867.85, emergencyCash: 0.8 })], miss: ["nothing", "rate-only", played(round("london-1866").level, null, { from: 1865, to: 1866.5, emergencyCash: 0.8 })] },
+  "london-1866": { win: ["history", played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 }), played(round("london-1866").level, null, { from: 1866.25, to: 1871, emergencyCash: 0.8 })],
+    miss: ["nothing", "rate-only", played(round("london-1866").level, null, { from: 1866.8, to: 1871, emergencyCash: 0.8 }), played(round("london-1866").level, [[1865, "auto"], [1866.35, 10], [1867.35, "auto"]], { from: 1866.35, to: 1871, emergencyCash: 0.8 })] },
   "crisis-2008": { win: [played(crisis, null, { from: 2007, to: 2008, rescue: 2 }, { from: 2008.7, to: 2020, guarantee: 0.9 })],
     miss: ["nothing", "history", played(crisis, null, { from: 2008.7, to: 2020, guarantee: 0.9 }), played(crisis, [[1998, "auto"], [2008.7, 0]]), played(crisis, [[1998, "auto"], [2007, 0]]), played(crisis, [[1998, "auto"], [2007, 0], [2009, "auto"]])] },
   depression: { win: ["help-1930"], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 }), played(dep, null, { from: 1929.75, to: 1940, guarantee: 0.9 }, { from: 1929.75, to: 1930.75, rescue: 2 }, { from: 1929.75, to: 1933.75, spending: 3 }, { from: 1929.75, to: 1931.75, emergencyCash: 0.8 }),
@@ -76,7 +77,7 @@ const facts: Record<string, boolean> = {
   "borrowed-houses: house prices rise by about half while inflation stays near 3%": Math.abs(top(compared("borrowed-houses", "leave"), "housePrice") - 1.5) < 0.1 && Math.abs(top(compared("borrowed-houses", "leave"), "inflation") - 3) < 0.4,
   "borrowed-houses: with little debt, house prices fall as much and jobs suffer far less": low(compared("borrowed-houses", "low-debt"), "housePrice", 6) < 0.75 && top(compared("borrowed-houses", "low-debt"), "unemployment") < 6.5,
   "cushion: after a cut to 0%, the cost of a loan dips and climbs back": (() => { const l = played(round("cushion").level, [[0, "auto"], [6.5, 0]]); return at(l, 7, "borrowingRate") < at(l, 6.5, "borrowingRate") - 1 && at(l, 9, "borrowingRate") > at(l, 6.5, "borrowingRate"); })(),
-  "london-1866: 10% without lending does no better than nothing, and lending at a normal rate beats 10%": top(compared("london-1866", "rate-only"), "unemployment") >= top(compared("london-1866", "nothing"), "unemployment") && top(played(round("london-1866").level, null, { from: 1866.35, to: 1867.85, emergencyCash: 0.8 }), "unemployment") < top(compared("london-1866", "history"), "unemployment"),
+  "london-1866: 10% without lending does no better than nothing, and lending at a normal rate beats 10%": top(compared("london-1866", "rate-only"), "unemployment") >= top(compared("london-1866", "nothing"), "unemployment") && top(played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 }), "unemployment") < top(compared("london-1866", "history"), "unemployment"),
   "crisis-2008: 6.7% with what was really done, and 0% at Lehman peaks almost as high as no help": near(top(compared("crisis-2008", "history"), "unemployment", 2005), 6.7) && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") > top(crisis, "unemployment") - 0.3 && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") < top(crisis, "unemployment"),
   "depression: past 12% with what was really done, about 7% with help in 1930": top(compared("depression", "history"), "unemployment") > 12 && Math.abs(top(compared("depression", "help-1930"), "unemployment") - 7) < 0.4,
   "japan: hiding loses fewer jobs at first and ends poorer": top(compared("japan/admit", "history"), "unemployment", 1991) < top(compared("japan/admit", "refill"), "unemployment", 1991) - 1 && last(compared("japan/admit", "refill"), "gdp") > last(compared("japan/admit", "history"), "gdp") + 2,

@@ -227,7 +227,7 @@
   },
   "seventies": {
     "title": "Les années 1970",
-    "situation": "États-Unis, octobre 1979. Depuis quatorze ans, les prix montent de plus en plus vite, et les gens ne croient plus à la banque centrale. Le taux est maintenant à vous.",
+    "situation": "États-Unis, octobre 1979. Depuis des années, les prix montent vite, et les gens ne croient plus à la banque centrale. Le taux est maintenant à vous.",
     "rounds": {
       "main": {
         "goal": "Ramenez l’[[inflation]] sous 4 % en 1990, en gardant le [[unemployment]] sous 8 % en chemin.",
@@ -319,7 +319,7 @@
         "hint": "Montez le taux à 5 % dès le début des pénuries en 2021, et ramenez-le à 3 % début 2023."
       }
     },
-    "why": "Les mêmes décisions donnent des résultats opposés. Monter le taux au printemps 2021 coûte trop d’emplois dans la première histoire, et c’est nécessaire dans la seconde. Attendre le printemps 2022 marche dans la première, et arrive trop tard dans la seconde. À l’époque, personne ne pouvait être sûr de la bonne histoire. L’emploi donne un indice, car des dépenses en plus en créent, et des pénuries non. Les économistes débattent encore du mélange. La plupart pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
+    "why": "Les mêmes décisions donnent des résultats opposés. Monter le taux au printemps 2021 coûte trop d’emplois dans la première histoire, et c’est nécessaire dans la seconde. Attendre le printemps 2022 marche dans la première, et arrive trop tard dans la seconde. À l’époque, personne ne pouvait être sûr de la bonne histoire. L’emploi donne un indice, car des dépenses en plus en créent, et des pénuries non. Les économistes débattent encore du mélange. Beaucoup pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
     "real": "Dans la réalité, l’inflation américaine a culminé à 9,1 % en juin 2022. La Réserve fédérale a fait passer son taux de presque 0 % en mars 2022 à plus de 5 % à l’été 2023. L’inflation était alors revenue vers 3 %, et le chômage est resté sous 4 %.",
     "leftOut": "Le jeu commence comme si l’emploi s’était déjà remis de la pandémie, alors qu’environ 6 % des travailleurs étaient encore au chômage début 2021. Séparer les causes en deux histoires nettes est une simplification de notre part : personne ne peut observer le vrai mélange. Beaucoup de pays ont connu la même flambée avec bien moins de dépenses publiques, ce qui est l’un des arguments en faveur des pénuries.",
     "shocks": {
@@ -380,7 +380,7 @@
       }
     },
     "why": "Quand tout le monde se restreint en même temps, il faut que quelqu’un dépense pour que les ventes repartent. À 0 %, la banque centrale ne peut pas pousser plus loin, donc l’État peut prendre le relais. C’est la [[stimulus]]. Dans le modèle, 3 % de dépenses publiques en plus aident davantage qu’une baisse d’impôts de même taille, car les gens en épargnent une partie. Elles ajoutent aussi moins à la [[public-debt]] que ce qu’elles coûtent, car ceux qui gardent leur emploi continuent de payer des impôts.",
-    "leftOut": "La [[public-debt]] semble presque gratuite ici, car personne, dans ce modèle, ne craint de ne pas être remboursé. Certains pays se heurtent bel et bien à ce problème. Ce que chaque euro de dépense publique rapporte à l’économie est l’une des questions les plus débattues entre économistes : les estimations vont de bien moins d’un euro à environ deux, et elles sont souvent plus hautes quand les taux sont bloqués à zéro. Les vrais projets mettent aussi du temps à démarrer. Certaines banques centrales sont allées un peu sous zéro, jusqu’à environ -0,5 %.",
+    "leftOut": "La [[public-debt]] semble presque gratuite ici, car personne, dans ce modèle, ne craint de ne pas être remboursé. Certains pays se heurtent bel et bien à ce problème. Ce que chaque euro de dépense publique rapporte à l’économie est l’une des questions les plus débattues entre économistes : les estimations vont de bien moins d’un euro à environ deux, et elles sont souvent plus hautes quand les taux sont bloqués à zéro. Les vrais projets mettent aussi du temps à démarrer. Certaines banques centrales sont allées un peu sous zéro, jusqu’à environ -0,75 %.",
     "shocks": {
       "slump": {
         "name": "Acheteurs inquiets",
@@ -605,12 +605,12 @@
           }
         ],
         "won": "Vous avez regarni le coussin au moment où il se vidait. Les banques ont pu continuer à prêter, et le taux bas de la banque centrale est arrivé jusqu’aux gens.",
-        "lost": "Surveillez le coussin des banques pour choisir le moment. Tant qu’il est plein, elles n’ont pas besoin d’argent frais et le distribuent. Quand il est presque vide, elles ont déjà cessé de prêter, et le taux bas de la banque centrale n’arrive plus jusqu’aux gens.",
+        "lost": "Surveillez le coussin des banques pour choisir le moment. C’est l’aide tardive qui sert le moins : quand le coussin est presque vide, les banques ont déjà cessé de prêter, et le taux bas de la banque centrale n’arrive plus jusqu’aux gens. Une aide très précoce vaut bien mieux que rien, mais une partie se perd, car des banques qui se sentent solides versent l’argent en trop à leurs propriétaires.",
         "hint": "Attendez la nouvelle des premiers prêts impayés, puis apportez aussitôt des fonds propres aux banques."
       }
     },
     "why": "La banque centrale fixe un taux, mais les gens paient le [[loan-cost]]. En temps normal, les deux vont ensemble. Quand les banques ont trop perdu, elles n’osent plus prêter, et les baisses de la banque centrale restent bloquées là. Apporter des fonds propres aux banques, c’est-à-dire un [[bank-rescue]], est impopulaire, car elles ont contribué au problème. Le but est de protéger les commerces et les familles qui dépendent du crédit, et on peut quand même faire payer les propriétaires des banques.",
-    "leftOut": "Dans ce modèle, l’argent public marche toujours, et personne ne demande qui doit payer. En vrai, sauver les banques peut leur apprendre que quelqu’un les sauvera toujours. C’est l’[[moral-hazard]]. Il est aussi difficile de connaître les pertes sur le moment : ici, vous lisez l’état du coussin sur un cadran.",
+    "leftOut": "Ici, rien n’empêche les banques de distribuer votre argent. Depuis la crise de 2008, des règles internationales limitent ces versements quand le coussin d’une banque devient mince, et permettent d’en exiger un plus épais pendant un boom. En vrai, mieux vaut donc renforcer le coussin tôt. Dans ce modèle, l’argent public marche toujours, et personne ne demande qui doit payer. En vrai, sauver les banques peut leur apprendre que quelqu’un les sauvera toujours. C’est l’[[moral-hazard]]. Il est aussi difficile de connaître les pertes sur le moment : ici, vous lisez l’état du coussin sur un cadran.",
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
@@ -700,7 +700,7 @@
     "situation": "Vous êtes la Banque d’Angleterre, et Londres est le centre mondial de l’argent. Personne ne garantit l’argent déposé dans les banques. Vous fixez le taux, et vous pouvez prêter des liquidités aux banques.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 7,4 % jusqu’en 1871. La Banque peut prêter pendant un an et demi, une seule fois : choisissez bien le moment.",
+        "goal": "Gardez le [[unemployment]] sous 6,6 % jusqu’en 1871. Dès août 1866, les épargnants doivent pouvoir reprendre leur argent : moins de 5 % d’argent manquant, et aucune nouvelle panique ensuite.",
         "predict": [
           {
             "question": "Une grande maison fait faillite, et tout le monde veut des billets. Vous montez le taux à 10 % pour attirer l’argent à Londres, mais vous ne prêtez rien aux banques. Cela arrête-t-il la panique ?",
@@ -713,12 +713,12 @@
           }
         ],
         "won": "Vous avez prêté aux banques saines quand personne d’autre ne le voulait. C’est le rôle du [[lender-of-last-resort]].",
-        "lost": "La panique ne s’arrête que si les banques trouvent de l’argent liquide pendant que les gens ont peur. Si vous prêtez avant que quelqu’un en ait besoin, vos prêts s’arrêtent trop tôt. Si vous montez aussi le taux à 10 %, que ce soit quelques mois seulement : gardé des années, il fait beaucoup de dégâts à lui seul.",
-        "hint": "Prêtez de l’argent d’urgence dès la faillite d’Overend Gurney, pas avant."
+        "lost": "La panique ne s’arrête que si les banques trouvent de l’argent liquide pendant que les gens ont peur, et chaque mois d’attente la laisse s’étendre. Si vous montez aussi le taux à 10 %, que ce soit environ trois mois seulement : gardé plus longtemps, il détruit à lui seul beaucoup d’emplois.",
+        "hint": "Prêtez de l’argent d’urgence dès la faillite d’Overend Gurney, ou même avant, et n’arrêtez pas."
       }
     },
-    "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé ne dure que quelques mois, et il est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
-    "real": "Dans la réalité, Overend Gurney a fermé le 10 mai 1866, et le lendemain a été surnommé le Vendredi noir. La Banque a gardé son taux à 10 % pendant environ trois mois. La panique a pris fin, puis l’économie a ralenti.",
+    "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Et annoncez-le à l’avance, pour que les gens aient moins de raisons de paniquer. Le taux élevé ne dure que quelques mois, et il est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
+    "real": "Dans la réalité, Overend Gurney a fermé le 10 mai 1866, et le lendemain a été surnommé le Vendredi noir. La Banque a gardé son taux à 10 % pendant environ trois mois. La panique a pris fin, puis une récession a suivi.",
     "leftOut": "Le Royaume-Uni vivait sous l’[[gold-standard]], et le taux de 10 % servait en partie à garder l’or à Londres. Cela manque ici. Le modèle traite aussi toutes les banques comme une seule, donc il montre la faillite comme une peur soudaine. Ses chiffres du chômage sont approximatifs, car il en existe très peu pour ces années. Dans le modèle, prêter à un taux normal marche même mieux qu’à 10 %. Les économistes débattent encore du bon niveau.",
     "shocks": {
       "overend": {
@@ -758,11 +758,11 @@
           }
         ],
         "won": "Vous avez fait mieux que l’histoire, avec l’avantage de savoir ce qui allait arriver.",
-        "lost": "Aidez les banques avant la panique, mais pas des années avant : les fonds propres n’arrivent qu’une fois, et des banques qui n’en ont pas encore besoin les distribuent. Apportez-les quand leurs pertes commencent, et garantissez les banques quand la panique arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
+        "lost": "Aidez les banques avant la panique. Les fonds propres n’arrivent qu’une fois : apportés des années à l’avance, ils aident encore, mais moins, car les banques en versent une partie à leurs propriétaires avant les pertes. Garantissez les banques quand la panique arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
         "hint": "Apportez des fonds propres aux banques en août 2007, et activez la garantie quand Lehman Brothers fait faillite."
       }
     },
-    "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et l’emploi a chuté en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter après un an ou deux ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
+    "why": "D’abord les prix des logements se sont retournés, puis les pertes ont rongé les [[bank-capital]] des banques, puis la panique est venue, et la plupart des emplois ont disparu en dernier. Le taux agit sur la première étape et n’atteint presque pas les dernières. Des fonds propres apportés tôt font plus, car des banques capables d’encaisser leurs pertes continuent de prêter et s’effraient moins. La [[deposit-guarantee|garantie]] arrête la panique, mais seule, elle laisse les banques fragiles. Baisser à 0 % tôt puis remonter après un an ou deux ne fait surtout que repousser la crise. Y rester pour de bon sauve des emplois et amène beaucoup d’inflation.",
     "real": "Dans la réalité, le chômage a culminé à 10 % en octobre 2009. Le prix des logements a baissé d’environ 30 % entre 2006 et 2009. La Réserve fédérale a baissé son taux de 5,25 % en septembre 2007 à presque 0 % en décembre 2008. L’État a apporté des fonds propres aux banques à partir d’octobre 2008, a garanti une grande partie de leurs emprunts, et a voté de grands plans de dépenses et de baisses d’impôts.",
     "leftOut": "La crise est trop légère : quand le modèle suit l’histoire, il culmine à 6,7 %, alors que le vrai pic a atteint 10 %. Vos décisions semblent aussi plus faciles qu’elles ne l’étaient. En 2007, peu de gens voyaient la gravité de la situation, et le Congrès n’aurait guère payé pour des banques qui semblaient aller bien. Ici, les sauvetages ne coûtent rien de plus, mais ils peuvent encourager de nouveaux risques : c’est l’[[moral-hazard]]. Beaucoup de gens sont encore en colère que l’on ait sauvé des banques alors que des familles perdaient leur maison.",
     "shocks": {
@@ -810,13 +810,13 @@
           }
         ],
         "won": "Vous avez gardé les banques debout et les commerces ouverts, et une mauvaise récession est restée une mauvaise récession.",
-        "lost": "Aucun outil ne suffit à lui seul ici. Les banques ont besoin d’une garantie et de fonds propres, et les commerces de dépenses publiques pendant que tout le monde rembourse ses dettes. Le moment compte aussi : les fonds propres n’arrivent qu’une fois, pendant un an. Trop tôt, les banques n’en ont pas encore besoin et les distribuent. Trop tard, elles ont déjà fait faillite.",
+        "lost": "Aucun outil ne suffit seul : il faut une garantie et des fonds propres pour les banques, et des dépenses publiques pour les commerces. Le moment compte aussi, car les fonds propres durent un an et les dépenses quatre. Si vous lancez les deux dès le premier mois, les banques distribuent une partie des fonds propres avant les pertes, et les dépenses s’arrêtent avant que les familles aient fini de rembourser. Trop tard, les banques ont déjà fait faillite.",
         "hint": "À l’automne 1930, activez la garantie, apportez des fonds propres aux banques et ajoutez 3 % de dépenses publiques."
       }
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
     "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
-    "leftOut": "Dans ce modèle, les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il empêchait les banques centrales d’agir, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "leftOut": "Dans ce modèle, les sauvetages sont gratuits et personne n’a besoin de les approuver. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il limitait ce que beaucoup de banques centrales pouvaient faire, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",

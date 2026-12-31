@@ -6,6 +6,7 @@ import type { Level, Point } from "../engine/src/index.ts";
 export type Lever = "rate" | "spending" | "taxes" | "rescue" | "guarantee" | "emergencyCash";
 /** Numeric fields of an engine Point. "price level" and the like are not included: only what the engine reports. */
 export type Metric = { [K in keyof Point]: Point[K] extends number ? K : never }[keyof Point];
+/** Limits are in the units the board shows, so cashShort is in % of savings. */
 export interface Goal { metric: Metric; stat: "max" | "min" | "end"; from: number; to: number; above?: number; below?: number }
 export interface Round {
   id: string;
@@ -146,10 +147,11 @@ export const levels: PlayLevel[] = [
       shocks: [{ id: "rumour", input: "scare", icon: "rumour" }], news: [{ id: "rumour", at: 0.1 }],
       goals: [goal("unemployment", "max", 0, 8, { below: limit })],
       compare: [{ id: "nothing", level: l }, { id: "cash", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }) }, { id: "both", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }, { from: 0.25, to: 1.25, rescue: 4 }) }] })) },
-  { id: "london-1866", act: 4, rounds: [{ id: "main", level: london, playFrom: 1865, rate: "auto", levers: ["rate", "emergencyCash"], leverLimits: { emergencyCash: { value: 0.8, years: 1.5 } }, gauges: ["unemployment", "rate", "fear", "cashShort"],
+  // The Bank must stay ready to lend to the end: with a time limit the panic returns, even in the history run.
+  { id: "london-1866", act: 4, rounds: [{ id: "main", level: london, playFrom: 1866.25, rate: "auto", levers: ["rate", "emergencyCash"], leverLimits: { emergencyCash: { value: 0.8 } }, gauges: ["unemployment", "rate", "fear", "cashShort"],
     shocks: [{ id: "overend", input: "scare", icon: "bank" }], news: [{ id: "overend", at: 1866.35 }],
-    goals: [goal("unemployment", "max", 1865, 1871, { below: 7.4 })],
-    compare: [{ id: "nothing", level: london }, { id: "history", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]], { from: 1866.35, to: 1867.85, emergencyCash: 0.8 }) }, { id: "rate-only", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]]) }] }] },
+    goals: [goal("unemployment", "max", 1866.25, 1871, { below: 6.6 }), goal("cashShort", "max", 1866.6, 1871, { below: 5 })],
+    compare: [{ id: "nothing", level: london }, { id: "history", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]], { from: 1866.35, to: 1871, emergencyCash: 0.8 }) }, { id: "rate-only", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]]) }] }] },
   // Target: the model's own peak when it does roughly what was really done. The inflation goal is provisional.
   // Build no lesson on the exact date of a rate cut: the outcome flips at a tipping point that depends on the size of the Lehman scare.
   { id: "crisis-2008", act: 4, rounds: [{ id: "main", level: crisis, playFrom: 2005, rate: "auto", levers: ["rate", "rescue", "guarantee", "spending"], leverLimits: { rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 }, spending: { value: 2, years: 2 } },

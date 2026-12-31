@@ -227,7 +227,7 @@
   },
   "seventies": {
     "title": "The 1970s",
-    "situation": "United States, October 1979. Prices have been rising faster and faster for fourteen years, and people have stopped trusting the central bank. The rate is now yours.",
+    "situation": "United States, October 1979. Prices have been rising fast for years, and people have stopped trusting the central bank. The rate is now yours.",
     "rounds": {
       "main": {
         "goal": "Bring [[inflation]] below 4% by 1990, and keep [[unemployment]] below 8% on the way.",
@@ -319,7 +319,7 @@
         "hint": "Raise the rate to 5% as soon as the shortages begin in 2021, and bring it down to 3% in early 2023."
       }
     },
-    "why": "The same moves have opposite results. Raising the rate in spring 2021 costs too many jobs in the first story, and is needed in the second. Waiting until spring 2022 works in the first story, and comes too late in the second. At the time, nobody could be sure which story was true. Jobs give a clue, because extra spending creates them and shortages don’t. Economists still argue about the mix. Most think that both mattered, with shortages and energy weighing more at first and the hot job market more later on.",
+    "why": "The same moves have opposite results. Raising the rate in spring 2021 costs too many jobs in the first story, and is needed in the second. Waiting until spring 2022 works in the first story, and comes too late in the second. At the time, nobody could be sure which story was true. Jobs give a clue, because extra spending creates them and shortages don’t. Economists still argue about the mix. Many think that both mattered, with shortages and energy weighing more at first and the hot job market more later on.",
     "real": "In reality, US inflation peaked at 9.1% in June 2022. The Federal Reserve raised its rate from near 0% in March 2022 to above 5% in the summer of 2023. Inflation was back to about 3% by then, and unemployment stayed below 4%.",
     "leftOut": "The game starts as if jobs had already recovered from the pandemic, when about 6% of workers were still unemployed in early 2021. Splitting the causes into two clean stories is our simplification: nobody can observe the true mix. Many countries had the same surge with much less government spending, which is one of the arguments for shortages.",
     "shocks": {
@@ -380,7 +380,7 @@
       }
     },
     "why": "When everyone cuts back at once, somebody has to spend for sales to recover. At 0% the central bank can’t push any further, so the government can step in. This is called [[stimulus]]. In the model, 3% of extra public spending helps more than a tax cut of the same size, because people save part of a tax cut. It also adds less to the [[public-debt]] than it costs, because people who keep their jobs keep paying taxes.",
-    "leftOut": "[[public-debt|Public debt]] looks almost free here, because nobody in this model worries about being repaid. Some countries do run into that. How much each euro or dollar of public spending adds to the economy is one of the most argued questions in economics: estimates run from well under one to about two, and they tend to be higher when rates are stuck at zero. Real projects also take time to start. Some central banks have gone slightly below zero, to about -0.5%.",
+    "leftOut": "[[public-debt|Public debt]] looks almost free here, because nobody in this model worries about being repaid. Some countries do run into that. How much each euro or dollar of public spending adds to the economy is one of the most argued questions in economics: estimates run from well under one to about two, and they tend to be higher when rates are stuck at zero. Real projects also take time to start. Some central banks have gone slightly below zero, to about -0.75%.",
     "shocks": {
       "slump": {
         "name": "Worried buyers",
@@ -605,12 +605,12 @@
           }
         ],
         "won": "You refilled the cushion while it was being used up. Banks could go on lending, so the central bank’s low rate reached people.",
-        "lost": "Watch the banks’ cushion to choose your moment. While it is still full, they have no use for new money and pay it out. Once it is nearly empty, they have already stopped lending, and the central bank’s low rate no longer reaches people.",
+        "lost": "Watch the banks’ cushion to choose your moment. Late help does the least good: once the cushion is nearly empty, banks have already stopped lending, and the central bank’s low rate no longer reaches people. Very early help is much better than none, but part of it is lost, because banks that feel safe pay spare money out to their owners.",
         "hint": "Wait for the news that the first loans are going unpaid, then put new capital into the banks at once."
       }
     },
     "why": "The central bank sets one rate, but people pay the [[loan-cost]]. In normal times the two move together. When banks have lost too much, they don’t dare to lend, and the central bank’s cuts get stuck there. Putting capital into banks, a [[bank-rescue]], is unpopular because banks helped cause the trouble. The aim is to protect the shops and families who depend on loans, and the bank owners can still be made to pay.",
-    "leftOut": "In this model the public money always works, and nobody asks who should pay. In real life, saving banks can teach them that somebody will always save them. That is called [[moral-hazard]]. How much was lost is also hard to know at the time: here you can read the cushion on a gauge.",
+    "leftOut": "Nothing here stops banks from paying your money out. Since the 2008 crisis, international rules limit payouts when a bank’s cushion gets thin, and let regulators ask for a thicker one during a boom. So in real life, building the cushion early is the better plan. In this model the public money always works, and nobody asks who should pay. In real life, saving banks can teach them that somebody will always save them. That is called [[moral-hazard]]. How much was lost is also hard to know at the time: here you can read the cushion on a gauge.",
     "shocks": {
       "optimism": {
         "name": "House fever",
@@ -700,7 +700,7 @@
     "situation": "You are the Bank of England, and London is the money centre of the world. Nobody guarantees the money people have in banks. You set the rate, and you can lend cash to banks.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 7.4% until 1871. The Bank can lend for a year and a half, once, so choose the moment.",
+        "goal": "Keep [[unemployment]] below 6.6% until 1871. By August 1866, savers must be able to get their money again: missing cash below 5%, and no new panic after that.",
         "predict": [
           {
             "question": "A big firm fails, and everyone wants cash. You raise the rate to 10% to attract money to London, but you lend nothing to the banks. Does that stop the panic?",
@@ -713,11 +713,11 @@
           }
         ],
         "won": "You lent to sound banks when nobody else would. That is what a [[lender-of-last-resort]] does.",
-        "lost": "The panic only stops when banks can get cash while people are afraid. Lend before anyone needs it, and your loans run out too soon. If you also raise the rate to 10%, do it for a few months only: held for years, it does a lot of damage by itself.",
-        "hint": "Lend emergency cash as soon as Overend Gurney fails, not before."
+        "lost": "The panic only stops when banks can get cash while people are afraid, and every month of waiting lets it spread. If you also raise the rate to 10%, do it for about three months only: held for longer, it costs many jobs by itself.",
+        "hint": "Lend emergency cash as soon as Overend Gurney fails, or even before, and don’t stop."
       }
     },
-    "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. The high rate is for a few months, and it is there so that only those who really need the cash ask for it.",
+    "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. Announce it in advance, so that people have less reason to panic. The high rate is for a few months, and it is there so that only those who really need the cash ask for it.",
     "real": "In reality, Overend Gurney closed on 10 May 1866, and the next day was called Black Friday. The Bank kept its rate at 10% for about three months. The panic ended, and a slump followed.",
     "leftOut": "Britain was on the [[gold-standard]], and part of the reason for the 10% rate was to keep gold in London. That is missing here. The model also treats all the banks as one, so it shows the failure as a sudden scare. Its job losses are rough, because very few figures exist for those years. In the model, lending at a normal rate works even better than at 10%. Economists still argue about how high the rate should be.",
     "shocks": {
@@ -758,11 +758,11 @@
           }
         ],
         "won": "You did better than history, with the advantage of knowing what was coming.",
-        "lost": "Help the banks before the panic, but not years before: new capital comes only once, and banks that don’t need it yet pay it out. Give it when their losses begin, and stand behind them when the panic comes. If inflation went too high, the rate was too low for too long.",
+        "lost": "Help the banks before the panic. New capital comes only once: given years ahead it still helps, but less, because banks pay part of it out to their owners before the losses come. Stand behind the banks when the panic comes. If inflation went too high, the rate was too low for too long.",
         "hint": "Put new capital into the banks in August 2007, and turn on the guarantee when Lehman Brothers fails."
       }
     },
-    "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up after a year or two mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
+    "why": "First house prices turned, then losses ate the banks’ [[bank-capital]], then the panic came, and most of the jobs went last. The rate works on the first step and hardly reaches the last ones. Early capital does more, because banks that can take their losses keep lending and are harder to frighten. The [[deposit-guarantee|guarantee]] stops the panic, and alone it leaves the banks weak. Cutting to 0% early and going back up after a year or two mostly postpones the slump. Staying there for good saves jobs and brings a lot of inflation.",
     "real": "In reality, unemployment peaked at 10% in October 2009. House prices fell by about 30% from 2006 to 2009. The Federal Reserve cut its rate from 5.25% in September 2007 to almost 0% in December 2008. The government put capital into banks from October 2008, stood behind much of their borrowing, and passed large spending and tax packages.",
     "leftOut": "The slump is too mild: when the model follows history it peaks at 6.7%, and the real one reached 10%. Your actions also look easier than they were. In 2007 few people saw how bad it would be, and Congress would hardly have paid for banks that still looked fine. Rescues cost nothing extra here, but they can encourage new risks, which is called [[moral-hazard]]. Many people are still angry that banks were saved while families lost their homes.",
     "shocks": {
@@ -810,13 +810,13 @@
           }
         ],
         "won": "You kept the banks standing and shops selling, and a bad recession stayed a bad recession.",
-        "lost": "No single tool is enough here. The banks need a guarantee and new capital, and shops need public spending while everyone pays back debt. Timing counts too: new capital comes only once, for a year. Too early, the banks don’t need it yet and pay it out. Too late, they have already failed.",
+        "lost": "No single tool is enough: banks need a guarantee and new capital, and shops need public spending. Timing counts too, because new capital lasts one year and public spending four. Start both in the first month, and banks pay out part of the capital before the losses come, while the spending stops before families have repaid their debts. Start too late, and the banks have already failed.",
         "hint": "In autumn 1930, turn on the guarantee, put new capital into the banks and add 3% of public spending."
       }
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
     "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
-    "leftOut": "In this model rescues are free, and nobody has to agree to them. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It kept central banks from acting, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "leftOut": "In this model rescues are free, and nobody has to agree to them. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It limited what many central banks could do, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
     "shocks": {
       "optimism": {
         "name": "Twenties boom",
