@@ -163,5 +163,12 @@
   "outside-short": "outside",
   "key.gone": "1% of all income missing",
   "coach.auto": "“Auto” means that the central bank sets the rate by itself. Press minus or plus whenever you want to take over.",
-  "coach.busy": "There is a lot on this board. Tap a card to light up only its links. Tap an empty spot to light up everything."
+  "coach.busy": "There is a lot on this board. Tap a card to light up only its links. Tap an empty spot to light up everything.",
+  "unit.on-prices": "on prices",
+  "unit.on-spending": "on spending",
+  "if-lasting": "dotted: if “{name}” stays as it is now",
+  "coach.forecast": "The dotted line shows what happens if everything stays as it is now. It can’t know when an event will end, so a goal that looks lost may still be reached.",
+  "loop-about.price-spiral": "People who expect higher prices ask for higher wages and charge more. So prices really do rise, and people expect even more. The sign lights up while people expect inflation far from normal and don’t trust that it will come back. It can stay lit while inflation is already falling.",
+  "loop-about.credit-squeeze": "When home prices fall, banks lose money on loans. They then charge more for new loans, so fewer people can buy and home prices fall further. The sign lights up while banks charge more than usual.",
+  "loop-about.panic": "When a bank looks weak, savers take their money out. That makes the bank weaker, so more savers leave. The sign lights up while savers are afraid."
 }

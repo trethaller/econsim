@@ -69,7 +69,7 @@
   .u { color: var(--up); } .d { color: var(--down); }
   .notes { margin: 8px 0 2px; padding: 9px 11px; background: var(--bg); border-radius: var(--radius); font-size: 14.5px; line-height: 1.35; color: var(--dim); } .notes p + p { margin-top: 5px; } .notes .btn { width: 100%; margin-top: 7px; font-size: 15px; }
   h3 { font-size: 16px; margin: 11px 0 6px; padding-top: 9px; border-top: 1.5px solid var(--line); }
-  .row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; } .row small { color: var(--dim); font: 600 13px/1 var(--title); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-bottom: 5px; } .row small { color: var(--dim); font: 600 13px/1 var(--title); }
   .arr { display: flex; gap: 3px; margin-left: auto; flex: none; color: var(--dim); font: 600 13px/1 var(--title); } .arr.u { color: var(--up); } .arr.d { color: var(--down); } .arr svg { width: 12px; } .none { font-size: 17px; color: var(--dim); }
   .why { font-size: 15px; line-height: 1.32; color: var(--dim); margin: -1px 0 9px; } .why b { color: var(--ink); }
 </style>

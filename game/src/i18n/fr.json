@@ -163,5 +163,12 @@
   "outside-short": "extérieur",
   "key.gone": "1 % des revenus en moins",
   "coach.auto": "« Auto » veut dire que la banque centrale règle le taux toute seule. Appuyez sur moins ou plus quand vous voulez prendre la main.",
-  "coach.busy": "Il y a beaucoup de choses sur ce tableau. Touchez une carte pour n’éclairer que ses liens. Touchez un endroit vide pour tout éclairer."
+  "coach.busy": "Il y a beaucoup de choses sur ce tableau. Touchez une carte pour n’éclairer que ses liens. Touchez un endroit vide pour tout éclairer.",
+  "unit.on-prices": "sur les prix",
+  "unit.on-spending": "sur les dépenses",
+  "if-lasting": "pointillés : si « {name} » ne change pas",
+  "coach.forecast": "Les pointillés montrent ce qui se passe si tout reste comme maintenant. Ils ne savent pas quand un événement va finir. Un objectif qui semble perdu peut donc encore être atteint.",
+  "loop-about.price-spiral": "Quand on s’attend à des prix plus hauts, on demande de meilleurs salaires et on vend plus cher. Les prix montent donc vraiment, et on s’attend à encore plus. Le signe s’allume quand on s’attend à une inflation loin de la normale, sans croire qu’elle va y revenir. Il peut rester allumé alors que l’inflation baisse déjà.",
+  "loop-about.credit-squeeze": "Quand le prix des logements baisse, les banques perdent de l’argent sur leurs prêts. Elles font alors payer plus cher les nouveaux prêts. Moins de gens peuvent acheter, et les prix baissent encore. Le signe s’allume quand les banques font payer plus cher que d’habitude.",
+  "loop-about.panic": "Quand une banque semble fragile, les épargnants retirent leur argent. La banque devient encore plus fragile, et d’autres épargnants partent. Le signe s’allume quand les épargnants ont peur."
 }

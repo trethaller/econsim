@@ -23,16 +23,20 @@
   const goals = $derived(s.round.goals.filter((g) => g.metric === p.metric));
 
   const future = $derived(s.shown === "you" && !s.done && !blocked ? s.future : []);
-  function lane(q: Part, top: number, h: number, extra: number[], cut: number) {
+  /** An event going on right now. The forecast can only assume that it lasts, so the chart says so. */
+  const lasting = $derived(future.length ? s.round.shocks.find((h) => s.byId[h.id] && Math.abs(s.byId[h.id].value(s.snaps[s.now])) > 0.01)?.id : undefined);
+  function lane(q: Part, top: number, h: number, extra: number[], cut: number, share = 0.16) {
     const all = [...main.slice(0, cut + 1), ...future].map(q.value).concat(extra).map((v) => v - q.normal);
-    let hi = Math.max(0, ...all), lo = Math.min(0, ...all); const least = q.swing * 0.16; if (hi - lo < least) { hi += (least - hi + lo) / 2; lo = hi - least; }
+    let hi = Math.max(0, ...all), lo = Math.min(0, ...all); const least = q.swing * share; if (hi - lo < least) { hi += (least - hi + lo) / 2; lo = hi - least; }
     const k = (h - 4) / (hi - lo), mid = top + 2 + hi * k, y = (v: number) => mid - (v - q.normal) * k;
     const line = (a: Snap[], from: number) => a.map((x, i) => `${i ? "L" : "M"}${X(from + i).toFixed(1)} ${y(q.value(x)).toFixed(1)}`).join("");
     const area = (a: Snap[], from: number) => (a.length < 2 ? "" : `M${X(from).toFixed(1)} ${mid}` + line(a, from).replace("M", "L") + `L${X(from + a.length - 1).toFixed(1)} ${mid}Z`);
     return { mid, y, line, area };
   }
   const cut = $derived(s.done ? s.total : s.now);
-  const big = $derived(lane(p, TOP, bigH, [...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined), ...others.flatMap((o) => o.snaps.map(p.value)), ...(s.previous ?? []).map(p.value)], cut));
+  const big = $derived(lane(p, TOP, bigH, [...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined), ...others.flatMap((o) => o.snaps.map(p.value)), ...(s.previous ?? []).map(p.value)], cut, 0.35));
+  /** The highest line of text that no goal or normal line runs through. */
+  const noteY = $derived([10, 26, 42, 58].map((d) => TOP + d).find((y) => [big.mid, ...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined).map(big.y)].every((v) => Math.abs(v - y + 5) > 11)) ?? TOP + 10);
   const y0 = $derived(s.round.level.startYear), real = $derived(y0 > 100);
   const years = $derived.by(() => { const n = s.round.level.years, every = [1, 2, 5, 10].find((e) => (w / n) * e > (real ? 50 : 68)) ?? 10; return Array.from({ length: Math.floor(n / every) + 1 }, (_, i) => i * every); });
   const flags = $derived.by(() => {
@@ -105,6 +109,7 @@
         {/each}
         {#if s.playMonth}<rect width={X(s.playMonth)} height={H - AXIS} fill="var(--panel)" opacity=".45" /><path d="M{X(s.playMonth)} 4V{H - AXIS}" stroke="var(--dim)" stroke-dasharray="3 3" />{/if}
         {#each flags as f}<path d="M{X(f.m)} 19V{H - AXIS}" stroke="var(--dim)" stroke-width="1.4" opacity=".7" /><path transform="translate({X(f.m) - 8} 2) scale(.031)" d={ICONS.event} fill="var(--dim)" />{/each}
+        {#if lasting && !covered && w - X(s.now + future.length) > 290}<text x={w - 6} y={noteY} text-anchor="end" class="note">{t("if-lasting", { name: names(lasting) })}</text>{/if}
         {#each labelled as a}<path d="M{a.x} 16V{H - AXIS}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="1 3" />{#if a.show}<path transform="translate({a.x + a.shift} {TOP - 15}) scale(.027)" d={ICONS[a.id]} fill="var(--ink)" /><text x={a.x + a.shift + 16} y={TOP - 4} class="act">{said(a)}</text>{/if}{/each}
         {#each years as y}<path d="M{X(y * 12)} {H - AXIS}V{H - 3}" stroke="var(--line)" stroke-width="1.5" />{#if y < s.round.level.years}<text x={X(y * 12) + 5} y={H - 5} fill="var(--dim)">{real ? y0 + y : t("year", { n: y + 1 })}</text>{/if}{/each}
         <path d="M{X(s.view)} 6V{H - AXIS}" stroke="var(--ink)" stroke-width="3" /><g transform="translate({X(s.view)} 11)"><rect x="-22" y="-11" width="44" height="24" rx="12" fill="var(--key)" stroke="var(--panel)" stroke-width="2" /><path d="M-9 -5l-7 6 7 6zM9 -5l7 6-7 6zM-3 -5v12M3 -5v12" fill="var(--key-ink)" stroke="var(--key-ink)" stroke-width="1.6" /></g>
@@ -124,7 +129,7 @@
   .nudge { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { box-shadow: 0 0 0 8px #ece6d833; } }
   .side { position: relative; flex: none; } .me { display: flex; gap: 8px; padding-top: 14px; line-height: 1.15; } .me svg { width: 25px; height: 25px; flex: none; } .me b { display: block; font: 700 18px/1.15 var(--title); } .me span { font: 500 16px/1.25 var(--title); color: var(--dim); font-variant-numeric: tabular-nums; }
   .head { position: absolute; font: 600 14px/1 var(--title); color: var(--dim); } .cause { position: absolute; left: 0; max-width: 170px; } .cause :global(button) { min-height: 30px; font-size: 15px; white-space: nowrap; overflow: hidden; }
-  .chart { position: relative; flex: 1; cursor: ew-resize; touch-action: none; } .chart > svg { display: block; overflow: visible; } text { font: 500 14px var(--title); } .act { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .chart { position: relative; flex: 1; cursor: ew-resize; touch-action: none; } .chart > svg { display: block; overflow: visible; } text { font: 500 14px var(--title); } .note { fill: var(--dim); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; } .act { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
   .legend { position: absolute; left: 6px; bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: 600 14px/1.1 var(--title); } .legend button, .legend span { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 2px 10px; border: 1.5px solid var(--line); border-radius: 7px; background: var(--panel); } .legend span { border-color: transparent; pointer-events: none; } .legend [aria-pressed="true"] { background: var(--ink); color: var(--key-ink); }
   .last { position: absolute; right: 0; bottom: 26px; width: 92px; display: flex; flex-direction: column; gap: 5px; font: 600 14px/1.1 var(--title); color: var(--dim); pointer-events: none; }
   .prev { width: 22px; height: 3px; background: var(--dim); }

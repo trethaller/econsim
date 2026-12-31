@@ -41,15 +41,19 @@
   function onward() { closeTip(); if (step === "brief") { step = questions.length ? "guess" : "play"; } else if (q < questions.length - 1) q++; else step = "play"; if (step === "play" && s.watching) s.play(); }
   /** Tips shown once ever, at the first level that needs them. */
   const due = () => (["auto", "busy"] as const).find((k) => !load(`tip-${k}`, false) && (k === "auto" ? s.round.rate === "auto" && s.round.levers.includes("rate") : s.parts.length > 8));
-  let tip = $state<"auto" | "busy" | undefined>();
-  function tipped() { save(`tip-${tip}`, true); tip = due(); }
+  let tip = $state<"auto" | "busy" | "forecast" | undefined>();
+  function tipped() { const was = tip; save(`tip-${tip}`, true); tip = undefined; if (was === "forecast") s.play(); else tip = due(); }
+  /** The first time food or goods run short, the forecast looks worse than what will happen, because it can't know when the event ends. */
+  const misleading = () => !load("tip-forecast", false) && s.round.shocks.some((h) => h.input === "supply" && s.byId[h.id] && s.byId[h.id].value(s.snap) > 0.01);
   $effect(() => { if (step === "play") untrack(() => { if (s.now === s.playMonth) tip = due(); }); });
   function coached() { if (coach === 1) { coach = 2; return; } if (coach === 3) { save("coached", true); s.play(); } coach = 0; }
-  function read() { if (s.missed) s.news = null; else if (later) { later = false; s.news = null; coach = 3; } else s.play(); }
+  function read() { if (s.missed) s.news = null; else if (later) { later = false; s.news = null; coach = 3; } else if (misleading()) { s.news = null; tip = "forecast"; } else s.play(); }
   function press() { coach = 0; if (tip) { save(`tip-${tip}`, true); tip = undefined; } s.toggle(); }
 
   const key = (e: KeyboardEvent) => { if (e.key === " " && step === "play" && !(e.target as Element).closest("button, input, [role=switch]")) { e.preventDefault(); press(); } };
 </script>
+
+{#snippet run()}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor" /></svg>{t("go-on")}{/snippet}
 
 <svelte:window bind:innerWidth={width} onkeydown={key} />
 
@@ -99,10 +103,10 @@
   </div>
   <Dock covered={step === "play" && !!(s.news || s.missed || coach || tip)} blocked={step !== "play"} session={s} {text} {names} {column} nudge={step === "play" && !s.playing && !s.done && !s.news && (coach === 2 || (!coach && s.now === s.playMonth))} onplay={press} onresults={() => (step = "results")} onrestart={restart} />
   {#if step === "play"}
-    {#if s.news}<div class="bar" role="status"><Icon name="event" size={30} /><p>{text.news[s.news]}</p><button class="btn main" onclick={read}>{t("go-on")}</button></div>
+    {#if s.news}<div class="bar" role="status"><Icon name="event" size={30} /><p>{text.news[s.news]}</p><button class="btn main" onclick={read}>{#if later || misleading() || s.missed}{t("go-on")}{:else}{@render run()}{/if}</button></div>
     {:else if s.missed}<div class="bar" role="status"><p>{t("goal-missed", { goal: `${names(CONCEPT[s.missed.metric as Metric]!)} ${goalWords(s.missed, round)}` })}</p><button class="btn main" onclick={() => s.goBack()}>{t("go-back")}</button><button class="btn" onclick={() => s.play()}>{t("play-on")}</button></div>
-    {:else if tip}<div class="bar"><p>{t(`coach.${tip}`)}</p><button class="btn main" onclick={tipped}>{t("got-it")}</button></div>
-    {:else if coach}<div class="bar"><p>{t(`coach.${coach}`)}</p><button class="btn main" onclick={coached}>{t("got-it")}</button></div>
+    {:else if tip}<div class="bar"><p>{t(`coach.${tip}`)}</p><button class="btn main" onclick={tipped}>{#if tip === "forecast"}{@render run()}{:else}{t("got-it")}{/if}</button></div>
+    {:else if coach}<div class="bar"><p>{t(`coach.${coach}`)}</p><button class="btn main" onclick={coached}>{#if coach === 3}{@render run()}{:else}{t("got-it")}{/if}</button></div>
     {/if}
   {/if}
 </div>
@@ -117,6 +121,7 @@
   .mid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(236px, 18.5vw, 280px); min-height: 0; } .stage { position: relative; min-height: 0; } .mid > :global(aside) { min-height: 0; }
   /* Messages lie over the bottom of the timeline, next to the play button, so they never hide the board. */
   .bar { position: absolute; z-index: 5; left: calc(var(--column) + 12px); right: 12px; bottom: 8px; display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 12px 16px 12px 20px; background: var(--ink); color: var(--key-ink); border-radius: 12px; font-size: 19px; line-height: 1.3; box-shadow: 0 -6px 24px #0009; } .bar p { flex: 1; }  .bar .btn { flex: none; background: var(--panel); color: var(--ink); border-bottom-color: var(--line); } .bar .btn + .btn { margin-left: -6px; background: transparent; color: var(--key-ink); border-color: var(--key-dim); }
+  .go { width: 17px; margin: 0 8px -2px 0; }
   .quiet { left: calc(var(--column) + (100% - var(--column)) / 2); right: auto; bottom: 12px; min-height: 0; width: max-content; max-width: calc(100% - var(--column) - 40px); transform: translateX(-50%); background: var(--panel); color: var(--ink); font-size: 16px; padding: 9px 16px; pointer-events: none; animation: gone 0.4s 8s forwards; } @keyframes gone { to { opacity: 0; visibility: hidden; } }
   .over { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 14px; background: color-mix(in srgb, var(--panel) 66%, transparent); overflow: auto; }
   .card { width: min(620px, 100%); max-height: 100%; overflow: auto; padding: 22px 28px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; font-size: 18px; line-height: 1.45; } .wide { width: min(980px, 100%); }

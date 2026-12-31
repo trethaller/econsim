@@ -5,6 +5,7 @@
   import Card from "./Card.svelte";
   import Control from "./Control.svelte";
   import Key from "./Key.svelte";
+  import { openTip } from "../lib/ui.svelte.ts";
   import { boxes, labels, wires as route } from "./geometry.ts";
   import { flows, inks, links } from "./paint.ts";
   import type { Ink } from "./paint.ts";
@@ -42,7 +43,7 @@
 <div class="board" bind:this={el} bind:clientWidth={W} bind:clientHeight={H} onclick={() => (lit = true)} role="presentation">
   <canvas bind:this={still}></canvas><canvas bind:this={moving}></canvas>
   {#if first}<h2 style="left:{first.x}px;top:{first.y - 26 * map.zoom}px">{t("you-control")}</h2>{/if}
-  {#each loops as l (l.id)}<div class="loop" class:hot={heat[l.id] > 0.25} style="left:{spots[l.id][0]}px;top:{spots[l.id][1]}px"><i style="animation-duration:{heat[l.id] > 0.6 ? 1.6 : heat[l.id] > 0.25 ? 3 : 6}s"></i>{l.text}</div>{/each}
+  {#each loops as l (l.id)}<button class="loop" data-tip aria-label={t("explain", { name: l.text })} onclick={(e) => { e.stopPropagation(); openTip(e.currentTarget, "", t(`loop-about.${l.id}`)); }} class:hot={heat[l.id] > 0.25} style="left:{spots[l.id][0]}px;top:{spots[l.id][1]}px"><i style="animation-duration:{heat[l.id] > 0.6 ? 1.6 : heat[l.id] > 0.25 ? 3 : 6}s"></i>{l.text}</button>{/each}
   {#each wires.filter((w) => w.link.change) as w (w.link.from + w.link.to)}
     {@const [x, y] = spots[w.link.from + ">" + w.link.to]}
     <div class="tag" class:faint={focus && focus !== w.link.from && focus !== w.link.to} style="left:{x}px;top:{y}px"><svg viewBox="0 0 18 12"><path d="M2 11A7 7 0 0 1 16 11M9 11L13 5" fill="none" stroke="currentColor" stroke-width="2" /></svg>{t(`change.${w.link.change}`)}</div>
@@ -59,6 +60,7 @@
   h2 { position: absolute; font-size: 17px; }
   .tag, .loop { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; font: 600 14px/1 var(--title); white-space: nowrap; pointer-events: none; }
   .tag { padding: 5px 8px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 6px; } .tag svg { width: 16px; } .faint { color: var(--tick); }
+  .loop { pointer-events: auto; } .loop::after { content: ""; position: absolute; inset: -8px; } .loop:hover { color: var(--ink); } .loop.hot:hover { color: var(--key-ink); }
   .loop { padding: 7px 12px 7px 9px; border-radius: 99px; background: var(--panel); color: var(--dim); font-weight: 700; z-index: 1; } .loop.hot { background: var(--ink); color: var(--key-ink); }
   .loop i { width: 14px; height: 14px; border: 2.5px solid; border-right-color: transparent; border-radius: 50%; animation: turn linear infinite; }
   @keyframes turn { to { transform: rotate(1turn); } }
