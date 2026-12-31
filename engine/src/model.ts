@@ -29,7 +29,7 @@ export const SHARED = {
   // Banks (part: banks)
   lossRate: 0.12, // share of debt not covered by homes that goes bad each year
   cushionShare: 0.07, // a healthy bank cushion is 7% of normal debt
-  rebuildSpeed: 0.5, // banks rebuild a lost cushion over about 2 years
+  rebuildSpeed: 0.5, // banks rebuild a lost cushion over about 2 years. Money above a healthy cushion stays there
   strainCost: 8.0, // extra borrowing cost, in points, when the cushion is gone
   creditReliance: 1.2, // how much bank trouble hurts spending, per 100% of GDP of normal debt
   foresight: 0.06, // years of honest accounting lenders look ahead: they count this much of uncovered debt, times honesty, as already lost
@@ -154,7 +154,8 @@ export function readings(s: State, x: Inputs, c: Config) {
   const borrowing = parts.debt ? k.borrowSpeed * (e.normalDebt * s.housePrice - s.debt) : 0;
   const uncovered = parts.debt ? Math.max(0, s.debt - e.normalDebt * s.housePrice) : 0;
   const healthy = healthyCushion(c);
-  const weakness = parts.banks ? clamp(1 - (s.cushion - k.foresight * e.honesty * uncovered) / healthy, 0, 1) : 0;
+  const cushionLeft = parts.banks ? Math.max(0, s.cushion - k.foresight * e.honesty * uncovered) / healthy : 1; // 1 = healthy, more = extra money
+  const weakness = Math.max(0, 1 - cushionLeft);
   const backstop = Math.max(e.backstop, x.guarantee);
   // Withdrawals beyond the cash at hand leave banks unable to pay, even banks that have lost nothing.
   // cashShort is the share of all deposits that people want back and can't get.
@@ -186,7 +187,7 @@ export function readings(s: State, x: Inputs, c: Config) {
   // A 10-year yield is the average short rate savers expect: today's, drifting back to normal.
   const normalRate = e.neutralRate + s.trust * e.inflationTarget + (1 - s.trust) * s.expectedInflation;
   const bondYield = normalRate + (s.rate - normalRate) * (k.bondHorizon / 10) * (1 - Math.exp(-10 / k.bondHorizon));
-  return { deficit, gdp, gdpGrowth, capacityGrowth, bondYield, outputTarget, cashShort, danger, inflation, inflationFrom, realRate, borrowing, uncovered, weakness, backstop, strainCost, panicCost, borrowingRate: s.rate + strainCost + panicCost, spendingTarget, spendingFrom };
+  return { deficit, gdp, gdpGrowth, capacityGrowth, bondYield, outputTarget, cashShort, danger, inflation, inflationFrom, realRate, borrowing, uncovered, cushionLeft, weakness, backstop, strainCost, panicCost, borrowingRate: s.rate + strainCost + panicCost, spendingTarget, spendingFrom };
 }
 export type Readings = ReturnType<typeof readings>;
 
@@ -225,7 +226,7 @@ export function step(state: State, x: Inputs, policy: Policy, c: Config, dt: num
       const admitted = e.honesty * s.hiddenLosses;
       const fireSale = k.fireSale * r.cashShort * s.debt;
       n.hiddenLosses += dt * (defaults - admitted);
-      n.cushion = Math.max(0, s.cushion + dt * (k.rebuildSpeed * (healthyCushion(c) - s.cushion) - admitted - fireSale + x.rescue));
+      n.cushion = Math.max(0, s.cushion + dt * (k.rebuildSpeed * Math.max(0, healthyCushion(c) - s.cushion) - admitted - fireSale + x.rescue));
     }
     if (parts.panic) {
       const catching = k.panicSpread * r.danger * (k.panicSeed + s.fear) + x.scare;

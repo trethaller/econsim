@@ -25,7 +25,7 @@ Needs Node 22.18 or newer. Nothing to install.
 | Part | Rule | Needs |
 | --- | --- | --- |
 | `trust` | Trust in the target fades while it is missed and returns when it is met, over about four years. Off: trust stays where the level starts it. | |
-| `debt` | House prices follow borrowing costs, and buyers chase recent rises. Households move toward the debt their homes support, and spend half of what they borrow. | |
+| `debt` | House prices follow borrowing costs, and buyers chase recent rises. Households move toward the debt their homes support, and spend half of what they borrow. When inflation is below target, debts get heavier compared with incomes. | |
 | `banks` | Debt no longer covered by homes goes bad and eats the banks' cushion. The thinner the cushion, the dearer all borrowing. Losses people can see coming already count. Bad loans that banks keep hidden tie up money healthy firms could use, so the economy grows more slowly. | `debt` |
 | `panic` | People pull their money out when banks look doomed, and each one who leaves scares others. | `banks` |
 
@@ -35,7 +35,7 @@ A bank can look doomed for two separate reasons:
 - **It has lost money.** Its cushion is thin. Only refilling it (`rescue`) fixes this.
 - **It is out of cash.** More people want their money than it can pay out today, even if every loan is good. Lending it cash (`emergencyCash`) fixes this, and still helps when it comes late.
 
-So a big enough scare can break a healthy bank, and a rumour can break a weak one. Lending to a bank that has lost its money only buys time. Emergency cash is a loan that must be repaid, so levels should end it: the engine doesn't force that, and cash that never ends would cure any run.
+So a big enough scare can break a healthy bank, and a rumour can break a weak one. Lending to a bank that has lost its money only buys time. Emergency cash is a loan, and the engine never forces its repayment. Cash that never ends stops any run in the end, but broke banks stay weak meanwhile, and jobs suffer for years.
 A `guarantee` works on people instead of banks: they stop caring whether the bank is sound.
 No threshold is written in the code. With no guarantee, tipping points come out at about a fifth of the cushion gone, or about 30% of people already leaving a healthy bank that keeps 10% in cash.
 A bank with no cash stops lending and sells assets cheaply, which eats its cushion. It also keeps repaid loans as cash, so an untreated panic burns itself out, but only after a decade or so. By then a bank that was only short of cash has often lost its money too, so late help needs both.
@@ -54,6 +54,12 @@ A bank with no cash stops lending and sells assets cheaply, which eats its cushi
     trust'          = (1 / (1 + miss^2) - trust) / 4
     house price'    = (what buyers will pay - house price) / 2
     borrowing       = (normal debt * house price - debt) / 2
+    uncovered       = debt above normal debt * house price
+    debt'           = borrowing - bad loans - debt * (inflation - target)
+    bad loans       = 0.12 * uncovered (part: banks)
+    hidden losses'  = bad loans - honesty * hidden losses
+    cushion'        = 0.5 * (healthy cushion - cushion), only while it is too thin
+                      - honesty * hidden losses - 0.02 * cash shortage * debt + rescue
     weakness        = 1 - (cushion - losses in sight) / healthy cushion, kept between 0 and 1
     cash shortage   = share of all deposits people want back and can't get = fear - cash share - hoard - emergency cash
     hoard'          = 0.1 * cash shortage - 0.5 * (1 - fear) * hoard
@@ -85,6 +91,10 @@ A level is plain data (`Level` in `src/level.ts`), so it can be a `.json` file.
 - **Policy:** a number holds the rate there, and several entries make a schedule. A rule such as `{ "onInflation": 0.8 }` lets the central bank steer itself. Below 1, it is too timid to stop inflation when trust is gone.
 - **Playing:** `new Simulation(level)`, set `playerRate` and `playerLevers`, call `advance(years)`, read `point()`. `spendingFrom` and `inflationFrom` say why those numbers are where they are.
 - Misspelled names are refused with an error.
+
+**Falling prices and debt.** Loans don't shrink when prices and wages do. That is the `debt * (inflation - target)` term: inflation 2 points below target adds 2% to the weight of debts each year. Households then spend less to pay them back, and more loans go bad. Economists call this debt deflation. Here it mostly slows recoveries: without it, unemployment in the Borrowed houses level ends at 7.1% instead of 8.8%, and the 1929 peak barely moves, because prices hardly fall there. Economists disagree on its size, since lenders gain what borrowers lose. It counts from the target and not from zero, because loans are made expecting the target.
+
+**Banks keep extra money.** A cushion refilled above its healthy level stays there. Real banks pay some of it out, as in 2007. An earlier version paid out about 40% of it a year, which made early help look like a mistake, against what most economists advise.
 
 **Slumps and the budget.** In a slump tax income falls by itself, which cushions the slump and widens the `deficit`. That cushioning is already inside the engine's normal strength of slumps and recoveries, so there is no separate rule for it. `taxes` is only for changes a government chooses. That people cut spending by half of a tax change is a middle value for an average household over the short run. Real estimates of what tax changes do to GDP differ widely.
 

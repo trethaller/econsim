@@ -104,13 +104,14 @@ export const levels: PlayLevel[] = [
     news: [{ id: "oil-1", at: 1973.75 }, { id: "oil-2", at: 1979 }, { id: "oil-calm", at: 1980.5 }],
     goals: [goal("inflation", "end", 1990, 1990, { below: 4 }), goal("unemployment", "max", 1979.75, 1990, { below: 8 })],
     compare: [{ id: "timid", level: timid1970s }, { id: "history", level: cases.inflation1979 }] }] },
-  // The limits are set so that the same moves have opposite results: an early rise wins only in the second story, a late one only in the first.
+  // The same moves have opposite results: 5% for one year wins only in the first story, for two years only in the second.
+  // Both runs start on the same day, so only the length differs. The start date matters less in this model, so the text must not say that acting late fails.
   { id: "surge", act: 2, rounds: (["shortages", "shoppers"] as const).map((id): Round => {
     const l = id === "shortages" ? surge(1.5, 5) : surge(7, 4);
     return { id, level: l, playFrom: 2021, rate: "hold", startRate: 0, levers: ["rate"], gauges: ["unemployment", "inflation", "expectedInflation"],
       shocks: [{ id: "reopening", input: "demand", icon: "spending" }, { id: "shortages", input: "supply", icon: "shipping" }], news: [{ id: "reopening", at: 2021 }, { id: "shortages", at: 2021.4 }, { id: "war", at: 2022.2 }, { id: "easing", at: 2022.7 }],
-      goals: [goal("inflation", "max", 2024, 2027, { below: 2.4 }), goal("unemployment", "max", 2021, 2027, { below: 4.7 })],
-      compare: [{ id: "early", level: played(l, [[2020, 0], [2021.2, 5], [2023, 3]]) }, { id: "late", level: played(l, [[2020, 0], [2022.2, 5], [2023.5, 3]]) }] };
+      goals: [goal("inflation", "max", 2024, 2027, { below: 2.5 }), goal("unemployment", "max", 2021, 2027, { below: 4.8 })],
+      compare: [{ id: "short", level: played(l, [[2020, 0], [2021.2, 5], [2022.2, 3]]) }, { id: "long", level: played(l, [[2020, 0], [2021.2, 5], [2023.2, 3]]) }] };
   }) },
 
   { id: "floor", act: 3, rounds: [{ id: "main", level: floor, playFrom: 0, rate: "hold", startRate: 3, levers: ["rate", "spending", "taxes"], leverLimits: { spending: { value: 3 }, taxes: { value: 3, min: -3 } },
@@ -131,23 +132,23 @@ export const levels: PlayLevel[] = [
       goals: [goal("unemployment", "max", 0, 8, { below: 6.5 })],
       compare: [{ id: "leave", level: played(weakSpending, [[0, 2]]) }, { id: "help", level: played(weakSpending, [[0, 2], [1, 0]], { from: 1, to: 99, spending: 5 }) }] }] },
 
-  // Spending comes once, for five years, so it has to be saved for the slump. Without the limit, spending 3% from the first day to the last won by itself.
-  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 1, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3, years: 5 } }, gauges: ["unemployment", "inflation", "housePrice", "debt"],
+  // Spending from the first day to the last wins too, with a lower peak and more public debt. The results show both plans side by side.
+  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 1, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3 } }, gauges: ["unemployment", "inflation", "housePrice", "debt"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "boom", at: 1 }, { id: "end", at: 5 }],
     goals: [goal("unemployment", "max", 0, 12, { below: 8 }), goal("inflation", "max", 0, 12, { below: 4 })],
-    compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }] }] },
-  // One refill for one year: too early it is paid out, too late the banks have stopped lending. The player has no rate here, because a deep cut
+    compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }, { id: "always", level: played(houses(90), null, { from: 1, to: 13, spending: 3 }) }] }] },
+  // One refill for one year: any time before the cushion runs out wins, and too late the banks have stopped lending. The player has no rate here, because a deep cut
   // just before the slump would also win, so the text must not say that rates never help.
   { id: "cushion", act: 4, rounds: [{ id: "main", level: houses(90, 14), playFrom: 4.5, rate: "auto", levers: ["rescue"], leverLimits: { rescue: { value: 2, years: 1 } }, gauges: ["unemployment", "rate", "borrowingRate", "cushion", "housePrice"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "turn", at: 5.5 }, { id: "losses", at: 6.3 }],
     goals: [goal("unemployment", "max", 4.5, 14, { below: 8 })],
     compare: [{ id: "rates", level: houses(90, 14) }, { id: "refill", level: played(houses(90, 14), null, { from: 6.3, to: 7.3, rescue: 2 }) }] }] },
-  { id: "queue", act: 4, rounds: ([["sound", soundBanks, 6], ["broke", brokeBanks, 7]] as const).map(([id, l, limit]): Round => (
-    // Emergency loans last 2 years. With endless loans even broke banks recover, which would hide the lesson.
-    { id, level: l, playFrom: 0, rate: "auto", levers: ["rate", "emergencyCash", "rescue"], leverLimits: { emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "fear", "cashShort", "cushion"],
+  { id: "queue", act: 4, rounds: ([["sound", soundBanks, 6], ["broke", brokeBanks, 6.5]] as const).map(([id, l, limit]): Round => (
+    // Loans have no time limit. With endless loans even broke banks recover in the end, but only after about three years with many jobs lost.
+    { id, level: l, playFrom: 0, rate: "auto", levers: ["rate", "emergencyCash", "rescue"], leverLimits: { emergencyCash: { value: 0.8 }, rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "fear", "cashShort", "cushion"],
       shocks: [{ id: "rumour", input: "scare", icon: "rumour" }], news: [{ id: "rumour", at: 0.1 }],
       goals: [goal("unemployment", "max", 0, 8, { below: limit })],
-      compare: [{ id: "nothing", level: l }, { id: "cash", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }) }, { id: "both", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }, { from: 0.25, to: 1.25, rescue: 4 }) }] })) },
+      compare: [{ id: "nothing", level: l }, { id: "cash", level: played(l, null, { from: 0.25, to: 8, emergencyCash: 0.8 }) }, { id: "both", level: played(l, null, { from: 0.25, to: 8, emergencyCash: 0.8 }, { from: 0.25, to: 1.25, rescue: 4 }) }] })) },
   // The Bank must stay ready to lend to the end: with a time limit the panic returns, even in the history run.
   { id: "london-1866", act: 4, rounds: [{ id: "main", level: london, playFrom: 1866.25, rate: "auto", levers: ["rate", "emergencyCash"], leverLimits: { emergencyCash: { value: 0.8 } }, gauges: ["unemployment", "rate", "fear", "cashShort"],
     shocks: [{ id: "overend", input: "scare", icon: "bank" }], news: [{ id: "overend", at: 1866.35 }],
@@ -160,8 +161,8 @@ export const levels: PlayLevel[] = [
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }, { id: "lehman", input: "scare", icon: "bank" }], news: [{ id: "peak", at: 2006.5 }, { id: "funds", at: 2007.6 }, { id: "lehman", at: 2008.7 }],
     goals: [goal("unemployment", "max", 2005, 2020, { below: 6.7 }), goal("inflation", "max", 2005, 2020, { below: 4 })],
     compare: [{ id: "nothing", level: crisis }, { id: "history", level: cases.crisis2008 }] }] },
-  // Capital lasts one year, as in 2008. With two years, switching everything on in the first month won without any thought.
-  { id: "depression", act: 4, rounds: [{ id: "main", level: depression, playFrom: 1929.75, rate: "auto", levers: ["rate", "spending", "emergencyCash", "rescue", "guarantee"], leverLimits: { spending: { value: 3, years: 4 }, emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 } },
+  // Capital lasts one year, as in 2008. Helping in the first month wins too: most economists think that help came far too late.
+  { id: "depression", act: 4, rounds: [{ id: "main", level: depression, playFrom: 1929.75, rate: "auto", levers: ["rate", "spending", "emergencyCash", "rescue", "guarantee"], leverLimits: { spending: { value: 3, years: 4 }, emergencyCash: { value: 0.8 }, rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 } },
     gauges: ["unemployment", "inflation", "borrowingRate", "cushion", "fear", "gdp"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "failures", at: 1930.8 }],
     goals: [goal("unemployment", "max", 1929.75, 1940, { below: 8 })],

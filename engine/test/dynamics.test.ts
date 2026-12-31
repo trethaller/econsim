@@ -22,6 +22,17 @@ test("raising rates lowers output first, jobs later, inflation only a little whi
   assert.ok(1 < y && y < u && u < 5);
   assert.ok(ps.at(-1)!.inflation < 2 && ps.at(-1)!.inflation > 0.5);
 });
+test("prices below target make debts heavier, which slows the recovery", () => {
+  // The same slump with and without falling prices: when prices can't move, debt never gets heavier by itself.
+  const debt = (inflation: boolean) => run(small({ parts: { inflation, debt: true }, settings: { inflationTarget: 0 }, start: { housePrice: 1 }, events: [{ from: 1, to: 10, demand: -8 }], policy: [{ from: 0, rate: 2 }] })).at(-1)!;
+  const falling = debt(true), frozen = debt(false);
+  assert.ok(falling.inflation < -0.3 && falling.debt - 70 * falling.housePrice > frozen.debt - 70 * frozen.housePrice + 0.5);
+  assert.ok(falling.unemployment > frozen.unemployment);
+});
+test("banks keep money above a healthy cushion, and rebuild a lost one", () => {
+  const end = (cushion: number) => run(small({ parts: { debt: true, banks: true }, start: { cushion } })).at(-1)!.cushion;
+  close(end(8), 8, 1e-9); close(end(2), 4.9, 0.1);
+});
 test("a rate that lags inflation lets it run away, a rate that leads it does not", () => {
   const events = [{ from: 1, to: 3, demand: 3 }];
   const end = (onInflation: number) => run(small({ years: 25, events, start: { trust: 0 }, policy: [{ from: 0, rate: { onInflation, onOutput: 0 } }] })).at(-1)!.inflation;

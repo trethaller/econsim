@@ -58,7 +58,7 @@ export function metricPart(m: Metric, c: Config, start: Snap): Part {
     case "housePrice": return { ...base, kind: "tank", value: (s) => 100 * s.housePrice, normal: 100, range: [50, 150], swing: 35, digits: 0, unit: "of-normal", reacts: 1 };
     case "debt": return { ...base, kind: "tank", value: raw, normal: e.normalDebt, range: [0.4 * e.normalDebt, 1.6 * e.normalDebt], swing: 25, digits: 0, unit: "of-gdp", reacts: 1 };
     // Lenders count the losses they can see coming, so the board does too.
-    case "cushion": return { ...base, kind: "tank", value: (s) => 100 * (1 - s.weakness), normal: 100, range: [0, 125], swing: 60, digits: 0, unit: "of-healthy", reacts: 1 };
+    case "cushion": return { ...base, kind: "tank", value: (s) => 100 * s.cushionLeft, normal: 100, range: [0, 150], swing: 60, digits: 0, unit: "of-healthy", reacts: 1 };
     case "cashShort": return { ...base, kind: "tank", icon: "cash-or-broke", value: (s) => 100 * s.cashShort, normal: 0, range: [-6, 100], swing: 50, digits: 0, unit: "of-savings", reacts: 4 };
     case "fear": return { ...base, kind: "tank", value: (s) => 100 * (1 - s.fear), normal: 100, range: [0, 118], swing: 50, digits: 0, unit: "staying", reacts: 3 };
     case "trust": return { ...base, kind: "tank", value: (s) => 100 * s.trust, normal: 100, range: [0, 118], swing: 60, digits: 0, unit: "of-people", reacts: 1 };

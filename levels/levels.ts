@@ -116,12 +116,12 @@ export const levels: Record<string, Make> = {
   "13 queue": () => {
     const l = (cushion: number) => mk("The queue", { years: 8, parts: ALL, start: { cushion }, events: [{ from: 0.1, to: 0.3, scare: 4, note: "false rumour" }] });
     const S = l(4.9), B = l(0.5); // 4.9 is a full cushion: these banks have lost nothing
-    // Emergency loans last 2 years. With endless loans even broke banks recover, which would hide the lesson.
-    const cash = (from: number, capital = 0): Strategy => (t) => ({ emergencyCash: between(t, from, from + 2) ? 0.8 : 0, rescue: between(t, from, from + 1) ? capital : 0 });
+    // Loans have no time limit. Endless loans save even broke banks in the end, after years of lost jobs.
+    const cash = (from: number, capital = 0): Strategy => (t) => ({ emergencyCash: t >= from ? 0.8 : 0, rescue: between(t, from, from + 1) ? capital : 0 });
     return { level: { sound_left_alone: [S, auto], sound_cash_fast: [S, cash(0.25)], sound_cash_late: [S, cash(2)], sound_cash_and_capital_late: [S, cash(2, 4)], broke_cash_only: [B, cash(0.25)],
         broke_cash_and_capital: [B, cash(0.25, 4)] },
       checks: (r) => ({ run_breaks_a_sound_bank: hi(r.sound_left_alone, "fear") > 0.4 && hi(r.sound_left_alone, "unemployment") > 6, cash_saves_it: hi(r.sound_cash_fast, "unemployment") < 5.6, late_help_still_helps: end(r.sound_cash_and_capital_late).unemployment < end(r.sound_left_alone).unemployment - 0.5, waiting_costs: hi(r.sound_cash_late, "unemployment") > hi(r.sound_cash_fast, "unemployment") + 0.5,
-        cash_is_not_enough_if_broke: end(r.broke_cash_only).unemployment > 6 && end(r.broke_cash_and_capital).unemployment < 5.6 }) };
+        cash_is_not_enough_if_broke: sum(r.broke_cash_only) > 2 * sum(r.broke_cash_and_capital) && end(r.broke_cash_and_capital).unemployment < 5.6 }) };
   },
   // The level must tell players that the model may overstate the job losses from the brief 10% rate.
   // The Bank stays ready to lend for the rest of the level. If that ends after 2 years, the panic returns when it also charged 10%,

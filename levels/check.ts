@@ -16,7 +16,7 @@ const met = (r: Point[], g: Goal) => { const v = value(r, g); return v > (g.abov
 const round = (key: string): Round => { const [l, r] = key.split("/"); return levels.find((x) => x.id === l)!.rounds.find((x) => x.id === (r ?? "main"))!; };
 const compared = (key: string, id: string): Level => round(key).compare.find((c) => c.id === id)!.level;
 const crisis = round("crisis-2008").level, slow = round("slow-tap").level, seventies = round("seventies").level, japan = round("japan/admit").level, dep = round("depression").level, houses = round("borrowed-houses").level;
-const late = (l: Level, t: number, cash: number, rescue: number) => played(l, null, { from: t, to: t + 2, emergencyCash: cash }, { from: t, to: t + 1, rescue });
+const late = (l: Level, t: number, cash: number, rescue: number) => played(l, null, { from: t, to: 8, emergencyCash: cash }, { from: t, to: t + 1, rescue });
 
 /** Ways to play that must win, and tempting ways that must not. A name refers to one of the round's comparison runs. */
 const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] }> = {
@@ -26,21 +26,21 @@ const plays: Record<string, { win: (string | Level)[]; miss: (string | Level)[] 
   "bad-harvest": { win: ["back", played(round("bad-harvest").level, [[0, 4], [0.6, 8], [1, 4]]), played(round("bad-harvest").level, [[0, 4], [0.6, 8], [0.75, 5]])], miss: ["keep", "late", played(round("bad-harvest").level, [[0, 4], [0.6, 8], [0.75, 0]]), played(round("bad-harvest").level, [[0, 4], [0.6, 8], [0.75, 6]])] },
   promise: { win: ["act"], miss: ["wait", played(round("promise").level, [[0, 4], [1, 1]])] },
   seventies: { win: ["history", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1982.5, 8], [1985, 5]])], miss: ["timid", played(seventies, [[1965, seventies.policy![0].rate as never], [1979.75, 15], [1981, 8]])] },
-  "surge/shortages": { win: ["late"], miss: ["early", played(round("surge/shortages").level, [[2020, 0]])] },
-  "surge/shoppers": { win: ["early"], miss: ["late", played(round("surge/shoppers").level, [[2020, 0]])] },
+  "surge/shortages": { win: ["short", played(round("surge/shortages").level, [[2020, 0], [2022.2, 5], [2023.2, 3]])], miss: ["long", played(round("surge/shortages").level, [[2020, 0]])] },
+  "surge/shoppers": { win: ["long", played(round("surge/shoppers").level, [[2020, 0], [2022.2, 5], [2024.2, 3]])], miss: ["short", played(round("surge/shoppers").level, [[2020, 0], [2022.2, 5], [2023.2, 3]]), played(round("surge/shoppers").level, [[2020, 0]])] },
   floor: { win: ["spending"], miss: ["rates", "tax-rise", played(round("floor").level, [[0, 3], [0.5, 0]], { from: 0.75, to: 8, spending: 3 })] },
   "bond-desk/calm": { win: ["down"], miss: ["up"] },
   "bond-desk/doubt": { win: ["act"], miss: ["wait", "cut"] },
   "falling-prices/spending": { win: ["help"], miss: ["leave", played(round("falling-prices/spending").level, [[0, 2], [1, 0]])] },
-  "borrowed-houses": { win: ["spending", ...[5, 5.5, 7].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))], miss: ["leave", ...[1, 2, 3, 4].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))] },
-  cushion: { win: ["refill"], miss: ["rates", ...[4.5, 4.75, 7.5].map((t) => played(round("cushion").level, null, { from: t, to: t + 1, rescue: 2 }))] },
+  "borrowed-houses": { win: ["spending", "always", ...[5, 5.5, 7].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))], miss: ["leave", ...[1, 2, 3, 4].map((t) => played(houses, null, { from: t, to: t + 5, spending: 3 }))] },
+  cushion: { win: ["refill", ...[4.5, 5.5].map((t) => played(round("cushion").level, null, { from: t, to: t + 1, rescue: 2 }))], miss: ["rates", played(round("cushion").level, null, { from: 7.5, to: 8.5, rescue: 2 })] },
   "queue/sound": { win: ["cash", "both"], miss: ["nothing", late(round("queue/sound").level, 2, 0.8, 0), late(round("queue/sound").level, 0.25, 0, 4)] },
   "queue/broke": { win: ["both"], miss: ["nothing", "cash", late(round("queue/broke").level, 0.25, 0, 4)] },
   "london-1866": { win: ["history", played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 }), played(round("london-1866").level, null, { from: 1866.25, to: 1871, emergencyCash: 0.8 })],
     miss: ["nothing", "rate-only", played(round("london-1866").level, null, { from: 1866.8, to: 1871, emergencyCash: 0.8 }), played(round("london-1866").level, [[1865, "auto"], [1866.35, 10], [1867.35, "auto"]], { from: 1866.35, to: 1871, emergencyCash: 0.8 })] },
   "crisis-2008": { win: [played(crisis, null, { from: 2007, to: 2008, rescue: 2 }, { from: 2008.7, to: 2020, guarantee: 0.9 })],
     miss: ["nothing", "history", played(crisis, null, { from: 2008.7, to: 2020, guarantee: 0.9 }), played(crisis, [[1998, "auto"], [2008.7, 0]]), played(crisis, [[1998, "auto"], [2007, 0]]), played(crisis, [[1998, "auto"], [2007, 0], [2009, "auto"]])] },
-  depression: { win: ["help-1930"], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 }), played(dep, null, { from: 1929.75, to: 1940, guarantee: 0.9 }, { from: 1929.75, to: 1930.75, rescue: 2 }, { from: 1929.75, to: 1933.75, spending: 3 }, { from: 1929.75, to: 1931.75, emergencyCash: 0.8 }),
+  depression: { win: ["help-1930", played(dep, null, { from: 1929.75, to: 1940, guarantee: 0.9 }, { from: 1929.75, to: 1930.75, rescue: 2 }, { from: 1929.75, to: 1933.75, spending: 3 }, { from: 1929.75, to: 1940, emergencyCash: 0.8 })], miss: ["nothing", "history", played(dep, null, { from: 1930, to: 1934, spending: 3 }), played(dep, null, { from: 1930, to: 1932, emergencyCash: 0.8 }),
     played(dep, null, { from: 1930.75, to: 1940, guarantee: 0.9 }, { from: 1930.75, to: 1931.75, rescue: 2 })] },
   "japan/admit": { win: ["refill"], miss: [japan] },
 };
@@ -68,8 +68,8 @@ const facts: Record<string, boolean> = {
   "promise: waiting leaves inflation high and climbing": last(compared("promise", "wait"), "inflation") > at(compared("promise", "wait"), 3, "inflation") + 1,
   "seventies: going on as before leaves inflation above 10% in 1990": last(compared("seventies", "timid"), "inflation") > 10,
   "seventies: jobless peaks at 7.4% with what was really done": near(top(compared("seventies", "history"), "unemployment"), 7.4),
-  "surge: an early rise makes the surge only a little smaller": top(compared("surge/shortages", "early"), "inflation") > 0.8 * top(compared("surge/shortages", "late"), "inflation"),
-  "surge: both peak near 8%, and jobless is lower in the second": (["surge/shortages", "surge/shoppers"].every((k) => Math.abs(top(compared(k, "late"), "inflation") - 8) < 0.5)) && at(compared("surge/shoppers", "late"), 2022.5, "unemployment") < at(compared("surge/shortages", "late"), 2022.5, "unemployment") - 0.5,
+  "surge: a rise in spring 2021 makes the surge only a little smaller": top(compared("surge/shortages", "long"), "inflation") > 0.8 * top(played(round("surge/shortages").level, [[2020, 0]]), "inflation"),
+  "surge: both peak near 8%, and jobless is lower in the second": (["surge/shortages", "surge/shoppers"].every((k) => Math.abs(top(played(round(k).level, [[2020, 0]]), "inflation") - 8) < 0.6)) && at(compared("surge/shoppers", "short"), 2022.5, "unemployment") < at(compared("surge/shortages", "short"), 2022.5, "unemployment") - 0.5,
   "floor: 0% helps, but not enough": top(played(round("floor").level, [[0, 3]]), "unemployment") > top(compared("floor", "rates"), "unemployment") + 0.3,
   "floor: spending beats a tax cut, and adds less debt than it costs": top(played(round("floor").level, [[0, 3], [0.5, 0], [4.5, 3]], { from: 0.75, to: 4.5, taxes: -3 }), "unemployment") > top(compared("floor", "spending"), "unemployment") + 0.1 && last(compared("floor", "spending"), "publicDebt") - last(compared("floor", "rates"), "publicDebt") < 0.7 * 3 * 3.75,
   "bond-desk: a cut without trust lifts the price for a moment, then lowers it": at(compared("bond-desk/doubt", "cut"), 1.1, "bondPrice") > at(compared("bond-desk/doubt", "wait"), 1.1, "bondPrice") + 2 && last(compared("bond-desk/doubt", "cut"), "bondPrice") < last(compared("bond-desk/doubt", "wait"), "bondPrice") - 5,
@@ -79,6 +79,10 @@ const facts: Record<string, boolean> = {
   "falling-prices: even all the help at once can't push the worried town below 4%": low(played(round("falling-prices/spending").level, [[0, 0]], { from: 0, to: 99, spending: 5 }), "unemployment") > 4,
   "borrowed-houses: house prices rise by about half while inflation stays near 3%": Math.abs(top(compared("borrowed-houses", "leave"), "housePrice") - 1.5) < 0.1 && Math.abs(top(compared("borrowed-houses", "leave"), "inflation") - 3) < 0.4,
   "borrowed-houses: with little debt, house prices fall as much and jobs suffer far less": low(compared("borrowed-houses", "low-debt"), "housePrice", 6) < 0.75 && top(compared("borrowed-houses", "low-debt"), "unemployment") < 6.5,
+  "borrowed-houses: spending all along gives the lowest peak, and adds 32% of public debt instead of 19%": top(compared("borrowed-houses", "always"), "unemployment") < top(compared("borrowed-houses", "spending"), "unemployment") - 0.3 && Math.abs(last(compared("borrowed-houses", "always"), "publicDebt") - 40 - 32) < 0.5 && Math.abs(last(compared("borrowed-houses", "spending"), "publicDebt") - 40 - 19) < 0.5 && top(compared("borrowed-houses", "always"), "debt") < top(compared("borrowed-houses", "spending"), "debt") - 3,
+  "cushion: the earlier the refill, the fewer jobs lost": (() => { const u = (t: number) => top(played(round("cushion").level, null, { from: t, to: t + 1, rescue: 2 }), "unemployment"); return u(4.5) < u(6.3) && u(6.3) < u(7.5); })(),
+  "queue: endless cash saves broke banks in the end, but jobs suffer for years": last(compared("queue/broke", "cash"), "unemployment") < 5.5 && run(compared("queue/broke", "cash"), { perYear: 12 }).filter((p) => p.unemployment > 6).length > 30,
+  "japan: refilled at once, few jobs are lost, and after two years of waiting many are": (() => { const u = (t: number) => top(played(round("japan/admit").level, null, { from: t, to: t + 2, rescue: 3 }), "unemployment", 1990.5); return u(1990.5) < 4.5 && u(1992) > 6 && u(1993) > 7.5; })(),
   "cushion: after a cut to 0%, the cost of a loan dips and climbs back": (() => { const l = played(round("cushion").level, [[0, "auto"], [6.5, 0]]); return at(l, 7, "borrowingRate") < at(l, 6.5, "borrowingRate") - 1 && at(l, 9, "borrowingRate") > at(l, 6.5, "borrowingRate"); })(),
   "london-1866: 10% without lending does no better than nothing, and lending at a normal rate beats 10%": top(compared("london-1866", "rate-only"), "unemployment") >= top(compared("london-1866", "nothing"), "unemployment") && top(played(round("london-1866").level, null, { from: 1866.35, to: 1871, emergencyCash: 0.8 }), "unemployment") < top(compared("london-1866", "history"), "unemployment"),
   "crisis-2008: 6.7% with what was really done, and 0% at Lehman peaks almost as high as no help": near(top(compared("crisis-2008", "history"), "unemployment", 2005), 6.7) && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") > top(crisis, "unemployment") - 0.3 && top(played(crisis, [[1998, "auto"], [2008.7, 0]]), "unemployment") < top(crisis, "unemployment"),

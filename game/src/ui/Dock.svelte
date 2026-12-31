@@ -62,7 +62,7 @@
   const seek = (e: PointerEvent) => { const r = (e.currentTarget as Element).getBoundingClientRect(); s.look(((e.clientX - r.left) / w) * s.total); };
   function key(e: KeyboardEvent) { const d = { ArrowLeft: -1, ArrowRight: 1, PageUp: -12, PageDown: 12 }[e.key]; if (d) { e.preventDefault(); s.look(s.view + d); } else if (e.key === "Home") s.look(s.playMonth); else if (e.key === "End") s.look(s.now); }
   const uid = $props.id();
-  const DASH = ["2 4", "9 4", "9 3 2 3"];
+  const DASH = ["2 4", "9 4", "9 3 2 3", "14 3"];
 </script>
 
 <section inert={blocked} class:blocked={blocked && !s.done}>
@@ -94,7 +94,7 @@
         {/each}
         <path d="M0 {big.mid}H{w}" stroke="var(--dim)" />
         {#if s.previous && s.shown === "you"}<path d={big.line(s.previous, 0)} fill="none" stroke="var(--dim)" stroke-width="1.8" opacity=".8" />{/if}
-        {#each others as o, i}<path d={big.line(o.snaps, 0)} fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray={DASH[s.others.indexOf(o) % 3]} />{/each}
+        {#each others as o, i}<path d={big.line(o.snaps, 0)} fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray={DASH[s.others.indexOf(o) % DASH.length]} />{/each}
         {#if mineToo}<path d={big.line(mineToo, 0)} fill="none" stroke="var(--dim)" stroke-width="2.4" />{/if}
         <path d={big.line(main.slice(0, cut + 1), 0)} fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" />
         <path d={big.line(earlier, s.now)} fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round" />
@@ -118,7 +118,7 @@
         <path d="M{X(s.view)} 6V{H - AXIS}" stroke="var(--ink)" stroke-width="3" /><g transform="translate({X(s.view)} 11)"><rect x="-22" y="-11" width="44" height="24" rx="12" fill="var(--key)" stroke="var(--panel)" stroke-width="2" /><path d="M-9 -5l-7 6 7 6zM9 -5l7 6-7 6zM-3 -5v12M3 -5v12" fill="var(--key-ink)" stroke="var(--key-ink)" stroke-width="1.6" /></g>
       </svg>
       {#if s.done && s.others.length}<div class="legend" role="group" aria-label={t("show-on-board")} onpointerdown={(e) => e.stopPropagation()}>
-        {#each [{ id: "you" }, ...s.others] as o, i}<button aria-pressed={s.shown === o.id} onclick={() => (s.shown = o.id)}><svg width="26" height="6" aria-hidden="true"><path d="M0 3H26" stroke="currentColor" stroke-width={i ? 2 : 3} stroke-dasharray={i ? DASH[(i - 1) % 3] : ""} /></svg>{i ? text.compare[o.id] ?? o.id : t("you")}</button>{/each}
+        {#each [{ id: "you" }, ...s.others] as o, i}<button aria-pressed={s.shown === o.id} onclick={() => (s.shown = o.id)}><svg width="26" height="6" aria-hidden="true"><path d="M0 3H26" stroke="currentColor" stroke-width={i ? 2 : 3} stroke-dasharray={i ? DASH[(i - 1) % DASH.length] : ""} /></svg>{i ? text.compare[o.id] ?? o.id : t("you")}</button>{/each}
         {#if s.previous && s.shown === "you"}<span><i class="prev"></i>{t("before")}</span>{/if}</div>
       {:else if s.previous && s.shown === "you"}<div class="last"><i class="prev"></i>{t("before")}</div>{/if}
     {/if}

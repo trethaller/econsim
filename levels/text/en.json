@@ -310,7 +310,7 @@
       "shortages": {
         "name": "Shortages",
         "situation": "In the first story, most of the push comes from missing parts, blocked ports and expensive energy.",
-        "goal": "Keep [[inflation]] below 2.4% from 2024 on, and [[unemployment]] below 4.7% the whole time.",
+        "goal": "Keep [[inflation]] below 2.5% from 2024 on, and [[unemployment]] below 4.8% the whole time.",
         "predict": [
           {
             "question": "Suppose you raise the rate to 5% in spring 2021, a year before the real central bank began. What happens to the surge?",
@@ -324,13 +324,13 @@
           }
         ],
         "won": "You brought inflation down without costing many jobs. Now try the same moves in the second story.",
-        "lost": "If unemployment went too high, you acted too early, too hard or for too long against a surge that was mostly going to pass. If inflation stayed too high, the rate stayed too low for too long.",
-        "hint": "Raise the rate to 5% in the spring of 2022, and bring it down to 3% in the middle of 2023."
+        "lost": "If unemployment went too high, the rate was too high for too long against a surge that was mostly going to pass. If inflation stayed too high, the rate stayed too low for too long.",
+        "hint": "Raise the rate to 5% for about one year, then bring it down to 3%."
       },
       "shoppers": {
         "name": "Shoppers",
         "situation": "In the second story, much more of the push comes from people buying. Shortages are still there.",
-        "goal": "The same goal: inflation below 2.4% from 2024 on, and unemployment below 4.7% the whole time.",
+        "goal": "The same goal: inflation below 2.5% from 2024 on, and unemployment below 4.8% the whole time.",
         "predict": [
           {
             "question": "In 2022, which figure tells you that this is a different story?",
@@ -343,12 +343,12 @@
             "why": "Both stories give inflation of about 8%. But when people are buying a lot, companies hire everyone they can find, so unemployment falls further."
           }
         ],
-        "won": "You cooled the spending early, before people got used to high inflation.",
-        "lost": "If inflation stayed too high, you acted too late: here people kept buying, and prices kept rising after the shortages ended. If unemployment went too high, you kept the rate high for too long.",
-        "hint": "Raise the rate to 5% as soon as the shortages begin in 2021, and bring it down to 3% in early 2023."
+        "won": "You kept the rate high for long enough to cool the spending, not only until the shortages ended.",
+        "lost": "If inflation stayed too high, you eased too soon: here people kept buying, and prices kept rising after the shortages ended. If unemployment went too high, you kept the rate high for too long.",
+        "hint": "Raise the rate to 5% in 2021, keep it there for about two years, then bring it down to 3%."
       }
     },
-    "why": "The same moves have opposite results. Raising the rate in spring 2021 costs too many jobs in the first story, and is needed in the second. Waiting until spring 2022 works in the first story, and comes too late in the second. At the time, nobody could be sure which story was true. Jobs give a clue, because extra spending creates them and shortages don’t. Economists still argue about the mix. Many think that both mattered, with shortages and energy weighing more at first and the hot job market more later on.",
+    "why": "The same moves have opposite results. Raise the rate to 5% in spring 2021. In the first story, one year is enough, and two years cost too many jobs. In the second, one year is too short, and two years work. Shortages end by themselves, but a hot job market has to be cooled. In this model, how long the rate stays high matters more than the season you start. In real life, economists still argue about whether the Federal Reserve began too late. At the time, nobody could be sure which story was true. Jobs give a clue, because extra spending creates them and shortages don’t. Economists still argue about the mix. Many think that both mattered, with shortages and energy weighing more at first and the hot job market more later on.",
     "real": "In reality, US inflation peaked at 9.1% in June 2022. The Federal Reserve raised its rate from near 0% in March 2022 to above 5% in the summer of 2023. Inflation was back to about 3% by then, and unemployment stayed below 4%.",
     "leftOut": "The game starts as if jobs had already recovered from the pandemic, when about 6% of workers were still unemployed in early 2021. Splitting the causes into two clean stories is our simplification: nobody can observe the true mix. Many countries had the same surge with much less government spending, which is one of the arguments for shortages.",
     "shocks": {
@@ -377,8 +377,8 @@
       "easing": "Autumn 2022. Ports are clearing, and petrol is getting cheaper."
     },
     "compare": {
-      "early": "Raising to 5% in spring 2021",
-      "late": "Raising to 5% in spring 2022"
+      "short": "5% for one year, from spring 2021",
+      "long": "5% for two years, from spring 2021"
     },
     "who": {
       "rate": "Federal Reserve"
@@ -561,7 +561,7 @@
       }
     },
     "why": "The same falling prices can mean opposite things, so look at jobs. When things become cheaper to make, people are better off. When people stop buying, prices and jobs fall together, and that is the kind central banks fear. Should the first town have cut its rate to 0% anyway? It could: the comparison shows prices standing still and more people at work. The Federal Reserve leaned that way in the late 1990s. Fast progress kept inflation low, so it let unemployment fall to about 4% before raising its rate much. But that is a choice, not a rescue, and it leaves no room to cut when a real slump comes. Don’t trust [[gdp-growth]] alone. It says how fast production is rising, not whether there is enough of it. If you leave the worried families alone, growth is back to a normal 2% after a few years, but unemployment stays near 9%: the lost ground is not made up. History has both kinds. In the late 1800s, prices fell slowly for about twenty years in Britain and the United States while production kept growing. In the early 1930s they fell fast, and millions lost their jobs.",
-    "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
+    "leftOut": "Even the harmless kind has a cost that is missing here. When prices and wages fall, old debts stay the same size, so they get harder to repay. American farmers in the 1890s were angry about exactly that. The levels about debt include this effect. The first town is also safe only as long as people trust prices to stay about stable. If they came to expect faster and faster falls while the rate stayed at 2%, loans would cost more and more in real terms, and jobs would go. And new machines should let the town produce more, which the model leaves out. Some economists also see any deflation as risky, because the rate can’t go below zero to fight a slump.",
     "shocks": {
       "machines": {
         "name": "New machines",
@@ -597,7 +597,7 @@
   },
   "borrowed-houses": {
     "title": "Borrowed houses",
-    "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending, but Parliament will pay for it only once, for five years.",
+    "situation": "Families here already owe a lot, and [[house-prices]] are about to take off. The central bank sets the rate by itself until you touch it. You can also add public spending, and what you spend is added to the [[public-debt]].",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 8% and [[inflation]] below 4% for all twelve years. Nearly everything that goes wrong starts with the boom.",
@@ -614,12 +614,12 @@
           }
         ],
         "won": "You kept the slump from getting as deep as it could have, and people still felt it for years.",
-        "lost": "Watch what happens after house prices turn. The rate soon reaches zero while families are still paying back debt, so public spending has to help, and for several years. If you used it during the boom, it ran out when it was needed most.",
+        "lost": "Watch what happens after house prices turn. The rate soon reaches zero while families are still paying back debt, so public spending can help, and for several years. If you stopped it when the boom ended, it was missing when it was needed most.",
         "hint": "Add 3% of public spending when buyers get nervous, in year 6, and leave it on."
       }
     },
-    "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and that pushes prices up again. When prices fall, the same loop runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices. Timing matters for public spending too. During a boom the town is already at full stretch, so extra spending mostly pushes up prices and the central bank’s rate. In a slump, workers and shops stand idle, and the same money puts them back to work.",
-    "leftOut": "The banks are losing money here too, and that makes loans dearer. This board doesn’t show it, because it is the subject of the next level. Real governments can vote more spending later, though it is rarely quick or easy. Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
+    "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and buyers who expect the rise to go on pay even more. When prices fall, all of this runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices. Timing matters for public spending too. During a boom the town is already at full stretch, so extra spending mostly pushes up prices and the central bank’s rate. In a slump, workers and shops stand idle, and the same money puts them back to work. Spending from the first year to the last keeps unemployment even lower here, partly because the central bank answers with a higher rate and families borrow less. But [[public-debt]] grows by 32% of a year’s production, instead of 19% when you wait for the slump. Which is better is a choice, and economists don’t agree on how much debt is too much.",
+    "leftOut": "The banks are losing money here too, and that makes loans dearer. This board doesn’t show it, because it is the subject of the next level. Here, more lending doesn’t push house prices up by itself. In real life easy loans probably do, though economists debate how much. Public spending also starts and stops the day you decide, which is rarely so quick or easy. Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
     "shocks": {
       "optimism": {
         "name": "House fever",
@@ -637,7 +637,8 @@
     "compare": {
       "leave": "Leaving it to the central bank",
       "low-debt": "Same boom, little debt",
-      "spending": "Public spending after the boom"
+      "spending": "Public spending after the boom",
+      "always": "Public spending from the start"
     },
     "who": {
       "rate": "Central bank",
@@ -649,7 +650,7 @@
     "situation": "The house price boom is ending, and soon some families won’t be able to repay their loans. Banks pay for those losses with their own money, their [[bank-capital]]. The central bank sets the rate by itself, and you can put new money into the banks, once.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 8% until the end. Your help lasts one year, so choose the moment.",
+        "goal": "Keep [[unemployment]] below 8% until the end. Your help comes once and lasts one year.",
         "predict": [
           {
             "question": "Later in the slump, suppose the central bank cuts its rate all the way to 0%. What happens to the rate that families and companies pay on their loans?",
@@ -662,13 +663,13 @@
             "why": "Banks add something on top of the central bank’s rate. As their cushion gets thinner, they lend less and add more, and that soon cancels most of your cut."
           }
         ],
-        "won": "You refilled the cushion while it was being used up. Banks could go on lending, so the central bank’s low rate reached people.",
-        "lost": "Watch the banks’ cushion to choose your moment. Late help does the least good: once the cushion is nearly empty, banks have already stopped lending, and the central bank’s low rate no longer reaches people. Very early help is much better than none, but part of it is lost, because banks that feel safe pay spare money out to their owners.",
-        "hint": "Wait for the news that the first loans are going unpaid, then put new capital into the banks at once."
+        "won": "You refilled the cushion before it ran out. Banks could go on lending, so the central bank’s low rate reached people.",
+        "lost": "Late help does the least good: once the cushion is nearly empty, banks have already stopped lending, and the central bank’s low rate no longer reaches people. Help before the losses arrive is the most useful, even though the banks still say that they are fine.",
+        "hint": "Put new capital into the banks early. Don’t wait until the losses have emptied the cushion."
       }
     },
     "why": "The central bank sets one rate, but people pay the [[loan-cost]]. In normal times the two move together. When banks have lost too much, they don’t dare to lend, and the central bank’s cuts get stuck there. Putting capital into banks, a [[bank-rescue]], is unpopular because banks helped cause the trouble. The aim is to protect the shops and families who depend on loans, and the bank owners can still be made to pay.",
-    "leftOut": "Nothing here stops banks from paying your money out. Since the 2008 crisis, international rules limit payouts when a bank’s cushion gets thin, and let regulators ask for a thicker one during a boom. So in real life, building the cushion early is the better plan. In this model the public money always works, and nobody asks who should pay. In real life, saving banks can teach them that somebody will always save them. That is called [[moral-hazard]]. How much was lost is also hard to know at the time: here you can read the cushion on a gauge.",
+    "leftOut": "Here banks keep all the money you give them. In real life they can pay some of it out to their owners, as many did just before 2008. Since that crisis, international rules limit those payouts when a cushion gets thin, and let regulators ask for a thicker one during a boom. In this model the public money always works, and nobody asks who should pay. In real life, saving banks can teach them that somebody will always save them. That is called [[moral-hazard]]. How much was lost is also hard to know at the time: here you can read the cushion on a gauge.",
     "shocks": {
       "optimism": {
         "name": "House fever",
@@ -693,7 +694,7 @@
   },
   "queue": {
     "title": "The queue",
-    "situation": "A bank lends out most of your money and keeps only a little cash. What if everybody wants theirs on the same day? You can lend the banks cash for two years, or give them new money of their own.",
+    "situation": "A bank lends out most of your money and keeps only a little cash. What if everybody wants theirs on the same day? You can lend the banks cash, or give them new money of their own.",
     "rounds": {
       "sound": {
         "name": "Sound banks",
@@ -718,16 +719,16 @@
       "broke": {
         "name": "Broke banks",
         "situation": "The banks in this town have already lost almost all of their own money. The same rumour starts, and this time it is right.",
-        "goal": "Keep [[unemployment]] below 7% the whole time.",
+        "goal": "Keep [[unemployment]] below 6.5% the whole time.",
         "predict": [
           {
-            "question": "You lend these banks all the cash they need for two years. Is that enough?",
+            "question": "You lend these banks all the cash they need, for as long as they need it. Is that enough?",
             "options": [
               "Yes, just like in the first town",
-              "No, the trouble comes back when the loans end"
+              "No, they can pay savers but hardly lend, and jobs go for years"
             ],
             "answer": 1,
-            "why": "A loan has to be paid back, so it doesn’t make up for a loss. When it ends, the banks are still weak, and people know it."
+            "why": "A loan has to be paid back, so it doesn’t make up for a loss. It buys time. Until the banks have slowly earned back what they lost, they lend little and charge more."
           }
         ],
         "won": "You gave them cash to survive the queue, and capital to be healthy again.",
@@ -828,7 +829,7 @@
           }
         ],
         "won": "You did better than history, with the advantage of knowing what was coming.",
-        "lost": "Help the banks before the panic. New capital comes only once: given years ahead it still helps, but less, because banks pay part of it out to their owners before the losses come. Stand behind the banks when the panic comes. If inflation went too high, the rate was too low for too long.",
+        "lost": "Help the banks before the panic. New capital comes only once, and it does most when it is there before the losses. Stand behind the banks when the panic comes. If inflation went too high, the rate was too low for too long.",
         "hint": "Put new capital into the banks in August 2007, and turn on the guarantee when Lehman Brothers fails."
       }
     },
@@ -888,13 +889,13 @@
           }
         ],
         "won": "You kept the banks standing and shops selling, and a bad recession stayed a bad recession.",
-        "lost": "No single tool is enough: banks need a guarantee and new capital, and shops need public spending. Timing counts too, because new capital lasts one year and public spending four. Start both in the first month, and banks pay out part of the capital before the losses come, while the spending stops before families have repaid their debts. Start too late, and the banks have already failed.",
+        "lost": "No single tool is enough: banks need a guarantee and new capital, and shops need public spending. Timing counts too: start too late, and the banks have already failed.",
         "hint": "In autumn 1930, turn on the guarantee, put new capital into the banks and add 3% of public spending."
       }
     },
     "why": "The crash of 1929 didn’t have to become the Great Depression. The worst came later, when wave after wave of [[bank-run|bank runs]] closed banks, and nobody stopped them. Each closure took savings and loans away from a whole town. Most economists now see the failure to protect the banks as a major cause. In 2002, Ben Bernanke, who was then at the Federal Reserve and led it during the 2008 crisis, said about the Depression: “We did it.” He promised not to do it again.",
     "real": "In reality, unemployment rose from about 4% to 25% in 1933. Production fell by 29% and consumer prices by 25%. Some 7,000 banks failed, almost a third of them all. Deposit insurance was created in 1933.",
-    "leftOut": "What you spend is added to the [[public-debt]], but nobody in this model worries about being repaid, and nobody has to agree to your plans. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The [[gold-standard]] is missing too. It limited what many central banks could do, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
+    "leftOut": "What you spend is added to the [[public-debt]], but nobody in this model worries about being repaid, and nobody has to agree to your plans. In 1929 most of these tools didn’t exist. This is also the level where the model falls furthest short: its peak is about half the real one, and prices hardly fall. In reality prices collapsed, so debts became much heavier and even a 0% rate was expensive. The model includes both effects, but they stay small because its prices hardly fall. The [[gold-standard]] is missing too. It limited what many central banks could do, and countries that left it earlier recovered earlier. So are the trade wars and the crises abroad. The boom in shares and land appears here as a housing boom.",
     "shocks": {
       "optimism": {
         "name": "Twenties boom",
@@ -931,7 +932,7 @@
         "goal": "Watch what happens when losses are hidden.",
         "predict": [
           {
-            "question": "Banks hide their losses. In the first few years, what happens to unemployment, compared with admitting them at once?",
+            "question": "Banks hide their losses. In the first few years, what happens to unemployment, compared with admitting them at once and getting no help?",
             "options": [
               "It is lower",
               "It is higher",
@@ -958,12 +959,12 @@
             "why": "Loans stop going to companies with no future, and go to new ones instead. That takes years to show."
           }
         ],
-        "won": "It hurt more at first, and then the country grew faster than it did with the losses hidden.",
+        "won": "The banks could take their losses, and the country then grew faster than it did with the losses hidden. The sooner you refilled them, the fewer jobs it cost.",
         "lost": "Admitting losses empties the banks’ cushion. If nobody refills it soon, they stop lending and many more people lose their jobs.",
         "hint": "Put new capital into the banks within the first year."
       }
     },
-    "why": "Hiding losses spreads the pain over many years. Companies that live on loans they can’t repay are called zombies: they keep people busy, but also keep workers and money away from companies that could grow. Admitting the losses hurts more at once, and only works if someone refills the banks’ [[bank-capital]]. This is a real choice between jobs now and growth later, and not a trick with one right answer.",
+    "why": "Hiding losses spreads the pain over many years. Companies that live on loans they can’t repay are called zombies: they keep people busy, but also keep workers and money away from companies that could grow. Admitting the losses only works if someone refills the banks’ [[bank-capital]], and speed counts. Refilled at once, the banks go on lending and few jobs are lost. After a year or two of waiting, many more people lose their jobs before growth returns. So the hard part is political: the public has to pay before most people can see the damage.",
     "real": "In reality, Japan’s unemployment rose slowly, from about 2% in 1990 to above 5% in 2002. Several banks and brokers failed in November 1997, and large public rescues of the banks came after that. Consumer prices fell slightly for years from the late 1990s.",
     "leftOut": "How much growth hidden losses cost is our guess, so trust the direction and not the size. In this model unemployment falls back by 2002, and in reality it was then at its highest. The long, mild fall in prices is mostly missing. Economists also disagree about the main cause. Some point to the banks, others to timid policy, and others to a population that was getting older and working less.",
     "shocks": {

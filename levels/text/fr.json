@@ -310,7 +310,7 @@
       "shortages": {
         "name": "Les pénuries",
         "situation": "Dans la première histoire, la hausse vient surtout de pièces manquantes, de ports bloqués et d’une énergie chère.",
-        "goal": "Gardez l’[[inflation]] sous 2,4 % à partir de 2024, et le [[unemployment]] sous 4,7 % tout au long de la partie.",
+        "goal": "Gardez l’[[inflation]] sous 2,5 % à partir de 2024, et le [[unemployment]] sous 4,8 % tout au long de la partie.",
         "predict": [
           {
             "question": "Imaginez que vous montez le taux à 5 % au printemps 2021, un an avant la vraie banque centrale. Que devient la flambée ?",
@@ -324,13 +324,13 @@
           }
         ],
         "won": "Vous avez fait baisser l’inflation sans détruire beaucoup d’emplois. Essayez maintenant les mêmes décisions dans la seconde histoire.",
-        "lost": "Si le chômage est monté trop haut, vous avez agi trop tôt, trop fort ou trop longtemps contre une flambée qui allait surtout passer. Si l’inflation est restée trop haute, le taux est resté trop bas trop longtemps.",
-        "hint": "Montez le taux à 5 % au printemps 2022, et ramenez-le à 3 % au milieu de 2023."
+        "lost": "Si le chômage est monté trop haut, le taux est resté trop haut trop longtemps contre une flambée qui allait surtout passer. Si l’inflation est restée trop haute, le taux est resté trop bas trop longtemps.",
+        "hint": "Montez le taux à 5 % pendant un an environ, puis ramenez-le à 3 %."
       },
       "shoppers": {
         "name": "Les acheteurs",
         "situation": "Dans la seconde histoire, la hausse vient bien plus des achats des gens. Les pénuries sont toujours là.",
-        "goal": "Le même objectif : une inflation sous 2,4 % à partir de 2024, et un chômage sous 4,7 % tout au long de la partie.",
+        "goal": "Le même objectif : une inflation sous 2,5 % à partir de 2024, et un chômage sous 4,8 % tout au long de la partie.",
         "predict": [
           {
             "question": "En 2022, quel chiffre vous montre que l’histoire est différente ?",
@@ -343,12 +343,12 @@
             "why": "Les deux histoires donnent une inflation d’environ 8 %. Mais quand les gens achètent beaucoup, les entreprises embauchent tous ceux qu’elles trouvent, donc le chômage baisse davantage."
           }
         ],
-        "won": "Vous avez refroidi les dépenses tôt, avant que les gens s’habituent à une forte inflation.",
-        "lost": "Si l’inflation est restée trop haute, vous avez agi trop tard : ici, les gens ont continué d’acheter, et les prix de monter après la fin des pénuries. Si le chômage est monté trop haut, vous avez gardé un taux élevé trop longtemps.",
-        "hint": "Montez le taux à 5 % dès le début des pénuries en 2021, et ramenez-le à 3 % début 2023."
+        "won": "Vous avez gardé un taux élevé assez longtemps pour refroidir les dépenses, et pas seulement jusqu’à la fin des pénuries.",
+        "lost": "Si l’inflation est restée trop haute, vous avez relâché trop tôt : ici, les gens ont continué d’acheter, et les prix de monter après la fin des pénuries. Si le chômage est monté trop haut, vous avez gardé un taux élevé trop longtemps.",
+        "hint": "Montez le taux à 5 % en 2021, gardez-le environ deux ans, puis ramenez-le à 3 %."
       }
     },
-    "why": "Les mêmes décisions donnent des résultats opposés. Monter le taux au printemps 2021 coûte trop d’emplois dans la première histoire, et c’est nécessaire dans la seconde. Attendre le printemps 2022 marche dans la première, et arrive trop tard dans la seconde. À l’époque, personne ne pouvait être sûr de la bonne histoire. L’emploi donne un indice, car des dépenses en plus en créent, et des pénuries non. Les économistes débattent encore du mélange. Beaucoup pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
+    "why": "Les mêmes décisions donnent des résultats opposés. Montez le taux à 5 % au printemps 2021. Dans la première histoire, un an suffit, et deux ans coûtent trop d’emplois. Dans la seconde, un an est trop court, et deux ans marchent. Les pénuries finissent toutes seules, mais un marché du travail trop tendu doit être refroidi. Dans ce modèle, la durée du taux élevé compte plus que la date de départ. Dans la réalité, les économistes se demandent encore si la Réserve fédérale a commencé trop tard. À l’époque, personne ne pouvait être sûr de la bonne histoire. L’emploi donne un indice, car des dépenses en plus en créent, et des pénuries non. Les économistes débattent encore du mélange. Beaucoup pensent que les deux ont compté : surtout les pénuries et l’énergie au début, puis davantage le manque de main-d’œuvre.",
     "real": "Dans la réalité, l’inflation américaine a culminé à 9,1 % en juin 2022. La Réserve fédérale a fait passer son taux de presque 0 % en mars 2022 à plus de 5 % à l’été 2023. L’inflation était alors revenue vers 3 %, et le chômage est resté sous 4 %.",
     "leftOut": "Le jeu commence comme si l’emploi s’était déjà remis de la pandémie, alors qu’environ 6 % des travailleurs étaient encore au chômage début 2021. Séparer les causes en deux histoires nettes est une simplification de notre part : personne ne peut observer le vrai mélange. Beaucoup de pays ont connu la même flambée avec bien moins de dépenses publiques, ce qui est l’un des arguments en faveur des pénuries.",
     "shocks": {
@@ -377,8 +377,8 @@
       "easing": "Automne 2022. Les ports se vident, et l’essence coûte moins cher."
     },
     "compare": {
-      "early": "Monter à 5 % au printemps 2021",
-      "late": "Monter à 5 % au printemps 2022"
+      "short": "5 % pendant un an, dès le printemps 2021",
+      "long": "5 % pendant deux ans, dès le printemps 2021"
     },
     "who": {
       "rate": "Réserve fédérale"
@@ -561,7 +561,7 @@
       }
     },
     "why": "La même baisse des prix peut vouloir dire des choses opposées, alors regardez l’emploi. Quand les choses deviennent moins chères à faire, les gens y gagnent. Quand les gens cessent d’acheter, les prix et l’emploi baissent ensemble, et c’est cette baisse-là que craignent les banques centrales. La première ville aurait-elle quand même dû baisser son taux à 0 % ? C’était possible : la comparaison montre des prix stables et plus de gens au travail. La Réserve fédérale a penché de ce côté à la fin des années 1990. Des progrès rapides gardaient l’inflation basse, donc elle a laissé le chômage descendre vers 4 % avant de beaucoup relever son taux. Mais c’est un choix, pas un sauvetage, et il ne reste alors plus de marge pour baisser le taux quand une vraie crise arrive. Ne vous fiez pas à la seule [[gdp-growth]]. Elle dit à quel rythme la production augmente, pas s’il y en a assez. Si vous laissez les familles inquiètes sans aide, la croissance revient à 2 %, son rythme normal, en quelques années, mais le chômage reste proche de 9 % : le terrain perdu n’est pas rattrapé. L’histoire a connu les deux sortes de baisse. À la fin du XIXe siècle, les prix ont lentement baissé pendant une vingtaine d’années au Royaume-Uni et aux États-Unis, alors que la production continuait d’augmenter. Au début des années 1930, ils ont chuté vite, et des millions de gens ont perdu leur emploi.",
-    "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
+    "leftOut": "Même la baisse sans danger a un coût qui manque ici. Quand les prix et les salaires baissent, les anciennes dettes ne changent pas, donc elles deviennent plus dures à rembourser. C’est ce qui mettait en colère les fermiers américains des années 1890. Les niveaux sur la dette tiennent compte de cet effet. La première ville n’est d’ailleurs à l’abri que tant que les gens croient à des prix à peu près stables. S’ils s’attendaient à des baisses de plus en plus rapides avec un taux resté à 2 %, les prêts coûteraient de plus en plus cher en termes réels, et des emplois disparaîtraient. Enfin, de nouvelles machines devraient permettre à la ville de produire plus, ce que le modèle laisse de côté. Certains économistes jugent d’ailleurs toute déflation risquée, car le taux ne peut pas passer sous zéro pour combattre une crise.",
     "shocks": {
       "machines": {
         "name": "Nouvelles machines",
@@ -597,7 +597,7 @@
   },
   "borrowed-houses": {
     "title": "Maisons à crédit",
-    "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques, mais le Parlement ne les paiera qu’une fois, pendant cinq ans.",
+    "situation": "Ici, les familles ont déjà beaucoup de dettes, et le [[house-prices]] va s’envoler. La banque centrale règle le taux toute seule tant que vous n’y touchez pas. Vous pouvez aussi ajouter des dépenses publiques, qui s’ajoutent à la [[public-debt]].",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 8 % pendant les douze années, et l’[[inflation]] sous 4 %. Presque tout ce qui tourne mal commence avec le boom.",
@@ -614,12 +614,12 @@
           }
         ],
         "won": "Vous avez empêché la crise d’être aussi profonde qu’elle aurait pu l’être, et les gens l’ont quand même sentie pendant des années.",
-        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques doivent donc aider, et pendant plusieurs années. Si vous les avez utilisées pendant le boom, elles se sont arrêtées au moment où il les fallait le plus.",
+        "lost": "Regardez ce qui se passe après le retournement des prix des logements. Le taux arrive vite à zéro alors que les familles remboursent encore leurs dettes. Les dépenses publiques peuvent donc aider, et pendant plusieurs années. Si vous les avez arrêtées à la fin du boom, elles ont manqué au moment où il les fallait le plus.",
         "hint": "Ajoutez 3 % de dépenses publiques quand les acheteurs s’inquiètent, en année 6, et gardez-les."
       }
     },
-    "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix. Pour les dépenses publiques aussi, le moment compte. Pendant un boom, la ville tourne déjà à plein régime, donc dépenser plus fait surtout monter les prix et le taux de la banque centrale. Pendant une crise, des travailleurs et des commerces sont à l’arrêt, et le même argent les remet au travail.",
-    "leftOut": "Ici aussi, les banques perdent de l’argent, et les prêts deviennent plus chers. Ce tableau ne le montre pas, car c’est le sujet du niveau suivant. En vrai, un État peut voter d’autres dépenses plus tard, même si c’est rarement rapide ou facile. Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
+    "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, et des acheteurs qui croient que la hausse va durer paient encore plus cher. Quand ils baissent, tout cela tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix. Pour les dépenses publiques aussi, le moment compte. Pendant un boom, la ville tourne déjà à plein régime, donc dépenser plus fait surtout monter les prix et le taux de la banque centrale. Pendant une crise, des travailleurs et des commerces sont à l’arrêt, et le même argent les remet au travail. Dépenser de la première à la dernière année garde ici le chômage encore plus bas, en partie parce que la banque centrale répond par un taux plus haut et que les familles empruntent moins. Mais la [[public-debt]] augmente de 32 % de la production d’une année, au lieu de 19 % si vous attendez la crise. Préférer l’un ou l’autre est un choix, et les économistes ne sont pas d’accord sur le niveau où une dette devient trop lourde.",
+    "leftOut": "Ici aussi, les banques perdent de l’argent, et les prêts deviennent plus chers. Ce tableau ne le montre pas, car c’est le sujet du niveau suivant. Ici, prêter plus ne fait pas monter les prix des logements à soi seul. En vrai, c’est probablement le cas, même si les économistes débattent de l’ampleur. Les dépenses publiques commencent et s’arrêtent aussi le jour où vous le décidez, ce qui est rarement aussi rapide ou facile. Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
@@ -637,7 +637,8 @@
     "compare": {
       "leave": "Laisser faire la banque centrale",
       "low-debt": "Même boom, peu de dettes",
-      "spending": "Dépenses publiques après le boom"
+      "spending": "Dépenses publiques après le boom",
+      "always": "Dépenses publiques dès le début"
     },
     "who": {
       "rate": "Banque centrale",
@@ -649,7 +650,7 @@
     "situation": "La hausse des prix des maisons s’achève, et bientôt des familles ne pourront plus rembourser leurs prêts. Les banques paient ces pertes avec leur propre argent, leurs [[bank-capital]]. La banque centrale fixe le taux toute seule, et vous pouvez apporter de l’argent frais aux banques, une seule fois.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 8 % jusqu’à la fin. Votre aide dure un an : choisissez bien le moment.",
+        "goal": "Gardez le [[unemployment]] sous 8 % jusqu’à la fin. Votre aide vient une seule fois et dure un an.",
         "predict": [
           {
             "question": "Plus tard dans la crise, imaginez que la banque centrale baisse son taux jusqu’à 0 %. Que devient le taux que les familles et les entreprises paient sur leurs prêts ?",
@@ -662,13 +663,13 @@
             "why": "Les banques ajoutent quelque chose au taux de la banque centrale. Quand leur coussin s’amincit, elles prêtent moins et ajoutent davantage, ce qui annule vite presque toute votre baisse."
           }
         ],
-        "won": "Vous avez regarni le coussin au moment où il se vidait. Les banques ont pu continuer à prêter, et le taux bas de la banque centrale est arrivé jusqu’aux gens.",
-        "lost": "Surveillez le coussin des banques pour choisir le moment. C’est l’aide tardive qui sert le moins : quand le coussin est presque vide, les banques ont déjà cessé de prêter, et le taux bas de la banque centrale n’arrive plus jusqu’aux gens. Une aide très précoce vaut bien mieux que rien, mais une partie se perd, car des banques qui se sentent solides versent l’argent en trop à leurs propriétaires.",
-        "hint": "Attendez la nouvelle des premiers prêts impayés, puis apportez aussitôt des fonds propres aux banques."
+        "won": "Vous avez regarni le coussin avant qu’il soit vide. Les banques ont pu continuer à prêter, et le taux bas de la banque centrale est arrivé jusqu’aux gens.",
+        "lost": "C’est l’aide tardive qui sert le moins : quand le coussin est presque vide, les banques ont déjà cessé de prêter, et le taux bas de la banque centrale n’arrive plus jusqu’aux gens. L’aide la plus utile arrive avant les pertes, même si les banques disent encore que tout va bien.",
+        "hint": "Apportez tôt des fonds propres aux banques. N’attendez pas que les pertes aient vidé le coussin."
       }
     },
     "why": "La banque centrale fixe un taux, mais les gens paient le [[loan-cost]]. En temps normal, les deux vont ensemble. Quand les banques ont trop perdu, elles n’osent plus prêter, et les baisses de la banque centrale restent bloquées là. Apporter des fonds propres aux banques, c’est-à-dire un [[bank-rescue]], est impopulaire, car elles ont contribué au problème. Le but est de protéger les commerces et les familles qui dépendent du crédit, et on peut quand même faire payer les propriétaires des banques.",
-    "leftOut": "Ici, rien n’empêche les banques de distribuer votre argent. Depuis la crise de 2008, des règles internationales limitent ces versements quand le coussin d’une banque devient mince, et permettent d’en exiger un plus épais pendant un boom. En vrai, mieux vaut donc renforcer le coussin tôt. Dans ce modèle, l’argent public marche toujours, et personne ne demande qui doit payer. En vrai, sauver les banques peut leur apprendre que quelqu’un les sauvera toujours. C’est l’[[moral-hazard]]. Il est aussi difficile de connaître les pertes sur le moment : ici, vous lisez l’état du coussin sur un cadran.",
+    "leftOut": "Ici, les banques gardent tout l’argent que vous leur donnez. En vrai, elles peuvent en verser une partie à leurs propriétaires, comme beaucoup l’ont fait juste avant 2008. Depuis cette crise, des règles internationales limitent ces versements quand un coussin devient mince, et permettent d’en exiger un plus épais pendant un boom. Dans ce modèle, l’argent public marche toujours, et personne ne demande qui doit payer. En vrai, sauver les banques peut leur apprendre que quelqu’un les sauvera toujours. C’est l’[[moral-hazard]]. Il est aussi difficile de connaître les pertes sur le moment : ici, vous lisez l’état du coussin sur un cadran.",
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
@@ -693,7 +694,7 @@
   },
   "queue": {
     "title": "La file d’attente",
-    "situation": "Une banque prête presque tout votre argent et ne garde que peu de billets. Et si tout le monde voulait le sien le même jour ? Vous pouvez prêter des liquidités aux banques pendant deux ans, ou leur apporter de nouveaux fonds propres.",
+    "situation": "Une banque prête presque tout votre argent et ne garde que peu de billets. Et si tout le monde voulait le sien le même jour ? Vous pouvez prêter des liquidités aux banques, ou leur apporter de nouveaux fonds propres.",
     "rounds": {
       "sound": {
         "name": "Des banques saines",
@@ -718,16 +719,16 @@
       "broke": {
         "name": "Des banques ruinées",
         "situation": "Les banques de cette ville ont déjà perdu presque tous leurs fonds propres. La même rumeur se répand, et cette fois elle dit vrai.",
-        "goal": "Gardez le [[unemployment]] sous 7 % tout au long de la partie.",
+        "goal": "Gardez le [[unemployment]] sous 6,5 % tout au long de la partie.",
         "predict": [
           {
-            "question": "Vous prêtez à ces banques toutes les liquidités qu’il leur faut pendant deux ans. Est-ce assez ?",
+            "question": "Vous prêtez à ces banques toutes les liquidités qu’il leur faut, aussi longtemps qu’il le faut. Est-ce assez ?",
             "options": [
               "Oui, comme dans la première ville",
-              "Non, les ennuis reviennent à la fin des prêts"
+              "Non, elles paient les épargnants mais ne prêtent presque plus, et l’emploi souffre pendant des années"
             ],
             "answer": 1,
-            "why": "Un prêt doit être remboursé, donc il ne compense pas une perte. Quand il prend fin, les banques sont toujours fragiles, et les gens le savent."
+            "why": "Un prêt doit être remboursé, donc il ne compense pas une perte. Il fait gagner du temps. Tant que les banques n’ont pas lentement regagné ce qu’elles ont perdu, elles prêtent peu et plus cher."
           }
         ],
         "won": "Vous leur avez donné des liquidités pour survivre à la file d’attente, et des fonds propres pour se rétablir.",
@@ -828,7 +829,7 @@
           }
         ],
         "won": "Vous avez fait mieux que l’histoire, avec l’avantage de savoir ce qui allait arriver.",
-        "lost": "Aidez les banques avant la panique. Les fonds propres n’arrivent qu’une fois : apportés des années à l’avance, ils aident encore, mais moins, car les banques en versent une partie à leurs propriétaires avant les pertes. Garantissez les banques quand la panique arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
+        "lost": "Aidez les banques avant la panique. Les fonds propres n’arrivent qu’une fois, et ils servent le plus quand ils sont là avant les pertes. Garantissez les banques quand la panique arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
         "hint": "Apportez des fonds propres aux banques en août 2007, et activez la garantie quand Lehman Brothers fait faillite."
       }
     },
@@ -888,13 +889,13 @@
           }
         ],
         "won": "Vous avez gardé les banques debout et les commerces ouverts, et une mauvaise récession est restée une mauvaise récession.",
-        "lost": "Aucun outil ne suffit seul : il faut une garantie et des fonds propres pour les banques, et des dépenses publiques pour les commerces. Le moment compte aussi, car les fonds propres durent un an et les dépenses quatre. Si vous lancez les deux dès le premier mois, les banques distribuent une partie des fonds propres avant les pertes, et les dépenses s’arrêtent avant que les familles aient fini de rembourser. Trop tard, les banques ont déjà fait faillite.",
+        "lost": "Aucun outil ne suffit seul : il faut une garantie et des fonds propres pour les banques, et des dépenses publiques pour les commerces. Le moment compte aussi : trop tard, les banques ont déjà fait faillite.",
         "hint": "À l’automne 1930, activez la garantie, apportez des fonds propres aux banques et ajoutez 3 % de dépenses publiques."
       }
     },
     "why": "Le krach de 1929 ne devait pas forcément devenir la Grande Dépression. Le pire est venu après, quand des vagues de [[bank-run|paniques bancaires]] ont fermé des banques sans que personne les arrête. Chaque fermeture privait toute une ville d’épargne et de prêts. La plupart des économistes voient aujourd’hui dans cette absence de protection une cause majeure. En 2002, Ben Bernanke, alors à la Réserve fédérale, qu’il a ensuite dirigée pendant la crise de 2008, a dit à propos de la Dépression : « C’est nous qui l’avons causée. » Il a promis de ne pas recommencer.",
     "real": "Dans la réalité, le chômage est passé d’environ 4 % à 25 % en 1933. La production a baissé de 29 % et les prix à la consommation de 25 %. Quelque 7 000 banques ont fait faillite, presque un tiers du total. L’assurance des dépôts a été créée en 1933.",
-    "leftOut": "Ce que vous dépensez s’ajoute à la [[public-debt]], mais dans ce modèle personne ne craint de ne pas être remboursé, et personne n’a besoin d’approuver vos plans. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. L’[[gold-standard]] manque aussi. Il limitait ce que beaucoup de banques centrales pouvaient faire, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
+    "leftOut": "Ce que vous dépensez s’ajoute à la [[public-debt]], mais dans ce modèle personne ne craint de ne pas être remboursé, et personne n’a besoin d’approuver vos plans. En 1929, la plupart de ces outils n’existaient pas. C’est aussi le niveau où le modèle est le plus loin du compte : son pic est environ la moitié du vrai, et les prix baissent à peine. En réalité, les prix se sont effondrés, donc les dettes sont devenues bien plus lourdes, et même un taux de 0 % coûtait cher. Le modèle contient ces deux effets, mais ils restent faibles car ses prix baissent à peine. L’[[gold-standard]] manque aussi. Il limitait ce que beaucoup de banques centrales pouvaient faire, et les pays qui l’ont quitté plus tôt se sont remis plus tôt. Manquent encore les guerres commerciales et les crises à l’étranger. Le boom des actions et des terres apparaît ici comme un boom immobilier.",
     "shocks": {
       "optimism": {
         "name": "Boom des années 20",
@@ -931,7 +932,7 @@
         "goal": "Observez ce qui se passe quand les pertes sont cachées.",
         "predict": [
           {
-            "question": "Les banques cachent leurs pertes. Les premières années, que devient le chômage, par rapport à des pertes reconnues tout de suite ?",
+            "question": "Les banques cachent leurs pertes. Les premières années, que devient le chômage, par rapport à des pertes reconnues tout de suite, sans aide ?",
             "options": [
               "Il est plus bas",
               "Il est plus haut",
@@ -958,12 +959,12 @@
             "why": "Les prêts ne vont plus à des entreprises sans avenir, mais à de nouvelles. Il faut des années pour que cela se voie."
           }
         ],
-        "won": "Le début a été plus dur, puis le pays a grandi plus vite qu’avec des pertes cachées.",
+        "won": "Les banques ont pu encaisser leurs pertes, puis le pays a grandi plus vite qu’avec des pertes cachées. Plus vous les avez renforcées tôt, moins il en a coûté d’emplois.",
         "lost": "Reconnaître les pertes vide le coussin des banques. Si personne ne le regonfle vite, elles cessent de prêter et bien plus de gens perdent leur emploi.",
         "hint": "Apportez des fonds propres aux banques dès la première année."
       }
     },
-    "why": "Cacher les pertes étale la douleur sur de longues années. Les entreprises qui vivent de prêts qu’elles ne peuvent pas rembourser sont appelées des zombies : elles occupent des gens, mais privent aussi de bras et d’argent celles qui pourraient grandir. Reconnaître les pertes fait plus mal tout de suite, et ne marche que si quelqu’un reconstitue les [[bank-capital]] des banques. C’est un vrai choix entre des emplois maintenant et de la croissance plus tard, et non un piège avec une seule bonne réponse.",
+    "why": "Cacher les pertes étale la douleur sur de longues années. Les entreprises qui vivent de prêts qu’elles ne peuvent pas rembourser sont appelées des zombies : elles occupent des gens, mais privent aussi de bras et d’argent celles qui pourraient grandir. Reconnaître les pertes ne marche que si quelqu’un reconstitue les [[bank-capital]] des banques, et la vitesse compte. Renforcées tout de suite, les banques continuent de prêter et peu d’emplois disparaissent. Après un an ou deux d’attente, bien plus de gens perdent leur emploi avant que la croissance revienne. Le plus dur est donc politique : l’État doit payer avant que la plupart des gens voient les dégâts.",
     "real": "Dans la réalité, le chômage japonais a monté lentement, d’environ 2 % en 1990 à plus de 5 % en 2002. Plusieurs banques et maisons de courtage ont fait faillite en novembre 1997, et les grands sauvetages publics des banques sont venus ensuite. Les prix à la consommation ont légèrement baissé pendant des années à partir de la fin des années 1990.",
     "leftOut": "Ce que les pertes cachées coûtent en croissance est une supposition de notre part, donc fiez-vous au sens et non à la taille. Dans ce modèle, le chômage est redescendu en 2002, alors qu’en réalité il était alors au plus haut. La longue et légère baisse des prix manque presque entièrement. Les économistes ne sont pas non plus d’accord sur la cause principale. Certains accusent les banques, d’autres une politique trop timide, et d’autres une population qui vieillissait et travaillait moins.",
     "shocks": {

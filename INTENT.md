@@ -56,7 +56,8 @@ The owner can change any of these. Some they have seen without objecting, but no
 - The second goal in 2008, inflation below 4%. Without it, holding rates at 0% forever would win.
 - Where leaving things alone is right, there are two ways to respect the owner's rule above. If someone could really have made the mistake, start with it (the bad harvest: the rate was raised in a panic). If no choice is clearly a mistake, make it a round to watch (the first town in Falling prices, where 2% and 0% can both be defended). Never add a limit only to have something to lose.
 - From level 3, the results put every run side by side: highest unemployment, final inflation, production in total and public debt. They are shown, not scored. Scoring production alone would reward runaway inflation, and economists don't agree on a level where public debt becomes dangerous.
-- Giving all the help at once in the first month wins only where acting fast and fully is the lesson. A game test lists those rounds with the reason for each. In Borrowed houses, public spending comes once, for five years, so it has to be saved for the slump.
+- A game test lists the rounds where all the help in the first month wins, with the reason for each. A new one is a prompt to look again, not a reason to add a limit. In Borrowed houses, spending all along wins with less unemployment and more public debt than waiting for the slump, and the results show both.
+- The 2021 surge compares the same rise held for one year and for two. An earlier version compared an early long rise with a late short one, and wrongly credited the date.
 - Leaving the rate at 0% wins level 1. Level 2 shows what that costs.
 
 ## How the parts fit
