@@ -35,7 +35,7 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "falling-prices/goods": [],
   "falling-prices/spending": [[0.5, { spending: 5 }]],
   "borrowed-houses/main": [[0, { spending: 3 }]],
-  "cushion/main": [[7, { rescue: 4 }]],
+  "cushion/main": [[6.3, { rescue: 2 }]],
   "queue/sound": [[0.33, { emergencyCash: 0.8 }]],
   "queue/broke": [[0.4, { rescue: 4 }], [0.6, { emergencyCash: 0.8 }]],
   "london-1866/main": [[1866.5, { emergencyCash: 0.8 }]],
