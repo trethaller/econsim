@@ -10,7 +10,7 @@
   import { flows, inks, links } from "./paint.ts";
   import type { Ink } from "./paint.ts";
 
-  let { session: s, names, column: wide, pulse }: { session: Session; names: (id: string) => string; column: number; pulse: boolean } = $props();
+  let { session: s, names, column: wide, pulse, quiet }: { session: Session; quiet: boolean; names: (id: string) => string; column: number; pulse: boolean } = $props();
   const column = $derived(s.parts.some((p) => p.lever) ? wide : 0);
   let W = $state(0), H = $state(0), el: HTMLDivElement, still: HTMLCanvasElement, moving: HTMLCanvasElement;
   const shocks = $derived(s.round.shocks), outside = $derived(new Set(shocks.map((x) => x.id)));
@@ -48,7 +48,7 @@
     <div class="tag" class:faint={focus && focus !== w.link.from && focus !== w.link.to} style="left:{x}px;top:{y}px"><svg viewBox="0 0 18 12"><path d="M2 11A7 7 0 0 1 16 11M9 11L13 5" fill="none" stroke="currentColor" stroke-width="2" /></svg>{t(`change.${w.link.change}`)}</div>
   {/each}
   {#each nodes as n (n.id)}
-    {#if n.control}<Control box={n} session={s} name={names(n.id)} pulse={pulse && n.part.lever === "rate"} />{:else}<Card box={n} session={s} name={names(n.id)} outside={outside.has(n.id)} />{/if}
+    {#if n.control}<Control box={n} session={s} name={names(n.id)} pulse={pulse && n.part.lever === "rate"} />{:else}<Card box={n} session={s} name={names(n.id)} outside={outside.has(n.id)} {quiet} />{/if}
   {/each}
   {#if s.parts.length <= 5}<div class="signs" style="left:{column + 18}px"><Key session={s} /></div>{/if}
 </div>

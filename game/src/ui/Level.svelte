@@ -30,6 +30,7 @@
   let width = $state(innerWidth);
   const column = $derived(Math.round(Math.max(188, Math.min(204, width * 0.142))));
   onDestroy(() => s.destroy());
+  const quiet = $derived(step === "brief" || step === "guess");
   const names = (id: string) => text.shocks[id]?.name ?? label(id);
   const questions = $derived(words.predict ?? []), last = $derived(index === level.rounds.length - 1);
 
@@ -67,7 +68,7 @@
   </header>
   <div class="mid">
     <div class="stage">
-      {#key s}<Board session={s} {names} {column} pulse={step === "play" && coach === 1} />{/key}
+      {#key s}<Board session={s} {names} {column} {quiet} pulse={step === "play" && coach === 1} />{/key}
       {#if step === "play"}
         {#if s.rewinds && !s.done && !s.playing}<div class="bar quiet"><p>{t("looking-back")}</p></div>{/if}
       {:else}
@@ -80,13 +81,13 @@
               <div class="aim"><h3>{t("goal")}</h3><p><Rich text={words.goal} /></p></div>
               <div class="acts"><button class="btn main" onclick={onward}>{t(questions.length ? "next" : "begin")}</button></div>
             {:else if step === "guess"}
-              <p class="kick">{t("first-guess")}</p><h2 class="ask"><Rich text={questions[q].question} /></h2>
+              <h2 class="ask"><Rich text={questions[q].question} /></h2>
               <div class="options">{#each questions[q].options as o, i}<button aria-pressed={guesses[q] === i} onclick={() => guess(i)}>{o}</button>{/each}</div>
               <div class="acts"><button class="btn" onclick={() => (q ? q-- : (step = "brief"))}>{t("back")}</button><button class="btn main" disabled={guesses[q] === undefined} onclick={onward}>{t(q < questions.length - 1 ? "next" : s.watching ? "begin-watch" : "begin")}</button></div>
             {:else}
               <h2>{t(s.watching ? "watched" : s.won ? "won" : "lost")}</h2>
               <div class="cols"><div>
-                {#if !s.watching}<div class="goals"><Goals session={s} {names} meters={false} /></div>{/if}
+                {#if !s.watching && !s.won}<div class="goals"><Goals session={s} {names} meters={false} /></div>{/if}
                 {#if !s.watching}<p><Rich text={(s.won ? words.won : words.lost) ?? ""} /></p>{#if !s.won && misses > 1 && words.hint}<p><b>{t("hint")}</b> <Rich text={words.hint} /></p>{/if}{/if}
                 {#each questions as x, i}{#if guesses[i] !== undefined}<h3>{t("your-guess")}</h3><p>{guesses[i] === x.answer ? t("guess-right") : t("guess-wrong", { a: x.options[guesses[i]], b: x.options[x.answer] })} <Rich text={x.why} /></p>{/if}{/each}
               </div>
@@ -98,7 +99,7 @@
         </div>
       {/if}
     </div>
-    <Panel session={s} {text} {names} />
+    <Panel session={s} {text} {names} {quiet} />
   </div>
   <Dock covered={step === "play" && !!(s.news || s.missed || coach || tip)} blocked={step !== "play"} session={s} {text} {names} {column} nudge={step === "play" && !s.playing && !s.done && !s.news && (coach === 2 || (!coach && s.now === s.playMonth))} onplay={press} onresults={() => (step = "results")} onrestart={restart} />
   {#if step === "play"}

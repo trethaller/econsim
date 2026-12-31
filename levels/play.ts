@@ -75,7 +75,7 @@ const japanHides = cases.japan1990;
 const japanAdmits: Level = { ...without(cases.japan1990, "rescue", "spending"), settings: { ...cases.japan1990.settings, honesty: 2 } };
 
 export const levels: PlayLevel[] = [
-  { id: "slow-tap", act: 1, rounds: [{ id: "main", level: slowTap, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "gdpGrowth"],
+  { id: "slow-tap", act: 1, rounds: [{ id: "main", level: slowTap, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment"],
     shocks: [{ id: "employer", input: "demand", icon: "employer" }], news: [{ id: "cutback", at: 0.75 }, { id: "recovery", at: 3 }],
     // The factory starts paying less at 0.25 and the news comes at 0.75: cutting at the very start would cancel the shock and hide the delay.
     // Prices are switched off here, so an endless 0% also wins. The next level shows what it costs. A goal against it could not be explained on this board.

@@ -2,11 +2,11 @@
   // One dial, tank or pie, drawn in a box from -50 to 50. Round ones have a radius of 40.
   import { fill, toDial } from "../lib/parts.ts";
   import type { Part, Snap } from "../lib/parts.ts";
-  let { part, snap, glide = 0 }: { part: Part; snap: Snap; glide?: number } = $props();
+  let { part, snap, ahead, glide = 0 }: { part: Part; snap: Snap; /** The same a year later, for the white pointer. */ ahead?: Snap; glide?: number } = $props();
 
   const R = 40, TURN = 120, TW = 33, TH = 40; // TURN: degrees each side of the top. TW, TH: half the width and height of a tank
   const v = $derived(part.value(snap)), q = $derived(toDial(part, v)), off = $derived((v - part.normal) / part.swing);
-  const aim = $derived(part.aim?.(snap)), away = $derived(aim !== undefined && Math.abs(aim - v) > part.swing * 0.015);
+  const aim = $derived(ahead && part.value(ahead)), away = $derived(aim !== undefined && Math.abs(aim - v) > part.swing * 0.015);
   const colour = $derived(Math.abs(off) < 0.02 ? "var(--dim)" : off > 0 ? "var(--up)" : "var(--down)");
   const pt = (deg: number, r: number) => { const a = ((deg - 90) * Math.PI) / 180; return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`; };
   const arc = (a: number, b: number, r: number) => { const [s, e] = a < b ? [a, b] : [b, a]; return `M${pt(s, r)}A${r} ${r} 0 ${e - s > 180 ? 1 : 0} 1 ${pt(e, r)}`; };

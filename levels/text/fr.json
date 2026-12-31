@@ -1,7 +1,7 @@
 {
   "slow-tap": {
     "title": "L’usine",
-    "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Tout est calme, jusqu’au jour où la plus grande usine a des ennuis.",
+    "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Un jour, la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 6,2 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %.",
@@ -17,12 +17,12 @@
             "why": "Une baisse des taux met environ un an à changer les dépenses, et les entreprises attendent encore environ six mois avant d’embaucher ou de licencier. Pendant un temps, le chômage dépend encore de ce qui s’est passé avant votre baisse."
           }
         ],
-        "won": "Vous avez agi alors que le chômage semblait encore presque normal, donc la baisse du taux a eu le temps d’agir. Pourquoi ne pas garder le taux à 0 % pour toujours ? Les prix sont désactivés dans cette ville, donc on ne voit pas ce que cela coûte. Le niveau suivant le montre.",
+        "won": "Vous avez agi avant que le chômage monte trop, donc la baisse du taux a eu le temps d’agir. Pourquoi ne pas garder le taux à 0 % pour toujours ? Les prix finiraient par monter. Ce niveau ne le montre pas, mais le suivant oui.",
         "lost": "Agissez dès que la nouvelle tombe. Chaque mois d’attente retarde l’effet de la baisse.",
         "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe."
       }
     },
-    "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit élevé, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
+    "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit élevé, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois.",
     "leftOut": "Les vraies banques centrales l’apprennent tard elles aussi, et elles doivent en plus deviner combien de temps cela va durer.",
     "shocks": {
       "employer": {

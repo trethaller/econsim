@@ -21,8 +21,6 @@ export interface Part {
   digits: number;
   sign?: boolean;
   unit?: string;
-  /** Where the value is heading if every push stays as it is. */
-  aim?: (s: Snap) => number;
   reacts?: 1 | 2 | 3 | 4;
   lever?: LeverKey;
   metric?: Metric;
@@ -49,29 +47,26 @@ export function metricPart(m: Metric, c: Config, start: Snap): Part {
   const n = normalSnap(c), e = c.settings, k = c.shared;
   const base = { id: CONCEPT[m], icon: CONCEPT[m], metric: m, digits: 1 };
   const raw = (s: Snap) => s[m as keyof Snap] as number;
-  const jobless = (output: number) => (output > 0 ? e.normalUnemployment * Math.exp((-k.jobsPerOutput * output) / e.normalUnemployment) : e.normalUnemployment - k.jobsPerOutput * output);
   switch (m) {
     case "rate": return { ...base, kind: "knob", value: raw, normal: n.rate, range: [0, 20], swing: 5, lever: "rate", step: 0.25 };
-    case "output": return { ...base, kind: "needle", value: raw, normal: 0, range: [-10, 10], swing: 6, sign: true, unit: "vs-normal", aim: (s) => s.outputTarget, reacts: 2 };
-    case "unemployment": return { ...base, kind: "pie", value: raw, normal: e.normalUnemployment, range: [0, 100], swing: 3, unit: "of-workers", aim: (s) => jobless(s.output), reacts: 3 };
+    case "output": return { ...base, kind: "needle", value: raw, normal: 0, range: [-10, 10], swing: 6, sign: true, unit: "vs-normal", reacts: 2 };
+    case "unemployment": return { ...base, kind: "pie", value: raw, normal: e.normalUnemployment, range: [0, 100], swing: 3, unit: "of-workers", reacts: 3 };
     case "inflation": return { ...base, kind: "needle", value: raw, normal: e.inflationTarget, range: [-2, 14], swing: 5, reacts: 4 };
-    case "expectedInflation": return { ...base, kind: "needle", value: raw, normal: e.inflationTarget, range: [-2, 14], swing: 5, aim: (s) => s.trust * e.inflationTarget + (1 - s.trust) * s.inflation, reacts: 2 };
+    case "expectedInflation": return { ...base, kind: "needle", value: raw, normal: e.inflationTarget, range: [-2, 14], swing: 5, reacts: 2 };
     case "realRate": return { ...base, kind: "needle", value: raw, normal: e.neutralRate, range: [-8, 12], swing: 5, reacts: 4 };
     case "borrowingRate": return { ...base, kind: "needle", value: raw, normal: n.rate, range: [0, 20], swing: 5, reacts: 4 };
-    case "housePrice": return { ...base, kind: "tank", value: (s) => 100 * s.housePrice, normal: 100, range: [50, 150], swing: 35, digits: 0, unit: "of-normal", reacts: 1,
-      aim: (s) => 100 * Math.exp(-k.houseRateEffect * (s.realRate + s.strainCost + s.panicCost - e.neutralRate) + k.trendChasing * (s.houseTrend + s.x.optimism)) };
-    case "debt": return { ...base, kind: "tank", value: raw, normal: e.normalDebt, range: [0.4 * e.normalDebt, 1.6 * e.normalDebt], swing: 25, digits: 0, unit: "of-gdp", aim: (s) => e.normalDebt * s.housePrice, reacts: 1 };
+    case "housePrice": return { ...base, kind: "tank", value: (s) => 100 * s.housePrice, normal: 100, range: [50, 150], swing: 35, digits: 0, unit: "of-normal", reacts: 1 };
+    case "debt": return { ...base, kind: "tank", value: raw, normal: e.normalDebt, range: [0.4 * e.normalDebt, 1.6 * e.normalDebt], swing: 25, digits: 0, unit: "of-gdp", reacts: 1 };
     // Lenders count the losses they can see coming, so the board does too.
     case "cushion": return { ...base, kind: "tank", value: (s) => 100 * (1 - s.weakness), normal: 100, range: [0, 125], swing: 60, digits: 0, unit: "of-healthy", reacts: 1 };
     case "cashShort": return { ...base, kind: "tank", icon: "cash-or-broke", value: (s) => 100 * s.cashShort, normal: 0, range: [-6, 100], swing: 50, digits: 0, unit: "of-savings", reacts: 4 };
     case "fear": return { ...base, kind: "tank", value: (s) => 100 * (1 - s.fear), normal: 100, range: [0, 118], swing: 50, digits: 0, unit: "staying", reacts: 3 };
-    case "trust": return { ...base, kind: "tank", value: (s) => 100 * s.trust, normal: 100, range: [0, 118], swing: 60, digits: 0, unit: "of-people", reacts: 1,
-      aim: c.parts.trust ? (s) => 100 / (1 + ((s.inflation - e.inflationTarget) / k.trustTolerance) ** 2) : undefined };
+    case "trust": return { ...base, kind: "tank", value: (s) => 100 * s.trust, normal: 100, range: [0, 118], swing: 60, digits: 0, unit: "of-people", reacts: 1 };
     case "bondYield": return { ...base, kind: "needle", value: raw, normal: start.bondYield, range: [0, 14], swing: 3, reacts: 4 };
     case "bondPrice": return { ...base, kind: "needle", value: raw, normal: 100, range: [60, 140], swing: 20, digits: 0, unit: "price", reacts: 4 };
     case "deficit": return { ...base, kind: "needle", value: raw, normal: start.deficit, range: [-8, 12], swing: 4, unit: "of-gdp", reacts: 4 };
     case "publicDebt": return { ...base, kind: "tank", value: raw, normal: start.publicDebt, range: [0, 100], swing: 25, digits: 0, unit: "of-gdp", reacts: 1 };
-    case "gdpGrowth": return { ...base, kind: "needle", value: raw, normal: k.growth, range: [-8, 12], swing: 5, reacts: 4 };
+    case "gdpGrowth": return { ...base, kind: "needle", value: raw, normal: k.growth, range: [-8, 12], swing: 5, unit: "per-year", reacts: 4 };
     case "gdp": return { ...base, kind: "tank", value: raw, normal: 100, range: [40, 200], swing: 40, digits: 0, unit: "of-start", reacts: 1 };
   }
 }
@@ -84,7 +79,7 @@ export function leverPart(l: Exclude<LeverKey, "rate">, limit?: Limit): Part {
 export function shockPart(id: string, input: "demand" | "supply" | "optimism" | "scare", icon: string): Part {
   icon = { spending: "slump", house: "boom", shipping: "shortage", machine: "goods" }[icon] ?? icon;
   const f = input === "optimism" ? 100 : 1, r = { demand: 8, supply: 8, optimism: 40, scare: 5 }[input];
-  return { id, icon, kind: "needle", value: (s) => f * s.x[input], normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, shock: input, unit: { demand: "on-spending", supply: "on-prices", optimism: undefined, scare: undefined }[input] };
+  return { id, icon, kind: "needle", value: (s) => f * s.x[input], normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, shock: input };
 }
 
 /** Position on a scale from -1 (low end) to 1 (high end), with normal in the middle. Stretched near normal so small moves stay visible. */

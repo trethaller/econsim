@@ -12,7 +12,7 @@
   import Chip from "./Chip.svelte";
   import Rich from "./Rich.svelte";
 
-  let { session: s, text, names }: { session: Session; text: LevelText; names: (id: string) => string } = $props();
+  let { session: s, text, names, quiet }: { session: Session; quiet: boolean; text: LevelText; names: (id: string) => string } = $props();
   const p = $derived(s.byId[s.selected] ?? s.parts[0]), snap = $derived(s.snap), e = $derived(s.round.shocks.some((x) => x.id === s.selected) ? undefined : entry(p.id)), v = $derived(p.value(snap)), off = $derived((v - p.normal) / p.swing);
   const strength = (l: Link) => Math.abs(l.push(snap));
   const by = $derived(s.links.filter((l) => l.to === p.id).sort((a, b) => strength(b) - strength(a))), to = $derived(s.links.filter((l) => l.from === p.id && l.to !== p.id));
@@ -21,22 +21,22 @@
 </script>
 
 {#snippet arrows(l: Link)}
-  {@const f = l.push(snap)}{@const n = Math.abs(f) < 0.02 ? 0 : Math.abs(f) < 0.2 ? 1 : Math.abs(f) < 0.5 ? 2 : 3}
+  {@const f = l.push(snap)}{@const n = Math.abs(f) >= 0.02}
   {#if l.steady}<span class="arr" title={t("steady")}>{t("steady")}</span>
-  {:else}<span class="arr" class:u={f > 0} class:d={f < 0} role="img" aria-label={n ? t(f > 0 ? "pushes-up" : "pushes-down", { n }) : t("no-push")}>{#if n}{#each Array(n) as _}<svg viewBox="0 0 12 10"><path d={f > 0 ? "M6 0L12 10H0Z" : "M6 10L0 0H12Z"} fill="currentColor" /></svg>{/each}{:else}<b class="none">=</b>{/if}</span>{/if}
+  {:else}<span class="arr" class:u={n && f > 0} class:d={n && f < 0}>{t(n ? (f > 0 ? "pushes-up" : "pushes-down") : "no-push")}</span>{/if}
 {/snippet}
 
 <aside>
   <header>
     <svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><h2 class:long={names(p.id).length > 11}>{names(p.id)}</h2>
     {#if e || p.id === "gdp" || p.id === "cash-shortage"}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, e ? p.id : p.id === "gdp" ? "gdp-growth" : "cash-or-broke", e ? "" : t(`about.${p.id}`))}>?</button>
-    {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", [t("about.shock"), p.unit ? t(p.shock === "demand" ? "about.demand" : "about.supply") : ""].join(" ").trim())}>?</button>{/if}
+    {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", [t("about.shock"), p.shock === "demand" || p.shock === "supply" ? t(`about.${p.shock}`) : ""].join(" ").trim())}>?</button>{/if}
   </header>
   {#if p.shock}<p class="about">{text.shocks[p.id].about}</p>{/if}
   <dl>
-    <div><dt>{t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
+    <div><dt>{p.shock ? cap(t(`effect.${p.shock}`)) : t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
     {#if p.kind !== "switch" && !p.shock}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
-    {#if p.aim}<div><dt>{t("heading")}</dt><dd>{show(p.aim(snap))}</dd></div>{/if}
+    {#if s.ahead && !quiet && !p.shock && !p.lever && p.metric !== "rate"}<div><dt>{t("heading")}</dt><dd>{show(p.value(s.ahead))}</dd></div>{/if}
     {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)}</dd></div>
     {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>{/if}
   </dl>
@@ -71,7 +71,7 @@
   .notes { margin: 8px 0 2px; padding: 9px 11px; background: var(--bg); border-radius: var(--radius); font-size: 14.5px; line-height: 1.35; color: var(--dim); } .notes p + p { margin-top: 5px; } .notes .btn { width: 100%; margin-top: 7px; font-size: 15px; }
   h3 { font-size: 16px; margin: 11px 0 6px; padding-top: 9px; border-top: 1.5px solid var(--line); }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-bottom: 5px; } .row small { color: var(--dim); font: 600 13px/1 var(--title); }
-  .arr { display: flex; gap: 3px; margin-left: auto; flex: none; color: var(--dim); font: 600 13px/1 var(--title); } .arr.u { color: var(--up); } .arr.d { color: var(--down); } .arr svg { width: 12px; } .none { font-size: 17px; color: var(--dim); }
+  .arr { display: flex; gap: 3px; margin-left: auto; flex: none; color: var(--dim); font: 600 14px/1 var(--title); } .arr.u { color: var(--up); } .arr.d { color: var(--down); }
   .about { font-size: 16px; line-height: 1.38; margin: 0 0 8px; }
   .why { font-size: 15px; line-height: 1.32; color: var(--dim); margin: -1px 0 9px; } .why b { color: var(--ink); }
 </style>

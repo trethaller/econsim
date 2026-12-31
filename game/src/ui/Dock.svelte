@@ -74,7 +74,7 @@
     {#if s.done}<button class="btn" onclick={onresults}>{t("results")}</button>{:else if s.view < s.now}<button class="btn" onclick={() => s.look(s.now)}>{t("to-now")}</button>{/if}
   </div>
   <div class="side" style="width:{SIDE}px">
-    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit && !(p.shock && Math.abs(p.value(s.snap)) < 0.05) ? t(`unit.${p.unit}`) : ""}</span></div></div>
+    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
     {#if lanes.length}<div class="head" style="top:{Math.max(TOP + bigH - 14, 54)}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
     {#each lanes as c, i (c.id)}<div class="cause" style="top:{Math.max(TOP + bigH + 4, 70) + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
   </div>
@@ -96,10 +96,10 @@
         {#if mineToo}<path d={big.line(mineToo, 0)} fill="none" stroke="var(--dim)" stroke-width="2.4" />{/if}
         <path d={big.line(main.slice(0, cut + 1), 0)} fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" />
         <path d={big.line(future, s.now)} fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" />
-        <text x={w + 8} y={big.mid + 5} fill="var(--dim)">{t("normal").toLowerCase()} {p.metric === "bondPrice" ? num(p.normal, 0) : pct(p.normal, p.normal % 1 ? 1 : 0)}</text>
+        <text x={w + 8} y={big.mid + 5} fill="var(--dim)">{#if p.shock}{t(p.shock === "demand" || p.shock === "supply" ? "effect.usual" : "effect.none")}{:else}{t("normal").toLowerCase()} {p.metric === "bondPrice" ? num(p.normal, 0) : pct(p.normal, p.normal % 1 ? 1 : 0)}{/if}</text>
         {#each goals as g}{#each [g.below, g.above] as v}{#if v !== undefined}
           {@const a = g.stat === "end" ? w - 26 : X((g.from - y0) * 12)}
-          <path d="M{a} {big.y(v)}H{w}" stroke="var(--good)" stroke-width="2" stroke-dasharray="8 5" /><text x={w + (s.view > s.total * 0.97 && big.y(v) < 46 ? 26 : 8)} y={big.y(v) + (Math.abs(big.y(v) - big.mid) < 14 ? (big.y(v) < big.mid ? -9 : 18) : 5)} fill="var(--good)">{t("goal-at", { v: p.metric === "bondPrice" ? num(v, 0) : pct(v, v % 1 ? 1 : 0) })}</text>
+          <path d="M{a} {big.y(v)}H{w}" stroke="var(--good)" stroke-width="2" stroke-dasharray="8 5" /><text x={w + (s.view > s.total * 0.97 && big.y(v) < 46 ? 26 : 8)} y={big.y(v) + (Math.abs(big.y(v) - big.mid) < 14 ? (big.y(v) < big.mid ? -9 : 18) : 5)} fill="var(--good)">{t(v === g.below ? "limit.max" : "limit.min", { v: p.metric === "bondPrice" ? num(v, 0) : pct(v, v % 1 ? 1 : 0) })}</text>
         {/if}{/each}{/each}
         {#each lanes as c, i (c.id)}
           {@const l = lane(c, TOP + bigH + 6 + i * row, row - 5, [], cut)}
