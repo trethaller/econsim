@@ -169,8 +169,10 @@
   "effect.none": "none",
   "effect.up": "up",
   "effect.fear": "fear",
-  "unit.per-year": "per year",
+  "unit.per-year": "yearly pace",
   "effect.usual": "unchanged",
   "limit.max": "max {v}",
-  "limit.min": "min {v}"
+  "limit.min": "min {v}",
+  "extra": "extra",
+  "about.gdp-growth": "How fast production is growing right now. The number is what a whole year at this pace would give."
 }

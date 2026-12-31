@@ -42,7 +42,7 @@
       <div class="face">{@render knob()}<span>{num(p.range[0], 0)}</span><span>{num(p.range[1], 0)}</span></div>
       <div class="row">{@render button(-1)}<b class="v" class:snug={text.length === 5} class:tight={text.length > 5}>{text}{#if auto}<small>{t("auto")}</small>{/if}</b>{@render button(1)}</div>
     {:else}
-      <div class="row">{@render button(-1)}{@render knob()}{@render button(1)}</div><b class="v low">{text}{#if auto}<small>{t("auto")}</small>{/if}</b>
+      <div class="row">{@render button(-1)}{@render knob()}{@render button(1)}</div><b class="v low">{text}{#if auto || p.lever === "spending"}<small>{t(auto ? "auto" : "extra")}</small>{/if}</b>
     {/if}
   {/if}
 </div>

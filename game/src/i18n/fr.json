@@ -169,8 +169,10 @@
   "effect.none": "aucun",
   "effect.up": "hausse",
   "effect.fear": "peur",
-  "unit.per-year": "par an",
+  "unit.per-year": "rythme annuel",
   "effect.usual": "inchangé",
   "limit.max": "max {v}",
-  "limit.min": "min {v}"
+  "limit.min": "min {v}",
+  "extra": "en plus",
+  "about.gdp-growth": "La vitesse à laquelle la production augmente en ce moment. Le chiffre montre ce que donnerait une année entière à ce rythme."
 }

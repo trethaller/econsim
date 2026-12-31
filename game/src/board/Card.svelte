@@ -12,7 +12,7 @@
   // How far prices have come since the player took over. Inflation is the speed, prices are the distance.
   const prices = $derived(b.id === "inflation" ? s.shownSnaps.slice(0, s.view + 1).reduce((a, x, i) => (i > s.playMonth ? a * (1 + x.inflation / 1200) : a), 100) : 0);
   /** On small cards a long second line would push the number up, so it goes. */
-  const under = $derived.by(() => { const x = b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.metric === "realRate" ? `${t("normal").toLowerCase()} ${pct(p.normal, p.normal % 1 ? 1 : 0)}` : p.unit ? t(`unit.${p.unit}`) : ""; return b.w < 130 && x.length > 10 && p.metric !== "output" ? "" : x; });
+  const under = $derived.by(() => { const x = b.id === "inflation" ? `${t("prices")} ${num(prices, 0)}` : p.metric === "realRate" ? `${t("normal").toLowerCase()} ${pct(p.normal, p.normal % 1 ? 1 : 0)}` : p.unit ? t(`unit.${p.unit}`) : ""; return b.w < 130 && x.length > 10 && p.metric !== "output" && p.metric !== "gdpGrowth" ? "" : x; });
   /** Long names, more common in French, get smaller letters instead of being cut. */
   const title = $derived.by(() => { const most = Math.min(20, at(16.5, 13.5)); return Math.max(name.length > 22 ? at(11.5, 11) : at(12.5, 11.5), Math.min(most, (b.w - at(18, 15) - most * 1.7) / (name.length * 0.485))); });
   const face = $derived(Math.min(b.h - at(29, 24) - 8, b.w * (p.shock ? 0.35 : 0.43)));

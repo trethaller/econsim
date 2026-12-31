@@ -14,8 +14,8 @@
   const p = $derived(s.byId[s.selected] ?? s.parts[0]), w = $derived(Math.max(10, W - RIGHT)), X = (m: number) => (m / s.total) * w;
   const causes = $derived(s.links.filter((l) => l.to === p.id && l.from !== p.id).map((l) => ({ l, m: Math.max(...s.snaps.map((x) => Math.abs(l.push(x)))) })).sort((a, b) => b.m - a.m).map(({ l }) => l.from));
   const compare = $derived(s.done && s.others.length > 0);
-  // A lever has no causes on the board, so its lanes show what it sets in motion instead, nearest first.
-  const after = $derived.by(() => { const seen = [p.id]; for (let i = 0; i < seen.length; i++) for (const l of s.links) if (l.from === seen[i] && !seen.includes(l.to)) seen.push(l.to); return seen.slice(1); });
+  // A lever or an event has no causes on the board, so its lanes show what it affects instead, as the side panel does.
+  const after = $derived(s.links.filter((l) => l.from === p.id && l.to !== p.id).map((l) => l.to));
   const lanes = $derived((causes.length ? causes : after).slice(0, covered ? 0 : compare ? 1 : H > 206 ? 3 : 2).map((id) => s.byId[id]));
   /** After the end, the runs to compare need a row of buttons, so there is room for one cause only. */
   const row = 32, bigH = $derived(Math.max(40, H - AXIS - TOP - lanes.length * row - (covered ? 100 : compare ? 44 : 6)));
@@ -25,6 +25,8 @@
   const future = $derived(s.shown === "you" && !s.done && !blocked ? s.future : []);
   /** An event going on right now. The forecast can only assume that it lasts, so the chart says so. */
   const lasting = $derived(future.length ? s.round.shocks.find((h) => s.byId[h.id] && Math.abs(s.byId[h.id].value(s.snaps[s.now])) > 0.01)?.id : undefined);
+  /** What was coming before the player moved a lever this month. It also keeps the scale from jumping. */
+  const earlier = $derived(future.length && s.live && s.before ? s.before : []);
   function lane(q: Part, top: number, h: number, extra: number[], cut: number, share = 0.16) {
     const all = [...main.slice(0, cut + 1), ...future].map(q.value).concat(extra).map((v) => v - q.normal);
     let hi = Math.max(0, ...all), lo = Math.min(0, ...all); const least = q.swing * share; if (hi - lo < least) { hi += (least - hi + lo) / 2; lo = hi - least; }
@@ -34,7 +36,7 @@
     return { mid, y, line, area };
   }
   const cut = $derived(s.done ? s.total : s.now);
-  const big = $derived(lane(p, TOP, bigH, [...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined), ...others.flatMap((o) => o.snaps.map(p.value)), ...(s.previous ?? []).map(p.value)], cut, 0.35));
+  const big = $derived(lane(p, TOP, bigH, [...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined), ...others.flatMap((o) => o.snaps.map(p.value)), ...(s.previous ?? []).map(p.value), ...earlier.map(p.value)], cut, 0.35));
   /** Next to the end of the dotted line, but not on a goal line or the normal line. */
   const noteY = $derived.by(() => { const end = future.length ? big.y(p.value(future.at(-1)!)) : TOP, lines = [big.mid, ...goals.flatMap((g) => [g.below, g.above]).filter((v) => v !== undefined).map(big.y)]; return [0, -14, 14, -22, 22, -32, 32].map((d) => Math.max(TOP + 8, end + d)).find((y) => lines.every((v) => Math.abs(v - y) > 11)) ?? end; });
   const y0 = $derived(s.round.level.startYear), real = $derived(y0 > 100);
@@ -74,7 +76,7 @@
     {#if s.done}<button class="btn" onclick={onresults}>{t("results")}</button>{:else if s.view < s.now}<button class="btn" onclick={() => s.look(s.now)}>{t("to-now")}</button>{/if}
   </div>
   <div class="side" style="width:{SIDE}px">
-    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
+    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b class:long={names(p.id).length > 15}>{names(p.id)}</b><span>{valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
     {#if lanes.length}<div class="head" style="top:{Math.max(TOP + bigH - 14, 54)}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
     {#each lanes as c, i (c.id)}<div class="cause" style="top:{Math.max(TOP + bigH + 4, 70) + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
   </div>
@@ -95,6 +97,7 @@
         {#each others as o, i}<path d={big.line(o.snaps, 0)} fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray={DASH[s.others.indexOf(o) % 3]} />{/each}
         {#if mineToo}<path d={big.line(mineToo, 0)} fill="none" stroke="var(--dim)" stroke-width="2.4" />{/if}
         <path d={big.line(main.slice(0, cut + 1), 0)} fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" />
+        <path d={big.line(earlier, s.now)} fill="none" stroke="var(--dim)" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round" />
         <path d={big.line(future, s.now)} fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" />
         <text x={w + 8} y={big.mid + 5} fill="var(--dim)">{#if p.shock}{t(p.shock === "demand" || p.shock === "supply" ? "effect.usual" : "effect.none")}{:else}{t("normal").toLowerCase()} {p.metric === "bondPrice" ? num(p.normal, 0) : pct(p.normal, p.normal % 1 ? 1 : 0)}{/if}</text>
         {#each goals as g}{#each [g.below, g.above] as v}{#if v !== undefined}
@@ -128,6 +131,7 @@
   .blocked .time, .blocked .side, .blocked .chart { opacity: 0.4; }
   .nudge { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { box-shadow: 0 0 0 8px #ece6d833; } }
   .side { position: relative; flex: none; } .me { display: flex; gap: 8px; padding-top: 14px; line-height: 1.15; } .me svg { width: 25px; height: 25px; flex: none; } .me b { display: block; font: 700 18px/1.15 var(--title); } .me span { font: 500 16px/1.25 var(--title); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .me .long { font-size: 15.5px; }
   .head { position: absolute; font: 600 14px/1 var(--title); color: var(--dim); } .cause { position: absolute; left: 0; max-width: 170px; } .cause :global(button) { min-height: 30px; font-size: 15px; white-space: nowrap; overflow: hidden; }
   .chart { position: relative; flex: 1; cursor: ew-resize; touch-action: none; } .chart > svg { display: block; overflow: visible; } text { font: 500 14px var(--title); } .note { fill: var(--dim); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; } .act { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
   .legend { position: absolute; left: 6px; bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: 600 14px/1.1 var(--title); } .legend button, .legend span { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 2px 10px; border: 1.5px solid var(--line); border-radius: 7px; background: var(--panel); } .legend span { border-color: transparent; pointer-events: none; } .legend [aria-pressed="true"] { background: var(--ink); color: var(--key-ink); }

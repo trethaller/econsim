@@ -4,7 +4,7 @@
     {"id": "spending", "level": 1},
     {"id": "interest-rate", "level": 1},
     {"id": "unemployment", "level": 1},
-    {"id": "gdp-growth", "level": 1},
+    {"id": "gdp-growth", "level": 10},
     {"id": "recession", "level": 1},
     {"id": "inflation", "level": 2},
     {"id": "expectations", "level": 3},

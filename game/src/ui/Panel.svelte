@@ -32,7 +32,7 @@
     {#if e || p.id === "gdp" || p.id === "cash-shortage"}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, e ? p.id : p.id === "gdp" ? "gdp-growth" : "cash-or-broke", e ? "" : t(`about.${p.id}`))}>?</button>
     {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", [t("about.shock"), p.shock === "demand" || p.shock === "supply" ? t(`about.${p.shock}`) : ""].join(" ").trim())}>?</button>{/if}
   </header>
-  {#if p.shock}<p class="about">{text.shocks[p.id].about}</p>{/if}
+  {#if p.shock}<p class="about">{text.shocks[p.id].about}</p>{:else if p.metric === "gdpGrowth"}<p class="about">{t("about.gdp-growth")}</p>{/if}
   <dl>
     <div><dt>{p.shock ? cap(t(`effect.${p.shock}`)) : t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
     {#if p.kind !== "switch" && !p.shock}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}

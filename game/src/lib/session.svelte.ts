@@ -113,6 +113,8 @@ export class Session {
   snaps = $state.raw<Snap[]>([]);
   /** The next three years if nothing changes, for the chart. */
   future = $state.raw<Snap[]>([]);
+  /** The forecast before the levers moved in this month, to see what the change does. */
+  before = $state.raw<Snap[] | null>(null);
   /** The same, up to the end of the level, to judge the goals. */
   private outlook: Snap[] = [];
   actions = $state.raw<Action[]>([]);
@@ -205,6 +207,8 @@ export class Session {
       this.previous = this.snaps;
       this.actions = this.actions.filter((a) => a.month < month || (a.month === month && !(key in a.set)));
       this.runner = this.fresh(this.actions).runTo(month);
+      this.before = null;
+      this.publish();
       for (const n of this.round.news ?? []) if (this.monthOf(n.at) > month) this.seen.delete(n.id);
       this.done = false;
       this.warned = false;
@@ -212,6 +216,7 @@ export class Session {
       this.view = month;
       this.playing = false;
     }
+    this.before ??= this.future;
     const same = this.actions.at(-1);
     this.actions = same?.month === month && key in same.set ? [...this.actions.slice(0, -1), { month, set: { ...same.set, [key]: value } }] : [...this.actions, { month, set: { [key]: value } }];
     this.runner.act({ month, set: { [key]: value } });
@@ -246,6 +251,7 @@ export class Session {
       return;
     }
     if (this.done) return this.pause();
+    this.before = null;
     this.runner.step();
     this.done = this.runner.month >= this.total;
     this.publish();
