@@ -19,7 +19,7 @@
     "spending": {
       "name": "spending",
       "short": "Everything people, companies and the government buy. The game compares it with what the country can comfortably produce.",
-      "more": "One person’s spending is another person’s income, so a drop spreads from shop to worker and back to shop. Spending reacts slowly to interest rates, over about a year.",
+      "more": "One person’s spending is another person’s income, so a drop spreads from shop to worker and back to shop. Few people borrow for everyday shopping. Interest rates act on homes, cars, what companies invest and some mortgage payments, over about a year.",
       "jargon": [
         {
           "term": "aggregate demand",
@@ -333,7 +333,7 @@
     }
   },
   "links": {
-    "interest-rate>spending": "When borrowing is cheap, people spend more. When it is expensive, they spend less.",
+    "interest-rate>spending": "Cheap loans mean more homes, cars and machines get bought. Expensive loans mean fewer.",
     "spending>unemployment": "When companies sell more, they hire. When they sell less, they cut jobs.",
     "spending>gdp-growth": "When spending picks up, companies produce more. When it drops, they produce less.",
     "gdp-growth>unemployment": "Fast growth makes companies hire. When growth is too slow, they cut jobs.",

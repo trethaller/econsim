@@ -19,7 +19,7 @@
     "spending": {
       "name": "dépenses",
       "short": "Tout ce qu’achètent les gens, les entreprises et l’État. Le jeu les compare à ce que le pays peut produire sans forcer.",
-      "more": "Les dépenses des uns sont les revenus des autres, donc une baisse passe des commerces aux salariés, puis revient aux commerces. Les dépenses réagissent lentement aux taux d’intérêt, en un an environ.",
+      "more": "Les dépenses des uns sont les revenus des autres, donc une baisse passe des commerces aux salariés, puis revient aux commerces. Peu de gens empruntent pour leurs courses. Les taux d’intérêt jouent sur les logements, les voitures, ce que les entreprises investissent et certaines mensualités, en un an environ.",
       "jargon": [
         {
           "term": "demande globale",
@@ -321,7 +321,7 @@
     }
   },
   "links": {
-    "interest-rate>spending": "Quand emprunter coûte peu, on dépense plus. Quand c’est cher, on dépense moins.",
+    "interest-rate>spending": "Prêts peu chers : on achète plus de maisons, voitures et machines. Prêts chers : moins.",
     "spending>unemployment": "Quand les entreprises vendent plus, elles embauchent. Sinon, elles licencient.",
     "spending>gdp-growth": "Quand les dépenses montent, les entreprises produisent plus. Sinon, moins.",
     "gdp-growth>unemployment": "Une forte croissance fait embaucher. Trop faible, elle fait supprimer des emplois.",

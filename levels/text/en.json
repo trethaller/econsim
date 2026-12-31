@@ -1,7 +1,7 @@
 {
   "slow-tap": {
     "title": "The factory",
-    "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. Then the biggest factory gets into trouble.",
+    "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people and companies [[spending|spend]] more. Then the biggest factory gets into trouble.",
     "rounds": {
       "main": {
         "goal": "Keep [[unemployment]] below 6.2% the whole time. If you do nothing, it gets close to 7%.",

@@ -1,7 +1,7 @@
 {
   "slow-tap": {
     "title": "L’usine",
-    "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Un jour, la plus grande usine a des ennuis.",
+    "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens et les entreprises [[spending|dépensent]] plus. Un jour, la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
         "goal": "Gardez le [[unemployment]] sous 6,2 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %.",
