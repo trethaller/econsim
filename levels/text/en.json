@@ -272,7 +272,7 @@
     "shocks": {
       "overheating": {
         "name": "High spending",
-        "link": "The country tries to buy more than it can produce, so prices rise.",
+        "link": "Everyone wants to buy more, so spending goes above what the country can produce.",
         "about": "Families, companies and the government all want to buy more than the country can produce. Sellers can raise their prices.",
         "label": "urge to buy",
         "rest": "normal",
@@ -283,8 +283,8 @@
         "link": "When it costs more, so does almost everything made or moved with it.",
         "about": "Oil runs cars, heating and factories. When it gets expensive, so does almost everything else.",
         "label": "price of oil",
-        "rest": "normal",
-        "on": "high",
+        "rest": "steady",
+        "on": "jumping",
         "linkSpending": "People pay more for fuel and heating, so they have less left for the rest."
       }
     },
@@ -569,8 +569,8 @@
         "link": "They make things cheaper to produce, so prices fall.",
         "about": "Better machines make the same things for less money, so sellers can lower their prices. The same pay then buys more, and people do buy a little more.",
         "label": "cost of making things",
-        "rest": "normal",
-        "on": "lower",
+        "rest": "steady",
+        "on": "falling",
         "linkSpending": "Things cost less, so the same pay buys more."
       },
       "savers": {
@@ -625,9 +625,9 @@
         "name": "House fever",
         "link": "People expect prices to keep rising, so they borrow and buy.",
         "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up.",
-        "label": "buyers expect",
-        "rest": "stable prices",
-        "on": "rising prices"
+        "label": "buyers’ optimism",
+        "rest": "normal",
+        "on": "very high"
       }
     },
     "news": {
@@ -674,9 +674,9 @@
         "name": "House fever",
         "link": "People expect prices to keep rising, so they borrow and buy.",
         "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up.",
-        "label": "buyers expect",
-        "rest": "stable prices",
-        "on": "rising prices"
+        "label": "buyers’ optimism",
+        "rest": "normal",
+        "on": "very high"
       }
     },
     "news": {
@@ -840,9 +840,9 @@
         "name": "Housing boom",
         "link": "People expect prices to keep rising, so they borrow and buy.",
         "about": "Buyers believe that home prices will keep rising. They borrow more and pay more, and that pushes prices up.",
-        "label": "buyers expect",
-        "rest": "stable prices",
-        "on": "rising prices"
+        "label": "buyers’ optimism",
+        "rest": "normal",
+        "on": "very high"
       },
       "lehman": {
         "name": "Lehman Brothers",
@@ -900,9 +900,9 @@
         "name": "Twenties boom",
         "link": "People expect prices to keep rising, so they borrow and buy.",
         "about": "In the 1920s, people believed that prices could only go up. They borrowed to buy homes, and that pushed prices higher.",
-        "label": "buyers expect",
-        "rest": "stable prices",
-        "on": "rising prices"
+        "label": "buyers’ optimism",
+        "rest": "normal",
+        "on": "very high"
       }
     },
     "news": {
@@ -971,9 +971,9 @@
         "name": "Land boom",
         "link": "People expect prices to keep rising, so they borrow and buy.",
         "about": "In the 1980s, buyers believed that land in Japan could only get more expensive. They borrowed to buy it, and that pushed prices higher.",
-        "label": "buyers expect",
-        "rest": "stable prices",
-        "on": "rising prices"
+        "label": "buyers’ optimism",
+        "rest": "normal",
+        "on": "very high"
       }
     },
     "news": {

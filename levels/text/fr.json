@@ -272,7 +272,7 @@
     "shocks": {
       "overheating": {
         "name": "Fortes dépenses",
-        "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent.",
+        "link": "Tout le monde veut acheter plus, donc les dépenses dépassent ce que le pays peut produire.",
         "about": "Les familles, les entreprises et l’État veulent acheter plus que le pays ne peut produire. Les vendeurs peuvent augmenter leurs prix.",
         "label": "envie d’acheter",
         "rest": "normale",
@@ -283,8 +283,8 @@
         "link": "Quand il coûte plus cher, presque tout ce qui en dépend aussi.",
         "about": "Le pétrole fait tourner les voitures, le chauffage et les usines. Quand il devient cher, presque tout le reste aussi.",
         "label": "prix du pétrole",
-        "rest": "normal",
-        "on": "élevé",
+        "rest": "stable",
+        "on": "en forte hausse",
         "linkSpending": "Les gens paient plus pour l’essence et le chauffage, donc il reste moins pour le reste."
       }
     },
@@ -424,7 +424,7 @@
         "about": "Les gens ont peur de perdre leur emploi, donc ils épargnent au lieu d’acheter. Les commerces vendent moins et suppriment des emplois.",
         "label": "confiance",
         "rest": "normale",
-        "on": "basse"
+        "on": "faible"
       }
     },
     "news": {
@@ -569,7 +569,7 @@
         "link": "Elles rendent les choses moins chères à produire, donc les prix baissent.",
         "about": "De meilleures machines fabriquent les mêmes choses pour moins cher, donc les vendeurs peuvent baisser leurs prix. Avec la même paie, les gens peuvent alors acheter plus, et ils achètent un peu plus.",
         "label": "coût de production",
-        "rest": "normal",
+        "rest": "stable",
         "on": "en baisse",
         "linkSpending": "Les choses coûtent moins cher, donc la même paie achète plus."
       },
@@ -579,7 +579,7 @@
         "about": "Les familles s’inquiètent pour l’avenir, donc elles épargnent au lieu d’acheter. Les commerces vendent alors moins.",
         "label": "confiance",
         "rest": "normale",
-        "on": "basse"
+        "on": "faible"
       }
     },
     "news": {
@@ -625,9 +625,9 @@
         "name": "Fièvre immobilière",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
         "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
-        "label": "on s’attend à",
-        "rest": "des prix stables",
-        "on": "une hausse"
+        "label": "optimisme des acheteurs",
+        "rest": "normal",
+        "on": "très fort"
       }
     },
     "news": {
@@ -674,9 +674,9 @@
         "name": "Fièvre immobilière",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
         "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
-        "label": "on s’attend à",
-        "rest": "des prix stables",
-        "on": "une hausse"
+        "label": "optimisme des acheteurs",
+        "rest": "normal",
+        "on": "très fort"
       }
     },
     "news": {
@@ -840,9 +840,9 @@
         "name": "Boom immobilier",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
         "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
-        "label": "on s’attend à",
-        "rest": "des prix stables",
-        "on": "une hausse"
+        "label": "optimisme des acheteurs",
+        "rest": "normal",
+        "on": "très fort"
       },
       "lehman": {
         "name": "Lehman Brothers",
@@ -900,9 +900,9 @@
         "name": "Boom des années 20",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
         "about": "Dans les années 20, les gens pensaient que les prix ne pouvaient que monter. Ils empruntaient pour acheter des logements, ce qui poussait les prix plus haut.",
-        "label": "on s’attend à",
-        "rest": "des prix stables",
-        "on": "une hausse"
+        "label": "optimisme des acheteurs",
+        "rest": "normal",
+        "on": "très fort"
       }
     },
     "news": {
@@ -971,9 +971,9 @@
         "name": "Boom immobilier",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
         "about": "Dans les années 80, les acheteurs pensaient que les terrains au Japon ne pouvaient que devenir plus chers. Ils empruntaient pour en acheter, ce qui poussait les prix plus haut.",
-        "label": "on s’attend à",
-        "rest": "des prix stables",
-        "on": "une hausse"
+        "label": "optimisme des acheteurs",
+        "rest": "normal",
+        "on": "très fort"
       }
     },
     "news": {
