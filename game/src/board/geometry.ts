@@ -89,12 +89,13 @@ export function wires(links: Link[], all: Box[]): Wire[] {
 export function labels(cards: Box[], tags: { id: string; text: string; at: (t: number) => P }[], loops: { id: string; text: string; x: number; y: number }[], W: number, H: number, wires: Wire[] = []): Record<string, P> {
   const dots = wires.flatMap((w) => Array.from({ length: 21 }, (_, i) => w.at(i / 20)));
   const taken = cards.map((b) => [b.x, b.y, b.x + b.w, b.y + b.h]), out: Record<string, P> = {};
+  // Hiding a card is far worse than hiding a piece of a link.
   const put = (id: string, text: string, tries: P[], clear = false) => {
     const w = (text.length * 7.2 + 42) / 2, h = 16;
     let best = tries[0], least = Infinity;
     for (const [x0, y0] of tries) {
       const x = Math.max(w + 4, Math.min(W - w - 4, x0)), y = Math.max(h + 4, Math.min(H - h - 4, y0));
-      const over = taken.reduce((a, r) => a + Math.max(0, Math.min(x + w, r[2]) - Math.max(x - w, r[0])) * Math.max(0, Math.min(y + h, r[3]) - Math.max(y - h, r[1])), 0) + (clear ? 60 * dots.filter(([a, b]) => Math.abs(a - x) < w + 8 && Math.abs(b - y) < h + 8).length : 0);
+      const over = 20 * taken.reduce((a, r) => a + Math.max(0, Math.min(x + w, r[2]) - Math.max(x - w, r[0])) * Math.max(0, Math.min(y + h, r[3]) - Math.max(y - h, r[1])), 0) + (clear ? 60 * dots.filter(([a, b]) => Math.abs(a - x) < w + 8 && Math.abs(b - y) < h + 8).length : 0);
       if (over < least - 1) { least = over; best = [x, y]; }
       if (!over) break;
     }
