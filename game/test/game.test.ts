@@ -40,7 +40,7 @@ const PLANS: Record<string, [number, Partial<Controls>][]> = {
   "queue/broke": [[0.4, { rescue: 4 }], [0.6, { emergencyCash: 0.8 }]],
   "london-1866/main": [[1866.5, { emergencyCash: 0.8 }]],
   "crisis-2008/main": [[2006, { guarantee: 0.9 }], [2006.25, { rescue: 2 }]],
-  "depression/main": [[1929.75, { rescue: 2, guarantee: 0.9 }], [1931, { spending: 3 }]],
+  "depression/main": [[1930.5, { rescue: 2, guarantee: 0.9, spending: 3 }]],
   "japan/admit": [[1992, { rescue: 3 }]],
 };
 const NOTHING_WINS = ["bad-harvest/main", "falling-prices/goods"];
