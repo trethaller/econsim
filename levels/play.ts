@@ -25,7 +25,6 @@ export interface Round {
   goals: Goal[];
   /** Runs to draw behind the player's in the replay. */
   compare: { id: string; level: Level }[];
-  speed?: number;
 }
 export interface PlayLevel { id: string; act: number; rounds: Round[] }
 
@@ -82,7 +81,7 @@ export const levels: PlayLevel[] = [
     goals: [goal("unemployment", "max", 0, 8, { below: 6.2 })],
     compare: [{ id: "nothing", level: played(slowTap, [[0, 4]]) }, { id: "early", level: played(slowTap, [[0, 4], [0.75, 0], [3, 4]]) }] }] },
   { id: "too-hot", act: 1, rounds: [{ id: "main", level: tooHot, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation"],
-    shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }, { id: "mayor", at: 3 }], speed: 4,
+    shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }, { id: "mayor", at: 3 }],
     goals: [goal("inflation", "end", 8, 8, { below: 2.5 }), goal("unemployment", "max", 0, 8, { below: 6 })],
     compare: [{ id: "jobs", level: played(tooHot, [[0, 4], [1, 1]]) }, { id: "cool", level: played(tooHot, [[0, 4], [1, 7]]) }] }] },
   { id: "is-5-high", act: 1, rounds: [

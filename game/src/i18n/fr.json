@@ -43,6 +43,7 @@
   "part.cash-shortage": "argent manquant",
   "about.gdp": "Le PIB est tout ce que le pays produit en un an. Ici, 100 % est son niveau au début de la partie.",
   "about.cash-shortage": "L’épargne que les gens réclament mais que les banques ne peuvent pas rendre, en part de toute l’épargne. À 0 %, tous ceux qui demandent leur argent le reçoivent.",
+  "about.pie": "Sur le camembert, le gris est la part normale. L’orange est ce qui s’y ajoute, et le bleu ce qui manque.",
   "about.normal": "Le niveau où cette valeur se stabilise quand rien ne la perturbe. Dans la réalité, c’est une estimation, et elle peut changer avec le temps.",
   "link.taxes>spending": "Plus d’impôts laisse moins à dépenser aux gens. Moins d’impôts leur en laisse plus.",
   "link.taxes>budget-deficit": "Plus d’impôts fait rentrer plus d’argent, donc l’écart se réduit.",

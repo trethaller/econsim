@@ -33,7 +33,7 @@ Marks below: **[Owner]** the owner asked for it or approved it. **[Mine]** the d
 | Switch | New capital, guarantee | On or off |
 | Needle | Spending, loan cost, inflation, main employer | Read only, fixed range |
 | Tank | House prices, household debt, bank capital, savers | A dashed line marks normal |
-| Pie | Jobless | Whole pie is everyone who wants work. Short line marks the normal slice |
+| Pie | Jobless | Whole pie is everyone who wants work. Grey is the normal slice, colour is what is above or missing |
 
 - Ranges: interest rate and loan cost 0 to 20 with 4 at the top, inflation -2 to 14 with 2 at the top, spending -10 to 10, public spending and main employer -5 to 5. The rate and inflation scales are stretched near normal: `at()` in `pictures/draw.js`.
 - A small pointer on the rim shows **where the value is heading**. The gap is the effect still on its way. It is the main way to show a delay. [Mine]

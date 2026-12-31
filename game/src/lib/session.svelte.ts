@@ -105,6 +105,7 @@ export class Session {
   readonly loops;
   readonly total: number;
   readonly playMonth: number;
+  /** Slow enough to see a change coming before the news of it. The Faster key is for the quiet years. */
   readonly secondsPerYear: number;
   readonly others: { id: string; snaps: Snap[] }[];
   readonly goalLimits: Limits;
@@ -140,7 +141,7 @@ export class Session {
     const { level } = round;
     this.total = Math.round(level.years * 12);
     this.playMonth = Math.round(((round.playFrom ?? level.startYear) - level.startYear) * 12);
-    this.secondsPerYear = round.speed ?? Math.max(2.8, Math.min(8, 40 / ((this.total - this.playMonth) / 12)));
+    this.secondsPerYear = Math.max(5, Math.min(10, 80 / ((this.total - this.playMonth) / 12)));
     this.goalLimits = round.leverLimits ?? {};
     this.runner = this.fresh([]);
     const c = this.runner.sim.config, first = this.runner.snaps[0];

@@ -35,8 +35,10 @@
     </g>
     <path d="M{-TW} {level(part.normal)}H{TW}" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="5 4" /><rect x={-TW} y={-TH} width={2 * TW} height={2 * TH} rx="9" fill="none" stroke="#6d7b83" stroke-width="2" />
   {:else if part.kind === "pie"}
-    <circle r={R} fill="var(--paper)" /><path d={slice(0, pie(v), R)} fill={Math.abs(off) < 0.02 ? "#6d7b83" : colour} stroke="var(--well)" stroke-width="2" stroke-linejoin="round" />
-    <path d="M{pt(pie(part.normal), 25)}L{pt(pie(part.normal), R)}" stroke="var(--well)" stroke-width="2.4" />
+    {@const now = pie(v)}{@const usual = pie(part.normal)}
+    <!-- Grey is the normal part. Colour is only the distance from normal, as on the timeline: extra on top, or missing. -->
+    <circle r={R} fill="var(--paper)" /><path d={slice(0, Math.min(now, usual), R)} fill="#6d7b83" />
+    {#if Math.abs(off) >= 0.02}<path d={slice(Math.min(now, usual), Math.max(now, usual), R)} fill={colour} />{/if}
   {/if}
   {#if away}
     {#if part.kind === "tank"}<path transform="translate({TW + 1} {level(aim!)})" d="M0 0l11 -7v14Z" fill="var(--ink)" stroke="var(--card)" />

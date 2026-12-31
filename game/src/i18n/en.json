@@ -43,6 +43,7 @@
   "part.cash-shortage": "missing cash",
   "about.gdp": "GDP is everything the country produces in a year. Here, 100% is where it stood at the start of the level.",
   "about.cash-shortage": "Savings that people want back but the banks can’t pay out, as a share of all savings. At 0%, everyone who asks gets their money.",
+  "about.pie": "On the pie, grey is the normal part. Orange is what comes on top, and blue is what is missing.",
   "about.normal": "Where this settles when nothing disturbs it. In real life it is an estimate, and it can move over time.",
   "link.taxes>spending": "Higher taxes leave people less to spend. Lower taxes leave them more.",
   "link.taxes>budget-deficit": "Higher taxes bring in more money, so the gap gets smaller.",
