@@ -38,6 +38,7 @@
     {#if p.kind !== "switch" && !p.shock}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal") + (p.kind === "pie" ? ` ${t("about.pie")}` : ""))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
     {#if s.ahead && !quiet && !p.shock && !p.lever && p.metric !== "rate"}<div><dt>{t("heading")}</dt><dd>{show(p.value(s.ahead))}</dd></div>{/if}
     {#if p.id === "inflation"}<div><dt>{t("prices")} <button class="q small" data-tip aria-label={t("explain", { name: t("prices") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.prices"))}>?</button></dt><dd>{num(s.prices, 0)}</dd></div>{/if}
+    {#if p.metric === "output" && s.counts}<div><dt>{t("production")} <button class="q small" data-tip aria-label={t("explain", { name: t("production") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.production"))}>?</button></dt><dd>{pct(s.production, 1, true)}</dd></div>{/if}
     {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)}</dd></div>
     {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>{/if}
   </dl>

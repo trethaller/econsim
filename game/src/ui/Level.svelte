@@ -4,7 +4,7 @@
   import Board from "../board/Board.svelte";
   import { levelText } from "../lib/content.ts";
   import type { GameLevel } from "../lib/content.ts";
-  import { t } from "../lib/i18n.svelte.ts";
+  import { pct, t } from "../lib/i18n.svelte.ts";
   import { goalWords } from "../lib/goals.ts";
   import { entry, label } from "../lib/lexicon.ts";
   import { CONCEPT } from "../lib/parts.ts";
@@ -89,6 +89,7 @@
               <div class="cols"><div>
                 {#if !s.watching && !s.won}<div class="goals"><Goals session={s} {names} meters={false} /></div>{/if}
                 {#if !s.watching}<p><Rich text={(s.won ? words.won : words.lost) ?? ""} /></p>{#if !s.won && misses > 1 && words.hint}<p><b>{t("hint")}</b> <Rich text={words.hint} /></p>{/if}{/if}
+                {#if s.counts}{@const made = s.ownProduction}<h3>{t("production-total")}</h3><p>{t(made <= -0.5 ? "production.less" : made >= 0.5 ? "production.more" : "production.same", { v: pct(Math.abs(made), 0) })}</p>{/if}
                 {#each questions as x, i}{#if guesses[i] !== undefined}<h3>{t("your-guess")}</h3><p>{guesses[i] === x.answer ? t("guess-right") : t("guess-wrong", { a: x.options[guesses[i]], b: x.options[x.answer] })} <Rich text={x.why} /></p>{/if}{/each}
               </div>
               {#if last}<div><details open={s.won || s.watching}><summary>{t("why")}</summary><p><Rich text={text.why} /></p></details>{#if text.real}<details><summary>{t("real")}</summary><p><Rich text={text.real} /></p></details>{/if}{#if text.leftOut}<details><summary>{t("left-out")}</summary><p><Rich text={text.leftOut} /></p></details>{/if}</div>{/if}</div>

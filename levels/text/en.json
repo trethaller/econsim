@@ -135,8 +135,8 @@
         "hint": "Set the rate to about 12% before you press play."
       }
     },
-    "why": "What matters is the [[real-interest-rate]]: the rate minus the inflation people expect. The same 5% was strict in one town and generous in the other. So a rate is never high or low by itself. This is also why a central bank has to raise its rate by more than inflation rises. If it raises by less, borrowing gets cheaper in real terms, even though the number on the news goes up.",
-    "leftOut": "Here everyone in a town expects the same thing. Real people disagree, and surveys and markets often give different answers. The people of Restless also expect whatever inflation has been lately. Level 5 shows what changes when they trust the central bank.",
+    "why": "What matters is the [[real-interest-rate]]: the rate minus the inflation people expect. The same 5% was strict in one town and generous in the other. So a rate is never high or low by itself. This is also why a central bank has to raise its rate by more than inflation rises. If it raises by less, borrowing gets cheaper in real terms, even though the number on the news goes up. The cure isn’t free. Held at 12% for the four years, the rate brings inflation down, but costs Restless about 8% of a year’s production, or roughly one month of work. Left at 5%, the town produces more than normal, but inflation passes 14% and keeps climbing.",
+    "leftOut": "Here everyone in a town expects the same thing. Real people disagree, and surveys and markets often give different answers. The people of Restless also expect whatever inflation has been lately. Level 5 shows what changes when they trust the central bank. In both towns, what can be produced at normal effort grows by 2% a year whatever the rate. Really, when loans are dear, companies may put off new machines and research. A study of 17 countries found production still lower 12 years after a rate rise. The usual view is that the effect fades, so this is debated.",
     "shocks": {},
     "news": {},
     "compare": {

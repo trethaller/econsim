@@ -6,7 +6,7 @@ import { boxes, wires } from "../src/board/geometry.ts";
 import { i18n } from "../src/lib/i18n.svelte.ts";
 import { linkText } from "../src/lib/lexicon.ts";
 import { levelText } from "../src/lib/content.ts";
-import { judge, Runner, Session } from "../src/lib/session.svelte.ts";
+import { judge, produced, Runner, Session } from "../src/lib/session.svelte.ts";
 import type { Action } from "../src/lib/session.svelte.ts";
 import type { Controls, Round } from "../src/lib/types.ts";
 
@@ -48,6 +48,13 @@ const NOTHING_WINS = ["bad-harvest/main", "falling-prices/goods"];
 describe("levels", () => {
   test.each(rounds.filter(({ r }) => r.goals.length))("$name can be won", ({ l, r, n }) => expect(wins(r, n, PLANS[`${l.id}/${r.id}`])).toBe(true));
   test.each(rounds.filter(({ r }) => r.goals.length))("$name: doing nothing teaches something", ({ l, r, n }) => expect(wins(r, n, [])).toBe(NOTHING_WINS.includes(`${l.id}/${r.id}`)));
+});
+
+describe("production", () => {
+  const { r } = rounds.find(({ l, r }) => l.id === "is-5-high" && r.id === "restless")!;
+  const total = (rate: number) => { const snaps = new Runner(r.level, { rate }).runTo(48).snaps; return produced(snaps, 0, 48, 2); };
+  test("a rate that only just matches the inflation people expect costs nothing", () => expect(total(10)).toBeCloseTo(0, 1));
+  test("the higher the rate, the more is lost", () => { expect(total(12)).toBeCloseTo(-8, 0); expect(total(14)).toBeLessThan(total(12) - 5); expect(total(5)).toBeGreaterThan(5); });
 });
 
 describe("words", () => {

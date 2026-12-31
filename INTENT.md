@@ -53,6 +53,7 @@ The owner can change any of these. Some they have seen without objecting, but no
 - The plain dark look. The owner found the four looks they saw "ok" and hasn't picked one.
 - Asking the player to predict before showing where things are heading.
 - The second goal in 2008, inflation below 4%. Without it, holding rates at 0% forever would win.
+- From level 3, the spending panel and the results add up production lost or gained. It is shown, not scored: scoring it alone would reward runaway inflation.
 - Leaving the rate at 0% wins level 1. Level 2 shows what that costs.
 
 ## How the parts fit

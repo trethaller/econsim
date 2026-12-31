@@ -84,6 +84,12 @@ export function forecast(r: Runner, months: number, limits: Limits): Snap[] {
   return f.runTo(months).snaps;
 }
 
+/** Everything produced above or below a normal pace from one month to another, in % of one normal year. Growth is a speed and heals, this total doesn't. */
+export function produced(snaps: Snap[], from: number, to: number, growth: number): number {
+  const start = snaps[from];
+  return snaps.slice(from + 1, to + 1).reduce((a, x) => a + (100 * (x.gdp / (start.capacity * Math.exp((growth / 100) * (x.year - start.year))) - 1)) / 12, 0);
+}
+
 export type GoalState = "met" | "failed" | "open";
 export function judge(g: Goal, snaps: Snap[], partOf: (m: string) => Part, done: boolean): { state: GoalState; value: number } {
   const v = partOf(g.metric).value, from = g.from ?? -Infinity, to = g.to ?? Infinity;
@@ -182,6 +188,13 @@ export class Session {
   get snap(): Snap { const s = this.shownSnaps; return s[Math.min(this.view, s.length - 1)]; }
   /** How far prices have come since the player took over, from 100. Inflation is the speed, prices are the distance. */
   get prices() { return this.shownSnaps.slice(0, this.view + 1).reduce((a, x, i) => (i > this.playMonth ? a * (1 + x.inflation / 1200) : a), 100); }
+  /** The first two levels stay simple. After that, any board with spending can count what a slump costs. */
+  get counts() { return this.levelNumber > 2 && !!this.byId.spending; }
+  private growth() { return this.runner.sim.config.shared.growth; }
+  /** Production gained or lost up to the shown month, on the shown run. */
+  get production() { return produced(this.shownSnaps, this.playMonth, this.view, this.growth()); }
+  /** The same for the player's own run, up to now. */
+  get ownProduction() { return produced(this.snaps, this.playMonth, this.now, this.growth()); }
   /** Twelve months after the shown month: what really came, or else the forecast that the dotted line shows. */
   get ahead(): Snap | undefined { const m = this.view + 12, past = this.shownSnaps; return m < past.length && (this.shown !== "you" || this.done || m <= this.now) ? past[m] : this.shown === "you" && !this.done ? this.future[m - this.now] : undefined; }
   partOf = (m: string): Part => this.parts.find((p) => p.metric === m) ?? metricPart(m as Metric, this.runner.sim.config, this.runner.snaps[0]);
