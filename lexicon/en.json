@@ -341,7 +341,7 @@
     "unemployment>inflation": "When jobs are scarce, wages and prices rise slowly. When workers are scarce, faster.",
     "inflation>expectations": "After a while, people expect the inflation they see around them.",
     "expectations>inflation": "The more inflation people expect, the more they raise wages and prices.",
-    "inflation>spending": "The more inflation people expect, the less a loan really costs.",
+    "inflation>spending": "When prices rise faster, loans really cost less, so people borrow and spend more.",
     "interest-rate>real-interest-rate": "If expectations stay the same, the real cost follows the rate, up or down.",
     "expectations>real-interest-rate": "The more inflation people expect, the less a given rate really costs.",
     "real-interest-rate>spending": "This is the cost that counts when people decide whether to borrow.",

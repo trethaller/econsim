@@ -27,8 +27,11 @@
     "shocks": {
       "employer": {
         "name": "L’usine",
-        "link": "Quand l’usine verse moins de salaires, la ville a moins à dépenser.",
-        "about": "Le plus gros employeur de la ville. Quand l’usine verse moins de salaires, ses ouvriers dépensent moins dans les commerces. Les commerces vendent moins et suppriment des emplois à leur tour."
+        "link": "Les ouvriers dépensent leur salaire dans les commerces de la ville. Quand l’usine paie moins, ils achètent moins.",
+        "about": "Le plus gros employeur de la ville. Beaucoup de familles vivent des salaires que l’usine verse.",
+        "label": "salaires versés",
+        "rest": "normaux",
+        "on": "bas"
       }
     },
     "news": {
@@ -72,7 +75,10 @@
       "boom": {
         "name": "Boom du bâtiment",
         "link": "Les chantiers embauchent et paient bien, donc la ville dépense plus.",
-        "about": "Beaucoup de chantiers démarrent en même temps. Les ouvriers gagnent plus et dépensent plus, donc tous les commerces vendent plus."
+        "about": "Beaucoup de chantiers démarrent en même temps. Les ouvriers gagnent plus et dépensent plus, donc tous les commerces vendent plus.",
+        "label": "activité des chantiers",
+        "rest": "normale",
+        "on": "forte"
       }
     },
     "news": {
@@ -169,8 +175,12 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
-        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
+        "link": "Quand la récolte est mauvaise, la nourriture est rare, donc elle coûte plus cher.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste.",
+        "label": "taille de la récolte",
+        "rest": "normale",
+        "on": "faible",
+        "linkSpending": "Les gens paient plus pour manger, donc il reste moins pour le reste."
       }
     },
     "news": {
@@ -213,8 +223,12 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
-        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
+        "link": "Quand la récolte est mauvaise, la nourriture est rare, donc elle coûte plus cher.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste.",
+        "label": "taille de la récolte",
+        "rest": "normale",
+        "on": "faible",
+        "linkSpending": "Les gens paient plus pour manger, donc il reste moins pour le reste."
       }
     },
     "news": {
@@ -259,12 +273,19 @@
       "overheating": {
         "name": "Fortes dépenses",
         "link": "Le pays veut acheter plus qu’il ne peut produire, donc les prix montent.",
-        "about": "Les familles, les entreprises et l’État veulent acheter plus que le pays ne peut produire. Les vendeurs peuvent augmenter leurs prix."
+        "about": "Les familles, les entreprises et l’État veulent acheter plus que le pays ne peut produire. Les vendeurs peuvent augmenter leurs prix.",
+        "label": "envie d’acheter",
+        "rest": "normale",
+        "on": "forte"
       },
       "oil": {
         "name": "Pétrole",
         "link": "Quand il coûte plus cher, presque tout ce qui en dépend aussi.",
-        "about": "Le pétrole fait tourner les voitures, le chauffage et les usines. Quand il devient cher, presque tout le reste aussi."
+        "about": "Le pétrole fait tourner les voitures, le chauffage et les usines. Quand il devient cher, presque tout le reste aussi.",
+        "label": "prix du pétrole",
+        "rest": "normal",
+        "on": "élevé",
+        "linkSpending": "Les gens paient plus pour l’essence et le chauffage, donc il reste moins pour le reste."
       }
     },
     "news": {
@@ -331,13 +352,20 @@
     "shocks": {
       "reopening": {
         "name": "Réouverture",
-        "link": "Les gens dépensent d’un coup leur épargne et les chèques de l’État.",
-        "about": "Les commerces rouvrent après les confinements. Les gens ont de l’épargne et des aides de l’État, et ils dépensent tous en même temps."
+        "link": "Les gens dépensent leur épargne et les chèques de l’État.",
+        "about": "Les commerces rouvrent après les confinements. Les gens ont de l’épargne et des aides de l’État, et ils dépensent tous en même temps.",
+        "label": "envie d’acheter",
+        "rest": "normale",
+        "on": "forte"
       },
       "shortages": {
         "name": "Pénuries",
         "link": "Les pièces manquantes et l’énergie chère renchérissent presque tout.",
-        "about": "Les usines manquent de pièces, les bateaux ont du retard et l’énergie est chère. Tout coûte plus cher à produire, donc à acheter."
+        "about": "Les usines manquent de pièces, les bateaux ont du retard et l’énergie est chère. Tout coûte plus cher à produire, donc à acheter.",
+        "label": "pièces et énergie",
+        "rest": "suffisantes",
+        "on": "rares",
+        "linkSpending": "Les gens paient plus pour l’énergie et les produits de base, donc il reste moins pour le reste."
       }
     },
     "news": {
@@ -393,7 +421,10 @@
       "slump": {
         "name": "Acheteurs inquiets",
         "link": "Ils mettent de l’argent de côté au lieu de le dépenser.",
-        "about": "Les gens ont peur de perdre leur emploi, donc ils épargnent au lieu d’acheter. Les commerces vendent moins et suppriment des emplois."
+        "about": "Les gens ont peur de perdre leur emploi, donc ils épargnent au lieu d’acheter. Les commerces vendent moins et suppriment des emplois.",
+        "label": "confiance",
+        "rest": "normale",
+        "on": "basse"
       }
     },
     "news": {
@@ -462,8 +493,12 @@
     "shocks": {
       "harvest": {
         "name": "Récolte",
-        "link": "Si elle est mauvaise, manger coûte plus cher et il reste moins pour le reste.",
-        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste."
+        "link": "Quand la récolte est mauvaise, la nourriture est rare, donc elle coûte plus cher.",
+        "about": "La récolte de l’année. Quand elle est mauvaise, la nourriture coûte plus cher, et il reste moins d’argent pour tout le reste.",
+        "label": "taille de la récolte",
+        "rest": "normale",
+        "on": "faible",
+        "linkSpending": "Les gens paient plus pour manger, donc il reste moins pour le reste."
       }
     },
     "news": {
@@ -532,12 +567,19 @@
       "machines": {
         "name": "Nouvelles machines",
         "link": "Elles rendent les choses moins chères à produire, donc les prix baissent.",
-        "about": "De meilleures machines fabriquent les mêmes choses pour moins cher, donc les vendeurs peuvent baisser leurs prix. Avec la même paie, les gens peuvent alors acheter plus, et ils achètent un peu plus."
+        "about": "De meilleures machines fabriquent les mêmes choses pour moins cher, donc les vendeurs peuvent baisser leurs prix. Avec la même paie, les gens peuvent alors acheter plus, et ils achètent un peu plus.",
+        "label": "coût de production",
+        "rest": "normal",
+        "on": "en baisse",
+        "linkSpending": "Les choses coûtent moins cher, donc la même paie achète plus."
       },
       "savers": {
         "name": "Familles inquiètes",
         "link": "Elles épargnent au lieu de dépenser, donc les commerces vendent moins.",
-        "about": "Les familles s’inquiètent pour l’avenir, donc elles épargnent au lieu d’acheter. Les commerces vendent alors moins."
+        "about": "Les familles s’inquiètent pour l’avenir, donc elles épargnent au lieu d’acheter. Les commerces vendent alors moins.",
+        "label": "confiance",
+        "rest": "normale",
+        "on": "basse"
       }
     },
     "news": {
@@ -582,7 +624,10 @@
       "optimism": {
         "name": "Fièvre immobilière",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
-        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
+        "label": "on s’attend à",
+        "rest": "des prix stables",
+        "on": "une hausse"
       }
     },
     "news": {
@@ -628,7 +673,10 @@
       "optimism": {
         "name": "Fièvre immobilière",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
-        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
+        "label": "on s’attend à",
+        "rest": "des prix stables",
+        "on": "une hausse"
       }
     },
     "news": {
@@ -693,7 +741,10 @@
       "rumour": {
         "name": "Rumeur",
         "link": "Les épargnants craignent pour leur argent et courent le retirer.",
-        "about": "On raconte qu’une banque a des ennuis. Vrai ou faux, certains courent retirer leur argent, et d’autres les suivent."
+        "about": "On raconte qu’une banque a des ennuis. Vrai ou faux, certains courent retirer leur argent, et d’autres les suivent.",
+        "label": "la rumeur",
+        "rest": "se tait",
+        "on": "se répand"
       }
     },
     "news": {
@@ -739,7 +790,10 @@
       "overend": {
         "name": "Overend Gurney",
         "link": "Sa faillite fait craindre pour toutes les autres banques.",
-        "about": "Une grande banque de Londres, qui prêtait aux autres banques. Quand elle ferme ses portes, chacun craint que sa propre banque soit la suivante."
+        "about": "Une grande banque de Londres, qui prêtait aux autres banques. Quand elle ferme ses portes, chacun craint que sa propre banque soit la suivante.",
+        "label": "la banque est",
+        "rest": "en activité",
+        "on": "en faillite"
       }
     },
     "news": {
@@ -785,12 +839,18 @@
       "optimism": {
         "name": "Boom immobilier",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
-        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix."
+        "about": "Les acheteurs pensent que le prix des logements va encore monter. Ils empruntent plus et paient plus, ce qui fait monter les prix.",
+        "label": "on s’attend à",
+        "rest": "des prix stables",
+        "on": "une hausse"
       },
       "lehman": {
         "name": "Lehman Brothers",
         "link": "Sa faillite fait craindre pour toutes les autres banques.",
-        "about": "Une grande banque américaine. Quand elle fait faillite, plus personne ne sait quelle banque est encore sûre. Prêteurs et épargnants retirent leur argent."
+        "about": "Une grande banque américaine. Quand elle fait faillite, plus personne ne sait quelle banque est encore sûre. Prêteurs et épargnants retirent leur argent.",
+        "label": "la banque est",
+        "rest": "en activité",
+        "on": "en faillite"
       }
     },
     "news": {
@@ -839,7 +899,10 @@
       "optimism": {
         "name": "Boom des années 20",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
-        "about": "Dans les années 20, les gens pensaient que les prix ne pouvaient que monter. Ils empruntaient pour acheter des logements, ce qui poussait les prix plus haut."
+        "about": "Dans les années 20, les gens pensaient que les prix ne pouvaient que monter. Ils empruntaient pour acheter des logements, ce qui poussait les prix plus haut.",
+        "label": "on s’attend à",
+        "rest": "des prix stables",
+        "on": "une hausse"
       }
     },
     "news": {
@@ -907,7 +970,10 @@
       "optimism": {
         "name": "Boom immobilier",
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent.",
-        "about": "Dans les années 80, les acheteurs pensaient que les terrains au Japon ne pouvaient que devenir plus chers. Ils empruntaient pour en acheter, ce qui poussait les prix plus haut."
+        "about": "Dans les années 80, les acheteurs pensaient que les terrains au Japon ne pouvaient que devenir plus chers. Ils empruntaient pour en acheter, ce qui poussait les prix plus haut.",
+        "label": "on s’attend à",
+        "rest": "des prix stables",
+        "on": "une hausse"
       }
     },
     "news": {

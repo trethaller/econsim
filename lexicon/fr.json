@@ -329,7 +329,7 @@
     "unemployment>inflation": "Si l’emploi manque, salaires et prix montent peu. S’il abonde, ils montent plus vite.",
     "inflation>expectations": "Au bout d’un moment, les gens s’attendent à l’inflation qu’ils voient.",
     "expectations>inflation": "Plus on s’attend à de l’inflation, plus on augmente les salaires et les prix.",
-    "inflation>spending": "Plus on s’attend à de l’inflation, moins un emprunt coûte vraiment.",
+    "inflation>spending": "Si les prix montent vite, emprunter coûte moins en réalité, donc on dépense plus.",
     "interest-rate>real-interest-rate": "Si les anticipations ne changent pas, le coût réel suit le taux, dans les deux sens.",
     "expectations>real-interest-rate": "Plus on s’attend à de l’inflation, moins un même taux coûte vraiment.",
     "real-interest-rate>spending": "C’est ce coût qui compte quand les gens décident d’emprunter ou non.",

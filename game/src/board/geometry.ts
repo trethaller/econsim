@@ -1,7 +1,7 @@
 import { pct, t } from "../lib/i18n.svelte.ts";
 import type { Part, Snap } from "../lib/parts.ts";
 import type { Link } from "../lib/links.ts";
-import type { LeverKey, Shock } from "../lib/types.ts";
+import type { LeverKey, Shock, ShockText } from "../lib/types.ts";
 import { ORDER, pick, place, SIDES } from "./layout.ts";
 import type { Side } from "./layout.ts";
 
@@ -9,9 +9,9 @@ export interface Box { id: string; part: Part; control: boolean; x: number; y: n
 type P = [number, number];
 export interface Wire { link: Link; curve: [P, P, P, P]; len: number; at: (t: number) => P }
 
-/** An outside event shows its effect. Hopes and fears have no unit anyone could read, so they only say which way they push. */
-const effect = (p: Part, s: Snap) => (Math.abs(p.value(s)) < 0.05 ? t(p.shock === "demand" || p.shock === "supply" ? "effect.usual" : "effect.none") : p.shock === "scare" ? t("effect.fear") : p.shock === "optimism" ? t("effect.up") : "");
-export const valueText = (p: Part, s: Snap) => ((p.shock && effect(p, s)) || (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign)));
+/** An event's state in words. A failed bank stays failed after the panic it caused. */
+export const stateText = (p: Part, w: ShockText, snaps: Snap[], view: number) => { const on = (s: Snap) => Math.abs(p.value(s)) > 0.05; return on(snaps[Math.min(view, snaps.length - 1)]) || (p.icon === "bank" && snaps.slice(0, view + 1).some(on)) ? w.on : w.rest; };
+export const valueText = (p: Part, s: Snap) => (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign));
 
 /** Heights of a control in the left column: a switch, a compact knob, and a large knob. */
 const SWITCH = 80, KNOB = 142, BIG = 216, HUGE = 274, TITLE = 8, GAP = 7;
@@ -93,7 +93,7 @@ export function labels(cards: Box[], tags: { id: string; text: string; at: (t: n
   const taken = cards.map((b) => [b.x, b.y, b.x + b.w, b.y + b.h]), out: Record<string, P> = {};
   // Hiding a card is far worse than hiding a piece of a link.
   const put = (id: string, text: string, tries: P[], clear = false) => {
-    const w = (text.length * 7.2 + 42) / 2, h = 16;
+    const w = text ? (text.length * 7.2 + 42) / 2 : 12, h = text ? 16 : 12;
     let best = tries[0], least = Infinity;
     for (const [x0, y0] of tries) {
       const x = Math.max(w + 4, Math.min(W - w - 4, x0)), y = Math.max(h + 4, Math.min(H - h - 4, y0));
@@ -104,7 +104,8 @@ export function labels(cards: Box[], tags: { id: string; text: string; at: (t: n
     out[id] = best;
     taken.push([best[0] - w, best[1] - h, best[0] + w, best[1] + h]);
   };
-  for (const t of tags) put(t.id, t.text, [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].map(t.at));
+  // Links without words only get a small question mark, so the words choose first.
+  for (const t of [...tags].sort((a, b) => +!a.text - +!b.text)) put(t.id, t.text, [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].map(t.at));
   for (const l of loops) put(l.id, l.text, [0, 24, 48, 72, 96, 120].flatMap((d) => (d ? [0, 1, 2, 3, 4, 5, 6, 7].map((i): P => [l.x + Math.cos((i * Math.PI) / 4) * d, l.y + Math.sin((i * Math.PI) / 4) * d]) : [[l.x, l.y] as P])), true);
   return out;
 }

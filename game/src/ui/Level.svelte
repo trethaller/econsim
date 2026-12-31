@@ -45,7 +45,7 @@
   let tip = $state<"auto" | "busy" | "forecast" | undefined>();
   function tipped() { const was = tip; save(`tip-${tip}`, true); tip = undefined; if (was === "forecast") s.play(); else tip = due(); }
   /** The first time food or goods run short, the forecast looks worse than what will happen, because it can't know when the event ends. */
-  const misleading = () => !load("tip-forecast", false) && s.round.shocks.some((h) => h.input === "supply" && s.byId[h.id] && s.byId[h.id].value(s.snap) > 0.01);
+  const misleading = () => !load("tip-forecast", false) && s.round.shocks.some((h) => h.input === "supply" && s.byId[h.id] && Math.abs(s.byId[h.id].value(s.snap)) > 0.01);
   $effect(() => { if (step === "play") untrack(() => { if (s.now === s.playMonth) tip = due(); }); });
   function coached() { if (coach === 1) { coach = 2; return; } if (coach === 3) { save("coached", true); s.play(); } coach = 0; }
   function read() { if (s.missed) s.news = null; else if (later) { later = false; s.news = null; coach = 3; } else if (misleading()) { s.news = null; tip = "forecast"; } else s.play(); }
@@ -68,7 +68,7 @@
   </header>
   <div class="mid">
     <div class="stage">
-      {#key s}<Board session={s} {names} {column} {quiet} pulse={step === "play" && coach === 1} />{/key}
+      {#key s}<Board session={s} {text} {names} {column} {quiet} pulse={step === "play" && coach === 1} />{/key}
       {#if step === "play"}
         {#if s.rewinds && !s.done && !s.playing}<div class="bar quiet"><p>{t("looking-back")}</p></div>{/if}
       {:else}

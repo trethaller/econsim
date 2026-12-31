@@ -78,8 +78,9 @@ export function leverPart(l: Exclude<LeverKey, "rate">, limit?: Limit): Part {
 }
 export function shockPart(id: string, input: "demand" | "supply" | "optimism" | "scare", icon: string): Part {
   icon = { spending: "slump", house: "boom", shipping: "shortage", machine: "goods" }[icon] ?? icon;
-  const f = input === "optimism" ? 100 : 1, r = { demand: 8, supply: 8, optimism: 40, scare: 5 }[input];
-  return { id, icon, kind: "needle", value: (s) => f * s.x[input], normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, shock: input };
+  // The needle shows the thing itself: a poor crop, scarce parts and a broken bank point down, whatever they push up.
+  const f = (input === "optimism" ? 100 : 1) * (["harvest", "shortage", "bank"].includes(icon) ? -1 : 1), r = { demand: 8, supply: 8, optimism: 40, scare: 5 }[input];
+  return { id, icon, kind: "needle", value: (s) => f * s.x[input] || 0, normal: 0, range: [-r, r], swing: r, digits: input === "demand" || input === "supply" ? 1 : 0, sign: true, shock: input };
 }
 
 /** Position on a scale from -1 (low end) to 1 (high end), with normal in the middle. Stretched near normal so small moves stay visible. */

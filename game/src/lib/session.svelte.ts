@@ -179,6 +179,8 @@ export class Session {
   get live() { return this.view >= this.now && !this.done; }
   get shownSnaps() { return this.shown === "you" ? this.snaps : this.others.find((o) => o.id === this.shown)?.snaps ?? this.snaps; }
   get snap(): Snap { const s = this.shownSnaps; return s[Math.min(this.view, s.length - 1)]; }
+  /** How far prices have come since the player took over, from 100. Inflation is the speed, prices are the distance. */
+  get prices() { return this.shownSnaps.slice(0, this.view + 1).reduce((a, x, i) => (i > this.playMonth ? a * (1 + x.inflation / 1200) : a), 100); }
   /** Twelve months after the shown month: what really came, or else the forecast that the dotted line shows. */
   get ahead(): Snap | undefined { const m = this.view + 12, past = this.shownSnaps; return m < past.length && (this.shown !== "you" || this.done || m <= this.now) ? past[m] : this.shown === "you" && !this.done ? this.future[m - this.now] : undefined; }
   partOf = (m: string): Part => this.parts.find((p) => p.metric === m) ?? metricPart(m as Metric, this.runner.sim.config, this.runner.snaps[0]);

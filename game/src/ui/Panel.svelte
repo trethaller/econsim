@@ -1,13 +1,13 @@
 <script lang="ts">
   // The selected part: its numbers, its control if the player has one, what affects it and what it affects.
   import { ICONS } from "../lib/icons.ts";
-  import { entry, linkText } from "../lib/lexicon.ts";
+  import { entry, linkWhy } from "../lib/lexicon.ts";
   import { cap, num, pct, t } from "../lib/i18n.svelte.ts";
   import type { Link } from "../lib/links.ts";
   import type { Session } from "../lib/session.svelte.ts";
   import type { LevelText } from "../lib/types.ts";
   import { openTip } from "../lib/ui.svelte.ts";
-  import { valueText } from "../board/geometry.ts";
+  import { stateText, valueText } from "../board/geometry.ts";
   import Key from "../board/Key.svelte";
   import Chip from "./Chip.svelte";
   import Rich from "./Rich.svelte";
@@ -16,7 +16,7 @@
   const p = $derived(s.byId[s.selected] ?? s.parts[0]), snap = $derived(s.snap), e = $derived(s.round.shocks.some((x) => x.id === s.selected) ? undefined : entry(p.id)), v = $derived(p.value(snap)), off = $derived((v - p.normal) / p.swing);
   const strength = (l: Link) => Math.abs(l.push(snap));
   const by = $derived(s.links.filter((l) => l.to === p.id).sort((a, b) => strength(b) - strength(a))), to = $derived(s.links.filter((l) => l.from === p.id && l.to !== p.id));
-  const why = (l: Link) => text.shocks[l.from]?.link ?? linkText(l.from, l.to);
+  const why = (l: Link) => linkWhy(text, l.from, l.to);
   const show = (x: number) => (p.metric === "bondPrice" ? num(x, 0) : pct(x, p.digits, p.sign));
 </script>
 
@@ -30,13 +30,14 @@
   <header>
     <svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><h2 class:long={names(p.id).length > 11}>{names(p.id)}</h2>
     {#if e || p.id === "gdp" || p.id === "cash-shortage"}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, e ? p.id : p.id === "gdp" ? "gdp-growth" : "cash-or-broke", e ? "" : t(`about.${p.id}`))}>?</button>
-    {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", [t("about.shock"), p.shock === "demand" || p.shock === "supply" ? t(`about.${p.shock}`) : ""].join(" ").trim())}>?</button>{/if}
+    {:else if p.shock}<button class="q" data-tip aria-label={t("explain", { name: names(p.id) })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.shock"))}>?</button>{/if}
   </header>
   {#if p.shock}<p class="about">{text.shocks[p.id].about}</p>{:else if p.metric === "gdpGrowth"}<p class="about">{t("about.gdp-growth")}</p>{/if}
   <dl>
-    <div><dt>{p.shock ? cap(t(`effect.${p.shock}`)) : t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{valueText(p, snap)}</dd></div>
+    <div><dt>{p.shock ? cap(text.shocks[p.id].label) : t("now")}</dt><dd class:u={off > 0.02} class:d={off < -0.02}>{p.shock ? stateText(p, text.shocks[p.id], s.shownSnaps, s.view) : valueText(p, snap)}</dd></div>
     {#if p.kind !== "switch" && !p.shock}<div><dt>{t("normal")} <button class="q small" data-tip aria-label={t("explain", { name: t("normal") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.normal"))}>?</button></dt><dd>{show(p.normal)}</dd></div>{/if}
     {#if s.ahead && !quiet && !p.shock && !p.lever && p.metric !== "rate"}<div><dt>{t("heading")}</dt><dd>{show(p.value(s.ahead))}</dd></div>{/if}
+    {#if p.id === "inflation"}<div><dt>{t("prices")} <button class="q small" data-tip aria-label={t("explain", { name: t("prices") })} onclick={(ev) => openTip(ev.currentTarget, "", t("about.prices"))}>?</button></dt><dd>{num(s.prices, 0)}</dd></div>{/if}
     {#if p.reacts}<div><dt>{t("reacts")}</dt><dd>{t(`reacts.${p.reacts}`)}</dd></div>
     {:else if p.lever || p.metric === "rate"}<div><dt>{t("decided-by")}</dt><dd>{text.who[p.lever ?? "rate"] ?? names("central-bank")}</dd></div>{/if}
   </dl>
@@ -54,7 +55,7 @@
   {/if}
   {#if to.length}
     <h3>{t("affects")}</h3>
-    {#each to as l (l.to)}<div class="row"><Chip name={names(l.to)} icon={s.byId[l.to].icon} onclick={() => (s.selected = l.to)} />{@render arrows(l)}</div>{#if !by.length && !p.shock}<p class="why"><Rich text={why(l)} /></p>{/if}{/each}
+    {#each to as l (l.to)}<div class="row"><Chip name={names(l.to)} icon={s.byId[l.to].icon} onclick={() => (s.selected = l.to)} />{@render arrows(l)}</div>{#if !by.length}<p class="why"><Rich text={why(l)} /></p>{/if}{/each}
   {/if}
   {#if e?.jargon?.length}<h3 class="jt">{t("jargon")}</h3>{#each e.jargon as j}<p class="why"><b>{cap(j.term.replace(/\[\[(?:[^|\]]*\|)?|\]\]/g, "").replace(/-/g, j.term.includes("[[") ? " " : "-"))}</b>{t("colon")} <Rich text={j.means} /></p>{/each}{/if}
   {#if s.parts.length > 5}<h3>{t("key")}</h3><Key session={s} />{/if}

@@ -1,6 +1,7 @@
 import data from "../../../lexicon/concepts.json";
 import en from "../../../lexicon/en.json";
 import fr from "../../../lexicon/fr.json";
+import type { LevelText } from "./types.ts";
 import { cap, has, i18n, t } from "./i18n.svelte.ts";
 
 export interface Entry { name: string; label?: string; short: string; more: string; note?: string; jargon?: { term: string; means: string }[]; wikipedia?: string }
@@ -29,3 +30,7 @@ export function pieces(text: string): Piece[] {
   if (at < text.length) out.push(text.slice(at));
   return out;
 }
+/** Why one part pushes on another in this level. */
+export const linkWhy = (text: LevelText, from: string, to: string) => { const s = text.shocks[from]; return s ? (to === "spending" && s.linkSpending) || s.link : linkText(from, to); };
+/** The text without its concept links. */
+export const plain = (text: string) => pieces(text).map((p) => (typeof p === "string" ? p : p.words)).join("");
