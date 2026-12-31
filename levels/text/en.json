@@ -4,7 +4,7 @@
     "situation": "You run the [[central-bank]] of a town and set its [[interest-rate]]. A lower rate makes borrowing cheaper, so people [[spending|spend]] more. All is calm, until the biggest factory gets into trouble.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 6% the whole time. If you do nothing, it gets close to 7%. But don’t push it too low either: if it ends below 4.5%, shops can’t find workers.",
+        "goal": "Keep [[unemployment]] below 6.2% the whole time. If you do nothing, it gets close to 7%. But don’t push it too low either: if it ends below 4.5%, shops can’t find workers.",
         "predict": [
           {
             "question": "Suppose you wait until unemployment is clearly rising, then cut the rate to 0%. What happens over the next few months?",
@@ -18,8 +18,8 @@
           }
         ],
         "won": "You acted while unemployment still looked almost normal, and you put the rate back once the town had recovered.",
-        "lost": "If unemployment went too high, act as soon as the news comes, and cut further: a small cut isn’t enough here. If it ended too low, put the rate back up when the factory recovers.",
-        "hint": "Cut the rate to 0% when the news comes, and put it back to 4% when the factory recovers."
+        "lost": "If unemployment went too high, act as soon as the news comes: every month of waiting makes the cut arrive later. If it ended too low, put the rate back up when the factory recovers.",
+        "hint": "Cut the rate to 2% or lower when the news comes, and put it back to 4% when the factory recovers."
       }
     },
     "why": "The interest rate is a slow tap. Turn it, and the water arrives about a year later. If you wait until unemployment looks bad, the worst is already on its way. So central banks act on forecasts, and are sometimes wrong. Look at [[gdp-growth]] too: growth is a speed. It can be high while many people are still out of work.",
@@ -565,7 +565,7 @@
       }
     },
     "why": "A home is the [[collateral]] for its loan. When prices rise, banks happily lend more, and that pushes prices up again. When prices fall, the same loop runs backwards. Families spend less so they can pay back their [[private-debt|debts]], and all of them do it at once. Compare the run with little debt: house prices fall just as much there, but far fewer people lose their jobs. The danger was in the borrowing, more than in the prices.",
-    "leftOut": "Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
+    "leftOut": "The banks are losing money here too, and that makes loans dearer. This board doesn’t show it, because it is the subject of the next level. Should a central bank raise its rate against a housing boom? In this model, doing it early and firmly helps, and doing it late makes things worse. In real life nobody is sure that a boom is a bubble while it lasts, and economists disagree. Many would rather limit how much people can borrow, a tool that this level doesn’t have.",
     "shocks": {
       "optimism": {
         "name": "House fever",
@@ -588,13 +588,13 @@
   },
   "cushion": {
     "title": "The cushion",
-    "situation": "The boom is over and families can’t repay their loans. Banks pay for those losses with their own money, their [[bank-capital]], and it is running out. You set the rate, and once in the game you can put new money into the banks.",
+    "situation": "The house price boom is ending, and soon some families won’t be able to repay their loans. Banks pay for those losses with their own money, their [[bank-capital]]. The central bank sets the rate by itself, and you can put new money into the banks, once.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 8.3% from now on.",
+        "goal": "Keep [[unemployment]] below 8% until the end. Your help lasts one year, so choose the moment.",
         "predict": [
           {
-            "question": "You cut the central bank’s rate all the way to 0%. What happens to the rate that families and companies pay on their loans?",
+            "question": "Later in the slump, suppose the central bank cuts its rate all the way to 0%. What happens to the rate that families and companies pay on their loans?",
             "options": [
               "It falls to almost 0% too",
               "It falls for a moment, then climbs back up",
@@ -604,9 +604,9 @@
             "why": "Banks add something on top of the central bank’s rate. As their cushion gets thinner, they lend less and add more, and that soon cancels most of your cut."
           }
         ],
-        "won": "You refilled the cushion while there was still time. Banks could lend again, so the low rate reached people.",
-        "lost": "Look at the gap between the central bank’s rate and the cost of a loan. It stays wide until the cushion is refilled, and every year of waiting costs jobs.",
-        "hint": "Put new capital into the banks right at the start, and leave the rate to the central bank."
+        "won": "You refilled the cushion while it was being used up. Banks could go on lending, so the central bank’s low rate reached people.",
+        "lost": "Watch the banks’ cushion to choose your moment. While it is still full, they have no use for new money and pay it out. Once it is nearly empty, they have already stopped lending, and the central bank’s low rate no longer reaches people.",
+        "hint": "Wait for the news that the first loans are going unpaid, then put new capital into the banks at once."
       }
     },
     "why": "The central bank sets one rate, but people pay the [[loan-cost]]. In normal times the two move together. When banks have lost too much, they don’t dare to lend, and the central bank’s cuts get stuck there. Putting capital into banks, a [[bank-rescue]], is unpopular because banks helped cause the trouble. The aim is to protect the shops and families who depend on loans, and the bank owners can still be made to pay.",
@@ -617,13 +617,15 @@
         "link": "People expect prices to keep rising, so they borrow and buy."
       }
     },
-    "news": {},
+    "news": {
+      "turn": "Houses are selling for less than last year. Banks say that they are fine.",
+      "losses": "The first families have stopped repaying their loans. Banks are starting to lose money."
+    },
     "compare": {
-      "rates": "Cutting the rate only",
+      "rates": "Low rates only",
       "refill": "Refilling the banks"
     },
     "who": {
-      "rate": "Central bank",
       "rescue": "Treasury"
     }
   },
@@ -698,7 +700,7 @@
     "situation": "You are the Bank of England, and London is the money centre of the world. Nobody guarantees the money people have in banks. You set the rate, and you can lend cash to banks.",
     "rounds": {
       "main": {
-        "goal": "Keep [[unemployment]] below 7% until 1871.",
+        "goal": "Keep [[unemployment]] below 7.4% until 1871. The Bank can lend for a year and a half, once, so choose the moment.",
         "predict": [
           {
             "question": "A big firm fails, and everyone wants cash. You raise the rate to 10% to attract money to London, but you lend nothing to the banks. Does that stop the panic?",
@@ -711,8 +713,8 @@
           }
         ],
         "won": "You lent to sound banks when nobody else would. That is what a [[lender-of-last-resort]] does.",
-        "lost": "The panic only stops when banks can get cash. Lend soon after the failure, and keep lending while people are still afraid. If you also raise the rate to 10%, do it for a few months only: held for years, it does a lot of damage by itself.",
-        "hint": "Lend emergency cash as soon as Overend Gurney fails, and don’t stop."
+        "lost": "The panic only stops when banks can get cash while people are afraid. Lend before anyone needs it, and your loans run out too soon. If you also raise the rate to 10%, do it for a few months only: held for years, it does a lot of damage by itself.",
+        "hint": "Lend emergency cash as soon as Overend Gurney fails, not before."
       }
     },
     "why": "The Bank of England let Overend Gurney fail, because its books showed that it was broke. It then lent huge sums to everyone else who had good security. A few years later the journalist Walter Bagehot turned this into advice that central banks still quote: in a panic, lend freely, at a high rate, against good security. The high rate is for a few months, and it is there so that only those who really need the cash ask for it.",
@@ -756,7 +758,7 @@
           }
         ],
         "won": "You did better than history, with the advantage of knowing what was coming.",
-        "lost": "Try to help the banks before the panic rather than after it, and be ready to stand behind them when it comes. If inflation went too high, the rate was too low for too long.",
+        "lost": "Help the banks before the panic, but not years before: new capital comes only once, and banks that don’t need it yet pay it out. Give it when their losses begin, and stand behind them when the panic comes. If inflation went too high, the rate was too low for too long.",
         "hint": "Put new capital into the banks in August 2007, and turn on the guarantee when Lehman Brothers fails."
       }
     },

@@ -78,7 +78,7 @@ export const levels: PlayLevel[] = [
     shocks: [{ id: "employer", input: "demand", icon: "employer" }], news: [{ id: "cutback", at: 0.75 }, { id: "recovery", at: 3 }],
     // The factory starts paying less at 0.25 and the news comes at 0.75: cutting at the very start would cancel the shock and hide the delay.
     // Prices are switched off here, so the second goal is what makes an endless 0% cost something.
-    goals: [goal("unemployment", "max", 0, 8, { below: 6 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
+    goals: [goal("unemployment", "max", 0, 8, { below: 6.2 }), goal("unemployment", "end", 8, 8, { above: 4.5 })],
     compare: [{ id: "nothing", level: played(slowTap, [[0, 4]]) }, { id: "early", level: played(slowTap, [[0, 4], [0.75, 0], [3, 4]]) }] }] },
   { id: "too-hot", act: 1, rounds: [{ id: "main", level: tooHot, playFrom: 0, rate: "hold", startRate: 4, levers: ["rate"], gauges: ["unemployment", "inflation"],
     shocks: [{ id: "boom", input: "demand", icon: "building" }], news: [{ id: "boom", at: 0.25 }, { id: "mayor", at: 3 }], speed: 4,
@@ -130,25 +130,26 @@ export const levels: PlayLevel[] = [
       goals: [goal("unemployment", "max", 0, 8, { below: 6.5 })],
       compare: [{ id: "leave", level: played(weakSpending, [[0, 2]]) }, { id: "help", level: played(weakSpending, [[0, 2], [1, 0]], { from: 1, to: 99, spending: 5 }) }] }] },
 
-  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 0, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3 } }, gauges: ["unemployment", "inflation", "housePrice", "debt", "borrowingRate"],
+  { id: "borrowed-houses", act: 4, rounds: [{ id: "main", level: houses(90), playFrom: 0, rate: "auto", levers: ["rate", "spending"], leverLimits: { spending: { value: 3 } }, gauges: ["unemployment", "inflation", "housePrice", "debt"],
     shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "boom", at: 1 }, { id: "end", at: 5 }],
     goals: [goal("unemployment", "max", 0, 12, { below: 8 }), goal("inflation", "max", 0, 12, { below: 4 })],
     compare: [{ id: "leave", level: houses(90) }, { id: "low-debt", level: houses(25) }, { id: "spending", level: played(houses(90), null, { from: 6, to: 11, spending: 3 }) }] }] },
-  // The player arrives once the banks are losing money. A deep rate cut a year earlier would also have worked, so the text must not say that rates never help.
-  { id: "cushion", act: 4, rounds: [{ id: "main", level: houses(90, 14), playFrom: 6.5, rate: "auto", levers: ["rate", "rescue"], leverLimits: { rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "rate", "borrowingRate", "cushion", "housePrice"],
-    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [],
-    goals: [goal("unemployment", "max", 6.5, 14, { below: 8.3 })],
-    compare: [{ id: "rates", level: houses(90, 14) }, { id: "refill", level: played(houses(90, 14), null, { from: 6.5, to: 7.5, rescue: 4 }) }] }] },
+  // One refill for one year: too early it is paid out, too late the banks have stopped lending. The player has no rate here, because a deep cut
+  // just before the slump would also win, so the text must not say that rates never help.
+  { id: "cushion", act: 4, rounds: [{ id: "main", level: houses(90, 14), playFrom: 4.5, rate: "auto", levers: ["rescue"], leverLimits: { rescue: { value: 2, years: 1 } }, gauges: ["unemployment", "rate", "borrowingRate", "cushion", "housePrice"],
+    shocks: [{ id: "optimism", input: "optimism", icon: "house" }], news: [{ id: "turn", at: 5.5 }, { id: "losses", at: 6.3 }],
+    goals: [goal("unemployment", "max", 4.5, 14, { below: 8 })],
+    compare: [{ id: "rates", level: houses(90, 14) }, { id: "refill", level: played(houses(90, 14), null, { from: 6.3, to: 7.3, rescue: 2 }) }] }] },
   { id: "queue", act: 4, rounds: ([["sound", soundBanks, 6], ["broke", brokeBanks, 7]] as const).map(([id, l, limit]): Round => (
     // Emergency loans last 2 years. With endless loans even broke banks recover, which would hide the lesson.
     { id, level: l, playFrom: 0, rate: "auto", levers: ["rate", "emergencyCash", "rescue"], leverLimits: { emergencyCash: { value: 0.8, years: 2 }, rescue: { value: 4, years: 1 } }, gauges: ["unemployment", "fear", "cashShort", "cushion"],
       shocks: [{ id: "rumour", input: "scare", icon: "rumour" }], news: [{ id: "rumour", at: 0.1 }],
       goals: [goal("unemployment", "max", 0, 8, { below: limit })],
       compare: [{ id: "nothing", level: l }, { id: "cash", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }) }, { id: "both", level: played(l, null, { from: 0.25, to: 2.25, emergencyCash: 0.8 }, { from: 0.25, to: 1.25, rescue: 4 }) }] })) },
-  { id: "london-1866", act: 4, rounds: [{ id: "main", level: london, playFrom: 1866, rate: "auto", levers: ["rate", "emergencyCash"], leverLimits: { emergencyCash: { value: 0.8 } }, gauges: ["unemployment", "rate", "fear", "cashShort"],
+  { id: "london-1866", act: 4, rounds: [{ id: "main", level: london, playFrom: 1865, rate: "auto", levers: ["rate", "emergencyCash"], leverLimits: { emergencyCash: { value: 0.8, years: 1.5 } }, gauges: ["unemployment", "rate", "fear", "cashShort"],
     shocks: [{ id: "overend", input: "scare", icon: "bank" }], news: [{ id: "overend", at: 1866.35 }],
-    goals: [goal("unemployment", "max", 1866, 1871, { below: 7 })],
-    compare: [{ id: "nothing", level: london }, { id: "history", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]], { from: 1866.35, to: 1871, emergencyCash: 0.8 }) }, { id: "rate-only", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]]) }] }] },
+    goals: [goal("unemployment", "max", 1865, 1871, { below: 7.4 })],
+    compare: [{ id: "nothing", level: london }, { id: "history", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]], { from: 1866.35, to: 1867.85, emergencyCash: 0.8 }) }, { id: "rate-only", level: played(london, [[1865, "auto"], [1866.35, 10], [1866.6, "auto"]]) }] }] },
   // Target: the model's own peak when it does roughly what was really done. The inflation goal is provisional.
   // Build no lesson on the exact date of a rate cut: the outcome flips at a tipping point that depends on the size of the Lehman scare.
   { id: "crisis-2008", act: 4, rounds: [{ id: "main", level: crisis, playFrom: 2005, rate: "auto", levers: ["rate", "rescue", "guarantee", "spending"], leverLimits: { rescue: { value: 2, years: 1 }, guarantee: { value: 0.9 }, spending: { value: 2, years: 2 } },

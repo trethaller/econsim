@@ -4,7 +4,7 @@
     "situation": "Vous dirigez la [[central-bank]] d’une ville et vous fixez le [[interest-rate]]. Un taux plus bas rend les emprunts moins chers, donc les gens [[spending|dépensent]] plus. Tout est calme, jusqu’au jour où la plus grande usine a des ennuis.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 6 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %. Mais ne le poussez pas trop bas non plus : s’il finit sous 4,5 %, les commerces ne trouvent plus personne à embaucher.",
+        "goal": "Gardez le [[unemployment]] sous 6,2 % tout au long de la partie. Si vous ne faites rien, il approche de 7 %. Mais ne le poussez pas trop bas non plus : s’il finit sous 4,5 %, les commerces ne trouvent plus personne à embaucher.",
         "predict": [
           {
             "question": "Imaginez que vous attendez que le chômage monte nettement, puis que vous baissez le taux à 0 %. Que se passe-t-il dans les mois qui suivent ?",
@@ -18,8 +18,8 @@
           }
         ],
         "won": "Vous avez agi alors que le chômage semblait encore presque normal, et vous avez remonté le taux une fois la ville remise.",
-        "lost": "Si le chômage est monté trop haut, agissez dès la nouvelle, et baissez davantage : une petite baisse ne suffit pas ici. S’il a fini trop bas, remontez le taux quand l’usine repart.",
-        "hint": "Baissez le taux à 0 % à l’annonce de la nouvelle, et remettez-le à 4 % quand l’usine repart."
+        "lost": "Si le chômage est monté trop haut, agissez dès que la nouvelle tombe : chaque mois d’attente retarde l’effet de la baisse. S’il a fini trop bas, remontez le taux quand l’usine se rétablit.",
+        "hint": "Baissez le taux à 2 % ou moins quand la nouvelle tombe, et remettez-le à 4 % quand l’usine se rétablit."
       }
     },
     "why": "Le taux d’intérêt est un robinet lent. On le tourne, et l’eau arrive environ un an plus tard. Si vous attendez que le chômage soit mauvais, le pire est déjà en route. Les banques centrales agissent donc d’après des prévisions, et se trompent parfois. Regardez aussi la [[gdp-growth]] : c’est une vitesse. Elle peut être forte alors que beaucoup de gens sont encore sans emploi.",
@@ -565,7 +565,7 @@
       }
     },
     "why": "Un logement sert de [[collateral|garantie]] au prêt qui l’a payé. Quand les prix montent, les banques prêtent volontiers plus, ce qui fait encore monter les prix. Quand ils baissent, la même boucle tourne à l’envers. Les familles dépensent moins pour rembourser leurs [[private-debt|dettes]], et toutes le font en même temps. Comparez avec la partie où les dettes sont faibles : les logements y baissent tout autant, mais bien moins de gens perdent leur emploi. Le danger venait des emprunts, plus que des prix.",
-    "leftOut": "Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
+    "leftOut": "Ici aussi, les banques perdent de l’argent, et les prêts deviennent plus chers. Ce tableau ne le montre pas, car c’est le sujet du niveau suivant. Une banque centrale doit-elle monter son taux contre un boom immobilier ? Dans ce modèle, le faire tôt et fermement aide, et le faire tard aggrave les choses. En vrai, personne n’est sûr qu’un boom est une bulle pendant qu’il dure, et les économistes ne sont pas d’accord. Beaucoup préfèrent limiter ce que les gens peuvent emprunter, un outil que ce niveau n’offre pas.",
     "shocks": {
       "optimism": {
         "name": "Fièvre immobilière",
@@ -588,13 +588,13 @@
   },
   "cushion": {
     "title": "Le coussin",
-    "situation": "Le boom est fini et des familles ne peuvent plus rembourser. Les banques paient ces pertes avec leur propre argent, leurs [[bank-capital]], et il s’épuise. Vous fixez le taux et, une fois dans la partie, vous pouvez apporter de l’argent neuf aux banques.",
+    "situation": "La hausse des prix des maisons s’achève, et bientôt des familles ne pourront plus rembourser leurs prêts. Les banques paient ces pertes avec leur propre argent, leurs [[bank-capital]]. La banque centrale fixe le taux toute seule, et vous pouvez apporter de l’argent frais aux banques, une seule fois.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 8,3 % à partir de maintenant.",
+        "goal": "Gardez le [[unemployment]] sous 8 % jusqu’à la fin. Votre aide dure un an : choisissez bien le moment.",
         "predict": [
           {
-            "question": "Vous baissez le taux de la banque centrale jusqu’à 0 %. Que devient le taux que les familles et les entreprises paient sur leurs emprunts ?",
+            "question": "Plus tard dans la crise, imaginez que la banque centrale baisse son taux jusqu’à 0 %. Que devient le taux que les familles et les entreprises paient sur leurs prêts ?",
             "options": [
               "Il tombe lui aussi presque à 0 %",
               "Il baisse un moment, puis il remonte",
@@ -604,9 +604,9 @@
             "why": "Les banques ajoutent quelque chose au taux de la banque centrale. Quand leur coussin s’amincit, elles prêtent moins et ajoutent davantage, ce qui annule vite presque toute votre baisse."
           }
         ],
-        "won": "Vous avez regonflé le coussin pendant qu’il était encore temps. Les banques ont pu prêter de nouveau, donc le taux bas a profité aux gens.",
-        "lost": "Regardez l’écart entre le taux de la banque centrale et le coût d’un emprunt. Il reste grand tant que le coussin n’est pas regonflé, et chaque année d’attente coûte des emplois.",
-        "hint": "Apportez des fonds propres aux banques dès le début, et laissez la banque centrale régler le taux."
+        "won": "Vous avez regarni le coussin au moment où il se vidait. Les banques ont pu continuer à prêter, et le taux bas de la banque centrale est arrivé jusqu’aux gens.",
+        "lost": "Surveillez le coussin des banques pour choisir le moment. Tant qu’il est plein, elles n’ont pas besoin d’argent frais et le distribuent. Quand il est presque vide, elles ont déjà cessé de prêter, et le taux bas de la banque centrale n’arrive plus jusqu’aux gens.",
+        "hint": "Attendez la nouvelle des premiers prêts impayés, puis apportez aussitôt des fonds propres aux banques."
       }
     },
     "why": "La banque centrale fixe un taux, mais les gens paient le [[loan-cost]]. En temps normal, les deux vont ensemble. Quand les banques ont trop perdu, elles n’osent plus prêter, et les baisses de la banque centrale restent bloquées là. Apporter des fonds propres aux banques, c’est-à-dire un [[bank-rescue]], est impopulaire, car elles ont contribué au problème. Le but est de protéger les commerces et les familles qui dépendent du crédit, et on peut quand même faire payer les propriétaires des banques.",
@@ -617,13 +617,15 @@
         "link": "Les gens pensent que les prix vont encore monter, donc ils empruntent et achètent."
       }
     },
-    "news": {},
+    "news": {
+      "turn": "Les maisons se vendent moins cher que l’an dernier. Les banques disent que tout va bien.",
+      "losses": "Les premières familles ne remboursent plus leurs prêts. Les banques commencent à perdre de l’argent."
+    },
     "compare": {
-      "rates": "Baisser le taux seulement",
+      "rates": "Des taux bas seulement",
       "refill": "Regonfler les banques"
     },
     "who": {
-      "rate": "Banque centrale",
       "rescue": "Trésor public"
     }
   },
@@ -698,7 +700,7 @@
     "situation": "Vous êtes la Banque d’Angleterre, et Londres est le centre mondial de l’argent. Personne ne garantit l’argent déposé dans les banques. Vous fixez le taux, et vous pouvez prêter des liquidités aux banques.",
     "rounds": {
       "main": {
-        "goal": "Gardez le [[unemployment]] sous 7 % jusqu’en 1871.",
+        "goal": "Gardez le [[unemployment]] sous 7,4 % jusqu’en 1871. La Banque peut prêter pendant un an et demi, une seule fois : choisissez bien le moment.",
         "predict": [
           {
             "question": "Une grande maison fait faillite, et tout le monde veut des billets. Vous montez le taux à 10 % pour attirer l’argent à Londres, mais vous ne prêtez rien aux banques. Cela arrête-t-il la panique ?",
@@ -711,8 +713,8 @@
           }
         ],
         "won": "Vous avez prêté aux banques saines quand personne d’autre ne le voulait. C’est le rôle du [[lender-of-last-resort]].",
-        "lost": "La panique ne s’arrête que si les banques trouvent des liquidités. Prêtez peu après la faillite, et continuez tant que les gens ont peur. Si vous montez aussi le taux à 10 %, que ce soit quelques mois seulement : gardé des années, il fait beaucoup de dégâts à lui seul.",
-        "hint": "Prêtez des liquidités d’urgence dès la faillite d’Overend Gurney, et n’arrêtez pas."
+        "lost": "La panique ne s’arrête que si les banques trouvent de l’argent liquide pendant que les gens ont peur. Si vous prêtez avant que quelqu’un en ait besoin, vos prêts s’arrêtent trop tôt. Si vous montez aussi le taux à 10 %, que ce soit quelques mois seulement : gardé des années, il fait beaucoup de dégâts à lui seul.",
+        "hint": "Prêtez de l’argent d’urgence dès la faillite d’Overend Gurney, pas avant."
       }
     },
     "why": "La Banque d’Angleterre a laissé tomber Overend Gurney, car ses comptes montraient qu’elle était ruinée. Elle a ensuite prêté d’énormes sommes à tous ceux qui avaient de bonnes garanties. Quelques années plus tard, le journaliste Walter Bagehot en a tiré un conseil que les banques centrales citent encore : dans une panique, prêtez sans compter, à un taux élevé, contre de bonnes garanties. Le taux élevé ne dure que quelques mois, et il est là pour que seuls ceux qui en ont vraiment besoin demandent de l’argent.",
@@ -756,7 +758,7 @@
           }
         ],
         "won": "Vous avez fait mieux que l’histoire, avec l’avantage de savoir ce qui allait arriver.",
-        "lost": "Essayez d’aider les banques avant la panique plutôt qu’après, et soyez prêt à les garantir quand elle arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
+        "lost": "Aidez les banques avant la panique, mais pas des années avant : les fonds propres n’arrivent qu’une fois, et des banques qui n’en ont pas encore besoin les distribuent. Apportez-les quand leurs pertes commencent, et garantissez les banques quand la panique arrive. Si l’inflation est montée trop haut, le taux est resté trop bas trop longtemps.",
         "hint": "Apportez des fonds propres aux banques en août 2007, et activez la garantie quand Lehman Brothers fait faillite."
       }
     },
