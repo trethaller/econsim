@@ -8,7 +8,7 @@ Levels change starting points, settings, events and which parts are on. They nev
     node levels.ts --shake    # do the lessons hold when shared numbers move by up to 20%?
 
 FAIL lines are known gaps, not broken code.
-The design is in https://claude.ai/artifact/2nFxnu3J4Yo1ducxxYBXi8
+What the levels are for is in `../INTENT.md`.
 
 ## What the game loads
 

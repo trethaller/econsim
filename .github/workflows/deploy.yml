@@ -1,0 +1,64 @@
+# Tests every push and pull request. A push to main also puts the game on GitHub Pages, but only if every check passes.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      - name: Engine tests
+        run: npm test
+        working-directory: engine
+      - name: Level goals and texts
+        run: node check.ts --all
+        working-directory: levels
+      - name: Lexicon
+        run: node check.ts
+        working-directory: lexicon
+      - name: Install the game's packages
+        run: npm ci
+        working-directory: game
+      - name: Types
+        run: npm run check
+        working-directory: game
+      - name: Game tests
+        run: npm test
+        working-directory: game
+      - name: Build
+        run: npm run build
+        working-directory: game
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: game/dist
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

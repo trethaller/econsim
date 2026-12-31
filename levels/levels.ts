@@ -135,7 +135,7 @@ export const levels: Record<string, Make> = {
   },
   // Keep this running to at least 2016 and show inflation and house prices: an early rate cut mostly postpones the slump.
   // Build no lesson on the exact date of a cut. The outcome flips at a tipping point that depends on the size of the Lehman scare.
-  // Goal, agreed by Tom: do better than history. The target is the model's own peak when it does roughly what was really done.
+  // Goal, agreed by the owner: do better than history. The target is the model's own peak when it does roughly what was really done.
   // The player takes over in 2005. Before that the standard central bank runs, and nobody else helps unless the player does.
   "15 2008": () => {
     const l = cases.crisis2008, none = without(l, "rescue", "spending", "guarantee"), y = (year: number) => year - 1998;

@@ -1,11 +1,12 @@
 # Board design: handover to the build
 
-Tom R (they/them) wants a browser game that builds intuition for economics: how quantities move and push each other, and above all **delays and feedback**. Landscape, for PC and tablet. Tom's words: "a more gamey UI, like a 4X/strategy game… with a HUD, and the board could actually be the systems interacting".
+> Written before the game was built, and kept for the reasons behind the design. Where it differs from `../game`, the game is right. For the current state, read `../INTENT.md`.
 
-- Pictures, in four looks, both levels: https://claude.ai/artifact/7RZzHW6GtWys6DXKBwVCxo
-- Same design with written explanations: https://claude.ai/artifact/K49SriBfFBLsPpBaA7AowK
+The project's owner wants a browser game that builds intuition for economics: how quantities move and push each other, and above all **delays and feedback**. Landscape, for PC and tablet. In their words: "a more gamey UI, like a 4X/strategy game… with a HUD, and the board could actually be the systems interacting".
 
-Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, which Tom has seen and not objected to. **[Not seen]** Tom hasn't seen it.
+The pictures are in `pictures/`. Open its `index.html` through any local web server.
+
+Marks below: **[Owner]** the owner asked for it or approved it. **[Mine]** the designer's proposal, which the owner saw and didn't object to. **[Not seen]** the owner hadn't seen it when this was written.
 
 ## Screen, 1440 x 810 design size
 
@@ -16,7 +17,7 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 | Right panel, 264 wide | The selected component |
 | Bottom, 188 high | History of the selected component, time marker |
 
-## Colour: one rule [Tom questioned the old rule; this replaced it]
+## Colour: one rule [Owner questioned the old rule; this replaced it]
 
 **Orange is up, blue is down. Neither is good or bad.**
 - On a link: which way it pushes the thing at its far end.
@@ -24,7 +25,7 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 - So the colour flips along a chain when the relationship is inverted: low spending (blue) pushes the jobless up (orange).
 - Good or bad belongs only to the goal.
 
-## Components: each quantity gets the affordance that suits it [Tom]
+## Components: each quantity gets the affordance that suits it [Owner]
 
 | Kind | Used for | Notes |
 | --- | --- | --- |
@@ -36,10 +37,10 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 
 - Ranges: interest rate and loan cost 0 to 20 with 4 at the top, inflation -2 to 14 with 2 at the top, spending -10 to 10, public spending and main employer -5 to 5. The rate and inflation scales are stretched near normal: `at()` in `pictures/draw.js`.
 - A small pointer on the rim shows **where the value is heading**. The gap is the effect still on its way. It is the main way to show a delay. [Mine]
-- Beside each: icon, name, value, and a small chart of its recent past. [Tom liked having the present and the past together]
+- Beside each: icon, name, value, and a small chart of its recent past. [Owner liked having the present and the past together]
 - Inflation has a price counter under it: inflation is the speed, prices are the distance.
 
-## Links: not all the same [Tom asked]
+## Links: not all the same [Owner asked]
 
 | Link | Meaning | Where |
 | --- | --- | --- |
@@ -48,11 +49,11 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 | Pipe with coins | Real money. **One coin is 1% of a year's income, a full pipe holds a year** | Employer, public spending, new capital, new borrowing |
 | Small speedometer on a pipe | Only the *change* counts (a derivative) | Debt to spending, house prices to themselves |
 
-- Dots only ever mean something countable that moves. [Tom: "dots might only make sense for movement… unless they represent actual units"]
+- Dots only ever mean something countable that moves. [Owner: "dots might only make sense for movement… unless they represent actual units"]
 - Dashed coins are money that would normally be spent but isn't.
 - Pills such as "Panic" and "Credit squeeze" name feedback loops and light up when the loop runs hard.
 
-## Right panel [Tom approved: "Yes these look good"]
+## Right panel [Owner approved: "Yes these look good"]
 
 1. Icon, name, question mark (tooltip).
 2. Now, Normal (with tooltip), Heading for, Reacts: Slow, Medium, Fast or Instant.
@@ -63,13 +64,13 @@ Marks below: **[Tom]** Tom asked for it or approved it. **[Mine]** my proposal, 
 
 A component is always named with **the same icon and label**, on the board, in the panel, in the history and in running text, and clicking it anywhere selects it. Text comes from `../lexicon` in English and French: use `label` when an entry has one, otherwise `name`. Text specific to a level lives with the level.
 
-## History and time [Tom: "timelines I think this is crucial, also to be able to replay"]
+## History and time [Owner: "timelines I think this is crucial, also to be able to replay"]
 
 - Click any component: its history fills the bottom, with up to three of its main causes below it **on the same time axis**. Seeing the cause step and the effect creep is how delays read.
 - Solid is the past, faded and dotted is "if you change nothing". Events and the player's own actions are marked with vertical lines.
 - The goal is a dashed line on the metric it concerns.
 - The faded future must not reveal events the player doesn't know about yet. [Not seen]
-- Replay: drag the time marker back, and the **whole board** shows that moment. Play runs it again. [Mine, described to Tom, never drawn]
+- Replay: drag the time marker back, and the **whole board** shows that moment. Play runs it again. [Mine, described to the owner, never drawn]
 - Changing a lever in the past should start a new attempt from there, keeping the old line as a ghost to compare. [Not seen]
 
 ## Level 1, "The slow tap": how I expect it to go [Not seen, never drawn]
@@ -84,14 +85,14 @@ Four components: main employer, interest rate, spending, jobless. Data: `"01 slo
 6. **End and replay.** Three jobless lines: did nothing, you, and the previous attempt. The marker can be dragged with cause and effect lined up. Then one sentence: act on where it's heading, not on where it is.
 
 Peaks I measured in the engine: rate left at 4%, 6.8%. To 0% at month 6, 5.3%. At month 9, 5.5%. At month 12, 5.7%. At month 23, 6.4%. A cut at month 3 keeps it from rising at all, and just 2% from month 3 peaks at 5.88%.
-**Going to 0% and never raising it again also meets this goal** (jobless ends at 3.4%, with inflation switched off in this level). The level needs a reason to come back to normal. Please settle it with "Design tutorial and history levels".
+**Going to 0% and never raising it again also meets this goal** (jobless ends at 3.4%, with inflation switched off in this level). The level needs a reason to come back to normal. (Settled since: leaving it at 0% may win here, and level 2 shows what that costs.)
 
 ## Rejected, please don't bring back
 
 - The first three designs: A "off-putting, PPT look", B "very abstract", C "a school manual, not very fun".
 - Territories and hex maps: "pushing the game board metaphor too much".
 - Dots filling a circle to show an amount.
-- A turning wheel for spending. Tom: "what's with the flower thing?" It is a needle now.
+- A turning wheel for spending, which looked like a flower. It is a needle now.
 - Orange or blue meaning good or bad, or "heats or cools the economy".
 - "Pushed by" and "Moved by: you". Use "Affected by", "Affects", "Decided by".
 - Repeating durations such as "over about 2 years" on each link.
@@ -99,10 +100,9 @@ Peaks I measured in the engine: rate left at 4%, 6.8%. To 0% at month 6, 5.3%. A
 
 ## Open
 
-- **Interface:** a fresh review is under way in the thread "Improve the board's interface". The build doesn't wait for it.
-- **Background:** plain for now. Tom wants to focus on the usable interface.
-- **Look:** Atlas, Synth, Tabletop or Brass. Tom finds them "ok", and is "not too sure yet". Keep colours, fonts, plate, rim and ground swappable: `LOOKS`, `plate()`, `rim()` and `ground()` in `pictures/draw.js`. Build with Atlas until then.
-- **2008 goal:** jobless peak under 6.7%, and inflation below 4%. The second condition is provisional: Tom has been asked and hasn't answered.
+- **Background:** plain for now. The owner wants to focus on the usable interface.
+- **Look:** Atlas, Synth, Tabletop or Brass. The owner finds them "ok", and is "not too sure yet". Keep colours, fonts, plate, rim and ground swappable: `LOOKS`, `plate()`, `rim()` and `ground()` in `pictures/draw.js`. Build with Atlas until then.
+- **2008 goal:** jobless peak under 6.7%, and inflation below 4%. The second condition is provisional: the owner was asked and hasn't answered.
 - **Guarantee:** draw emergency cash and the savings guarantee as two switches. The pictures show one.
 - **2008 length:** run to at least 2016, so an early rate cut shows its cost.
 
