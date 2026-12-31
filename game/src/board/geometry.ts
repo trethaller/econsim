@@ -2,6 +2,7 @@ import { pct, t } from "../lib/i18n.svelte.ts";
 import type { Part, Snap } from "../lib/parts.ts";
 import type { Link } from "../lib/links.ts";
 import type { LeverKey, Shock, ShockText } from "../lib/types.ts";
+import type { Session } from "../lib/session.svelte.ts";
 import { ORDER, pick, place, SIDES } from "./layout.ts";
 import type { Side } from "./layout.ts";
 
@@ -10,7 +11,9 @@ type P = [number, number];
 export interface Wire { link: Link; curve: [P, P, P, P]; len: number; at: (t: number) => P }
 
 /** An event's state in words. A failed bank stays failed after the panic it caused. */
-export const stateText = (p: Part, w: ShockText, snaps: Snap[], view: number) => { const on = (s: Snap) => Math.abs(p.value(s)) > 0.05; return on(snaps[Math.min(view, snaps.length - 1)]) || (p.icon === "bank" && snaps.slice(0, view + 1).some(on)) ? w.on : w.rest; };
+/** A bank fails when its news appears, a few days before the first effects, and stays failed. */
+export const failed = (p: Part, s: Session) => p.icon === "bank" && (s.round.news.some((n) => n.id === p.id && s.monthOf(n.at) <= s.view) || s.shownSnaps.slice(0, s.view + 1).some((x) => Math.abs(p.value(x)) > 0.05));
+export const stateText = (p: Part, w: ShockText, s: Session) => (failed(p, s) || Math.abs(p.value(s.snap)) > 0.05 ? w.on : w.rest);
 export const valueText = (p: Part, s: Snap) => (p.kind === "switch" ? t(p.value(s) ? "on" : "off") : p.metric === "bondPrice" ? p.value(s).toFixed(0) : pct(p.value(s), p.lever === "rate" && s.controls.rate !== null && Math.abs(p.value(s) * 10 - Math.round(p.value(s) * 10)) > 0.01 ? 2 : p.digits, p.sign));
 
 /** Heights of a control in the left column: a switch, a compact knob, and a large knob. */

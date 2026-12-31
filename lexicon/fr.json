@@ -326,7 +326,7 @@
     "spending>gdp-growth": "Quand les dépenses montent, les entreprises produisent plus. Sinon, moins.",
     "gdp-growth>unemployment": "Une forte croissance fait embaucher. Trop faible, elle fait supprimer des emplois.",
     "recession>unemployment": "Les entreprises vendent moins, donc elles suppriment des emplois.",
-    "unemployment>inflation": "Si l’emploi manque, salaires et prix montent peu. S’il abonde, ils montent plus vite.",
+    "unemployment>inflation": "Si l’emploi manque, salaires et prix montent peu. Si la main-d’œuvre manque, plus vite.",
     "inflation>expectations": "Au bout d’un moment, les gens s’attendent à l’inflation qu’ils voient.",
     "expectations>inflation": "Plus on s’attend à de l’inflation, plus on augmente les salaires et les prix.",
     "inflation>spending": "Si les prix montent vite, emprunter coûte moins en réalité, donc on dépense plus.",

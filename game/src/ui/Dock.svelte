@@ -76,7 +76,7 @@
     {#if s.done}<button class="btn" onclick={onresults}>{t("results")}</button>{:else if s.view < s.now}<button class="btn" onclick={() => s.look(s.now)}>{t("to-now")}</button>{/if}
   </div>
   <div class="side" style="width:{SIDE}px">
-    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b class:long={names(p.id).length > 15}>{names(p.id)}</b><span>{p.shock ? stateText(p, text.shocks[p.id], s.shownSnaps, s.view) : valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
+    <div class="me"><svg viewBox="0 0 512 512"><path d={ICONS[p.icon]} fill="currentColor" /></svg><div><b class:long={names(p.id).length > 15}>{names(p.id)}</b><span>{p.shock ? stateText(p, text.shocks[p.id], s) : valueText(p, s.snap)} {p.unit ? t(`unit.${p.unit}`) : ""}</span></div></div>
     {#if lanes.length}<div class="head" style="top:{Math.max(TOP + bigH - 14, 54)}px">{t(causes.length ? "affected-by" : "affects")}</div>{/if}
     {#each lanes as c, i (c.id)}<div class="cause" style="top:{Math.max(TOP + bigH + 4, 70) + i * row}px"><Chip name={names(c.id)} icon={c.icon} onclick={() => (s.selected = c.id)} /></div>{/each}
   </div>

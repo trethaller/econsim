@@ -5,11 +5,11 @@
   import Icon from "../ui/Icon.svelte";
   import Instrument from "./Instrument.svelte";
   import Spark from "./Spark.svelte";
-  import { stateText, valueText } from "./geometry.ts";
+  import { failed, stateText, valueText } from "./geometry.ts";
   import type { ShockText } from "../lib/types.ts";
   import type { Box } from "./geometry.ts";
   let { box: b, session: s, name, words, quiet }: { box: Box; session: Session; name: string; /** For an outside event. */ words?: ShockText; /** Before the guess is made, nothing may give the future away. */ quiet: boolean } = $props();
-  const p = $derived(b.part), at = (px: number, least: number) => Math.max(least, px * b.k), text = $derived(words ? stateText(p, words, s.shownSnaps, s.view) : valueText(p, s.snap));
+  const p = $derived(b.part), at = (px: number, least: number) => Math.max(least, px * b.k), text = $derived(words ? stateText(p, words, s) : valueText(p, s.snap));
   /** On small cards a long second line would push the number up, so it goes. */
   const under = $derived.by(() => { const x = b.id === "inflation" ? `${t("prices")} ${num(s.prices, 0)}` : p.metric === "realRate" ? `${t("normal").toLowerCase()} ${pct(p.normal, p.normal % 1 ? 1 : 0)}` : p.unit ? t(`unit.${p.unit}`) : ""; return b.w < 130 && x.length > 10 && p.metric !== "output" && p.metric !== "gdpGrowth" ? "" : x; });
   /** Long names, more common in French, get smaller letters instead of being cut. */
@@ -20,7 +20,7 @@
 <button class="card" class:sel={s.selected === b.id} class:outside={!!words} aria-pressed={s.selected === b.id} style="left:{b.x}px;top:{b.y}px;width:{b.w}px;height:{b.h}px" onclick={(e) => { e.stopPropagation(); s.selected = b.id; }}>
   <span class="head" style="height:{at(29, 24)}px;font-size:{title}px"><Icon name={p.icon} size={at(18, 15)} /><span class="name">{name}</span></span>
   <span class="body">
-    <span class="face" style="width:{face}px;height:{face}px"><Instrument part={p} snap={s.snap} ahead={p.shock || p.metric === "rate" || quiet ? undefined : s.ahead} glide={s.playing ? s.glide : 0} /></span>
+    <span class="face" style="width:{face}px;height:{face}px"><Instrument part={p} snap={failed(p, s) ? { ...s.snap, x: { ...s.snap.x, scare: p.range[1] } } : s.snap} ahead={p.shock || p.metric === "rate" || quiet ? undefined : s.ahead} glide={s.playing ? s.glide : 0} /></span>
     <span class="read">{#if words}<small style="font-size:{Math.min(16, at(14, 12))}px">{words.label}</small>{/if}<b style="font-size:{text.length > 10 ? at(15.5, 13) : text.length > 7 ? at(18, 14.5) : at(text.length > 6 ? 21 : 24, 17)}px">{text}</b><small style="font-size:{Math.min(17, at(14.5, 12.5))}px">{under}</small>{#if !p.shock || b.h > 125}<Spark part={p} snaps={s.shownSnaps} view={s.view} />{/if}</span>
   </span>
 </button>
